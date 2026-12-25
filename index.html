@@ -13,7 +13,7 @@
     <meta name="color-scheme" content="light" />
     <meta name="author" content="gabcichen" />
     <meta name="copyright" content="© 2026 gabcichen. All rights reserved." />
-    <meta name="description" content="回答 12 道題，從今年與明年各 100 個不重複的候選字中，選出屬於你的今年代表字與明年預測字。" />
+    <meta name="description" content="回答 6 道生活小題，從今年或明年各 100 個不重複的候選字中，選出屬於你的今年代表字或明年預測字。" />
     <link rel="icon" href="data:," />
     <title>代表字｜今年與明年，你的一字</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -87,6 +87,11 @@
         box-shadow: 0 16px 36px rgba(190,110,70,.16);
       }
       .tile.next-tile { background: linear-gradient(165deg, #fffdf9 0%, #e9f4ec 100%); }
+      button.tile { font: inherit; text-align: center; width: 100%; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+      button.tile:hover { transform: translateY(-3px); box-shadow: 0 22px 42px rgba(190,110,70,.22); }
+      .tile .tile-hint { display: inline-block; margin-top: 10px; background: #fde7dd; color: #b03a2c; border-radius: 999px; padding: 3px 16px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; }
+      .tile.next-tile .tile-hint { background: #dff0e8; color: var(--mint-ink); }
+      .result-grid.single { grid-template-columns: minmax(0, 560px); justify-content: center; }
       .tile::after { content: ""; position: absolute; inset: 9px; border: 1.5px dashed rgba(185,130,46,.45); border-radius: 18px; pointer-events: none; }
       .tile .year { font-size: 0.85rem; letter-spacing: 0.34em; text-indent: 0.34em; color: var(--paper-muted); font-weight: 700; }
       .tile .big { font-family: "LXGW WenKai TC", "Noto Serif TC", serif; font-size: clamp(4.6rem, 15vw, 7rem); line-height: 1.15; font-weight: 700; color: #5a3d2e; }
@@ -408,7 +413,7 @@
     </svg>
     <main class="wrap">
       <!-- Hero -->
-      <section class="hero">
+      <section class="hero" id="hero">
         <svg class="garland" viewBox="0 0 880 118" aria-hidden="true">
           <path d="M-10 6 Q 220 78 440 34 T 890 6" fill="none" stroke="#d9a05b" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/>
           <use href="#art-plum" x="36" y="22" width="44" height="44"/>
@@ -432,25 +437,26 @@
           每年年底，日本選「今年の漢字」、臺灣選「年度代表字」、英語世界選 Word of the Year——
           用一個字，為一整年下註腳。現在，換你為自己選字：回顧今年，再為明年許一個方向。
         </p>
-        <div class="tiles" aria-hidden="true">
-          <div class="tile">
+        <div class="tiles">
+          <button class="tile" id="tileNowBtn" type="button" aria-label="開始測今年代表字">
             <svg class="tile-art left" aria-hidden="true"><use href="#art-coin"/></svg>
             <div class="year" id="tileYearNow">今年</div>
-            <div class="big">？</div>
+            <div class="big" id="tileNowChar">？</div>
             <div class="label">今年代表字</div>
+            <span class="tile-hint" id="tileNowHint">點我開始・6 題</span>
             <div class="seal">今</div>
-          </div>
-          <div class="tile next-tile">
+          </button>
+          <button class="tile next-tile" id="tileNextBtn" type="button" aria-label="開始測明年預測字">
             <svg class="tile-art right" aria-hidden="true"><use href="#art-cloud"/></svg>
             <div class="year" id="tileYearNext">明年</div>
-            <div class="big">？</div>
+            <div class="big" id="tileNextChar">？</div>
             <div class="label">明年預測字</div>
+            <span class="tile-hint" id="tileNextHint">點我開始・6 題</span>
             <div class="seal">明</div>
-          </div>
+          </button>
         </div>
         <div class="cta-row">
-          <button class="btn-primary" id="startBtn" type="button">開始選字</button>
-          <p class="cta-note">共 12 題：前 6 題回顧今年、後 6 題展望明年，答完在同一個畫面揭曉兩個字・約 2 分鐘，憑直覺作答就好</p>
+          <p class="cta-note">點一張字卡開始・每個部分 6 題、約 1 分鐘，憑直覺作答就好；做完一個，還可以接著做另一個</p>
         </div>
       </section>
 
@@ -467,7 +473,7 @@
             <svg class="p-art" aria-hidden="true"><use href="#art-lantern"/></svg>
             <div class="num">壹</div>
             <h3>回顧真實經歷</h3>
-            <p>代表字不是憑空想像，而是從這一年的事件與感受中提煉出來。前 6 題陪你回顧今年，為今年的那個字打底。</p>
+            <p>代表字不是憑空想像，而是從這一年的事件與感受中提煉出來。今年的 6 題陪你回顧這一年，為今年的那個字打底。</p>
           </div>
           <div class="principle">
             <svg class="p-art" aria-hidden="true"><use href="#art-cat"/></svg>
@@ -479,19 +485,19 @@
             <svg class="p-art" aria-hidden="true"><use href="#art-tangerine"/></svg>
             <div class="num">參</div>
             <h3>指向未來期許</h3>
-            <p>選字不只回顧，也寄託願望。後 6 題展望明年，從另一組 100 個不重複的字中，為你預測明年的方向與祝福；兩個字會並排在同一個畫面揭曉。</p>
+            <p>選字不只回顧，也寄託願望。明年的 6 題展望來年，從另一組 100 個不重複的字中，為你預測明年的方向與祝福；兩個部分都做完，兩個字會並排在同一個畫面揭曉。</p>
           </div>
         </div>
       </section>
 
       <!-- Quiz -->
-      <section class="quiz" id="quiz">
+      <section class="quiz is-hidden" id="quiz">
         <div class="quiz-card">
           <div class="quiz-meta">
             <span class="quiz-section" id="quizSection">今年回顧</span>
-            <span class="quiz-count" id="quizCount">第 1 / 12 題</span>
+            <span class="quiz-count" id="quizCount">第 1 / 6 題</span>
           </div>
-          <div class="progress" role="progressbar" aria-label="作答進度" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="progressWrap">
+          <div class="progress" role="progressbar" aria-label="作答進度" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progressWrap">
             <div class="progress-bar" id="progressBar"></div>
           </div>
           <div id="quizBody">
@@ -509,10 +515,10 @@
       <section class="result" id="result" aria-live="polite">
         <div class="celebration" id="celebration" aria-hidden="true"></div>
         <div class="title-art" aria-hidden="true"><svg><use href="#art-lantern"/></svg><svg><use href="#art-plum"/></svg><svg><use href="#art-lantern-mint"/></svg></div>
-        <h2 class="section-title">今年與明年，你的兩個字</h2>
+        <h2 class="section-title" id="resultTitle">今年與明年，你的兩個字</h2>
         <p class="sub" id="resultSub"></p>
-        <div class="result-grid">
-          <article class="result-card">
+        <div class="result-grid" id="resultGrid">
+          <article class="result-card" id="nowCard">
             <svg class="card-art left" aria-hidden="true"><use href="#art-tangerine"/></svg>
             <div class="year-line">
               <span class="year" id="nowYearLabel"></span>
@@ -531,7 +537,7 @@
             <p class="second" id="nowSecond"></p>
             <div class="action"><strong>給今年的你｜</strong><span id="nowAction"></span></div>
           </article>
-          <article class="result-card next-card">
+          <article class="result-card next-card" id="nextCard">
             <svg class="card-art right" aria-hidden="true"><use href="#art-cat"/></svg>
             <div class="year-line">
               <span class="year" id="nextYearLabel"></span>
@@ -552,13 +558,14 @@
           </article>
         </div>
         <div class="result-actions">
-          <button class="btn-primary" id="copyBtn" type="button">複製結果文字</button>
+          <button class="btn-primary" id="otherBtn" type="button">接著測明年預測字</button>
+          <button class="btn-secondary" id="copyBtn" type="button">複製結果文字</button>
           <button class="btn-secondary" id="downloadBtn" type="button">下載字卡圖片</button>
           <button class="btn-secondary" id="retakeBtn" type="button">再測一次</button>
         </div>
         <p class="method-note">
-          選字方式：今年與明年各有 100 個候選字，兩組互不重複、也不使用同義字，
-          所以你的兩個字保證不同。明年預測字是依你的期許配出的方向與祝福，不是命運的定論——
+          選字方式：今年與明年各有 100 個候選字，兩組互不重複，
+          所以兩個字保證不同。明年預測字是依你的期許配出的方向與祝福，不是命運的定論——
           明年真正的代表字，由你親手寫下。
         </p>
       </section>
@@ -583,81 +590,81 @@
          ============================================================ */
       var CATEGORIES = [
         {
-          id: "resilience", name: "堅韌",
-          now: [["韌","柔而不折、越壓越有彈性"],["撐","把日子穩穩托住"],["守","守住重要的人與事"],["穩","在風浪裡站得穩"],["根","向下扎根、穩住自己"],["磐","沉著如磐石"],["毅","一步一步、不輕言放棄"],["耐","把時間熬成力量"],["承","接住責任與變化"],["挺","挺過最難的那一段"]],
-          next: [["勇","帶著害怕仍向前走"],["勁","把力氣用在對的地方"],["剛","溫柔而有原則"],["立","站穩自己的位置"],["昂","抬頭迎向新局"],["奮","主動為目標出力"],["健","讓身心一起強健"],["拓","把路走得更寬"],["進","穩穩向前推進"],["勝","贏過昨天的自己"]],
-          nowText: "這一年你未必過得輕鬆，卻一次又一次把日子接住。「{ch}」說的正是{g}——那些沒人看見的堅持，都算數。你已經證明自己比想像中更能承受，也請記得，休息不是退步，是讓力量回來。",
+          id: "resilience", name: "安穩有力",
+          now: [["撐","把累的日子一天天托住"],["守","守著重要的人好好過"],["穩","忙亂時還能站穩腳步"],["根","把心安放在生活裡"],["耐","慢慢來，也能走很遠"],["挺","累的時候，還是陪自己走完"],["實","踏踏實實過每一天"],["定","心慢慢定下來"],["扶","扶自己一把，也扶別人一把"],["靠","累了，知道可以靠一下"]],
+          next: [["勇","帶著一點害怕，還是向前走"],["勁","把力氣用在喜歡的事上"],["立","站穩自己的位置"],["昂","抬起頭，迎接新日子"],["健","讓身體和心情一起變好"],["進","一步一步往前進"],["起","新的一年，慢慢站起來"],["走","不用跑，走著走著就到了"],["敢","敢試一次沒做過的事"],["迎","張開手，迎接明年"]],
+          nowText: "今年的你未必過得輕鬆，卻一天一天把日子接住了。「{ch}」說的正是{g}——那些咬牙撐過的晚上、沒說出口的累，都算數。你比自己想的更有力氣，也請記得，休息不是退步，是讓力氣回來。",
           nowAction: "謝謝今年這麼努力的你，找一天好好休息，不用證明什麼。",
-          nextText: "明年的「{ch}」，邀請你{g}。你不需要變成另一個人，只要把今年練出的韌性，轉成主動選擇方向的力量。",
-          nextAction: "每週留一個時段運動或散步，先把身體的電量充回來。"
+          nextText: "明年的「{ch}」，邀請你{g}。不用變成另一個人，把今年練出來的力氣，慢慢用在自己喜歡的方向上就好。",
+          nextAction: "每週留一個時段散步或運動，先把身體的電量充回來。"
         },
         {
           id: "warmth", name: "溫暖",
-          now: [["暖","把溫度帶給身邊的人"],["慰","在低潮時給人安慰"],["惜","珍惜相處的時光"],["念","把人放在心上惦記"],["陪","靜靜陪在重要的人身邊"],["抱","給人一個安心的擁抱"],["柔","以柔軟回應世界的堅硬"],["慈","心懷慈悲與體諒"],["恩","記得別人給過的好"],["愛","把愛放在心裡也說出口"]],
-          next: [["善","以善意待人待己"],["惠","把好意化成實際的幫助"],["和","讓關係回到和諧"],["厚","以厚道回應世界的尖銳"],["容","容得下不同的人與意見"],["恕","放過別人的無心，也放過自己"],["誠","真誠地說出心裡的話"],["信","成為值得信任、也信任自己的人"],["義","在重要的事上站得住"],["禮","以禮相待，讓相處有分寸也有溫度"]],
+          now: [["暖","把溫度帶給身邊的人"],["慰","在低潮時給人安慰"],["惜","珍惜相處的時光"],["念","把人放在心上惦記"],["陪","靜靜陪在重要的人身邊"],["抱","給人一個安心的擁抱"],["柔","以柔軟回應世界的堅硬"],["慈","心裡有疼惜人的柔軟"],["恩","記得別人給過的好"],["愛","把愛放在心裡也說出口"]],
+          next: [["善","以善意待人，也待自己"],["惠","把好意變成實際的幫助"],["和","讓關係回到舒服的樣子"],["厚","用厚道回應世界的尖銳"],["容","容得下不同的人和想法"],["恕","放過別人的無心，也放過自己"],["誠","真誠說出心裡的話"],["信","成為值得信任、也信任自己的人"],["親","和喜歡的人更親近"],["疼","好好疼愛自己和身邊的人"]],
           nowText: "今年的你，把很多心力放在人身上。「{ch}」是{g}，也是你給身邊人的感受。被你惦記的人，其實都感受得到；也請把同樣的溫柔，留一份給自己。",
           nowAction: "想一想今年誰陪過你，傳一句謝謝給他，也謝謝自己。",
           nextText: "明年的「{ch}」提醒你{g}。善意不用很大聲，一句問候、一次主動聯絡，就能讓關係慢慢升溫。",
           nextAction: "每個月主動聯絡一位許久沒說話、但你惦記的人。"
         },
         {
-          id: "breakthrough", name: "突破",
-          now: [["破","打破舊有的僵局"],["闖","硬著頭皮闖過難關"],["變","在變化裡重新適應"],["轉","在轉彎處找到新方向"],["衝","鼓起勇氣向前衝"],["越","跨過一道又一道門檻"],["啟","開啟一段新的篇章"],["醒","在某個時刻忽然想通"],["翻","把局面翻轉過來"],["逆","在逆境裡不低頭"]],
-          next: [["新","迎接全新的開始"],["開","打開一扇新的門"],["飛","讓夢想離地起飛"],["躍","勇敢跳向更高的地方"],["升","一步步向上提升"],["達","抵達你設定的目標"],["成","把想做的事做成"],["圓","讓心願慢慢圓滿"],["亮","讓自己被看見、發光"],["展","把舞台展開得更寬"]],
+          id: "breakthrough", name: "迎新",
+          now: [["變","在變化裡慢慢適應"],["轉","在轉彎處找到新方向"],["衝","鼓起勇氣向前衝"],["越","跨過一道又一道門檻"],["啟","開啟一段新日子"],["醒","在某個時刻忽然想通"],["翻","把局面慢慢翻轉過來"],["過","把難關一關一關走過"],["到","終於走到新的地方"],["換","換個方式，日子就通了"]],
+          next: [["新","迎接全新的開始"],["開","打開一扇新的門"],["飛","讓夢想離地起飛"],["躍","勇敢跳向更高的地方"],["升","一步步向上提升"],["達","抵達你設定的目標"],["成","把想做的事做成"],["圓","讓心願慢慢圓滿"],["亮","讓自己被看見、發光"],["展","把想做的事慢慢展開"]],
           nowText: "今年的變化沒有少過你。「{ch}」說的是{g}——你不是被推著走，你是在一次次調整裡，長出了新的自己。辛苦了，這些轉折都會成為明年的底氣。",
           nowAction: "回顧今年跨過的一個難關，把它寫下來，提醒自己做得到。",
           nextText: "明年的「{ch}」，是{g}的一年。機會往往留給先伸手的人，你今年累積的勇氣，正好派上用場。",
           nextAction: "選一件一直想試的事，在明年第一季就排進日曆。"
         },
         {
-          id: "calm", name: "沉澱",
-          now: [["靜","在喧鬧裡守住安靜"],["安","讓心慢慢安定下來"],["沉","沉得住氣、不慌亂"],["止","懂得停下來喘口氣"],["凝","把心神凝聚在當下"],["澱","讓經歷沉澱成智慧"],["緩","放慢腳步、不被催趕"],["淡","看淡得失、自在從容"],["空","清空心裡的雜音"],["澄","讓思緒變得清澈"]],
-          next: [["怡","怡然自得地過日子"],["閒","為自己留一點閒暇"],["舒","把身心舒展開來"],["泰","泰然面對起伏"],["清","把生活過得清爽明白"],["朗","心境開朗明亮"],["淨","保持內心的乾淨純粹"],["悠","悠然地走自己的步調"],["恬","恬淡知足"],["泊","淡泊名利、心無掛礙"]],
+          id: "calm", name: "安心",
+          now: [["靜","在吵鬧裡守住安靜"],["安","讓心慢慢安定下來"],["沉","沉得住氣，不慌不忙"],["緩","放慢腳步，不被催趕"],["淡","看淡得失，自在從容"],["澄","讓思緒變得清澈"],["息","好好休息，喘一口氣"],["眠","睡個好覺，把心放下"],["坐","坐下來，慢慢喝杯茶"],["慢","把步子放慢一點"]],
+          next: [["怡","怡然自得地過日子"],["閒","為自己留一點閒暇"],["舒","把身心舒展開來"],["泰","泰然面對起伏"],["清","把生活過得清爽明白"],["朗","心境開朗明亮"],["淨","保持心裡的乾淨純粹"],["悠","悠然走自己的步調"],["恬","恬淡知足"],["好","把日子過得好好的"]],
           nowText: "今年的你，學會了和自己相處。「{ch}」是{g}，這不是退縮，而是知道什麼值得放在心上。願你帶著這份安定，慢慢走進新的一年。",
           nowAction: "為今年留一個安靜的夜晚，什麼都不做，只是好好待著。",
           nextText: "明年的「{ch}」，邀請你{g}。慢，不是落後；當心安靜下來，方向反而看得更清楚。",
           nextAction: "每天留十分鐘不滑手機的時間，散步、喝茶或只是發呆。"
         },
         {
-          id: "connection", name: "連結",
-          now: [["連","與人緊緊相連"],["結","與人結伴同行"],["聚","與重要的人相聚"],["依","彼此依靠扶持"],["遇","遇見對的人"],["緣","珍惜難得的緣分"],["橋","成為人與人之間的橋樑"],["群","在一群人裡找到歸屬"],["攜","攜手一起向前"],["牽","牽起彼此的手"]],
-          next: [["盟","與志同道合的人結盟"],["友","交到真心相待的朋友"],["鄰","與身邊的人和睦相處"],["團","和團隊一起完成大事"],["合","與人合作、彼此成全"],["共","與人共享成果與喜悅"],["享","分享你的經驗與好意"],["應","回應他人的需要"],["響","讓你的聲音得到回響"],["通","讓溝通暢通無阻"]],
+          id: "connection", name: "相伴",
+          now: [["連","與人緊緊相連"],["結","與人結伴同行"],["聚","與重要的人相聚"],["依","彼此依靠扶持"],["遇","遇見對的人"],["緣","珍惜難得的緣分"],["牽","牽起彼此的手"],["伴","有人陪著一起走"],["同","和喜歡的人一起過日子"],["橋","成為人與人之間的橋樑"]],
+          next: [["友","交到真心相待的朋友"],["合","與人合作，彼此成全"],["共","與人共享成果與喜悅"],["享","分享你的經驗與好意"],["約","約好一起吃飯見面"],["見","想見的人，就去見"],["聊","好好聊一聊心裡話"],["飯","一起好好吃頓飯"],["茶","坐下來喝杯茶、聊聊天"],["家","把家過成喜歡的樣子"]],
           nowText: "回頭看今年，最珍貴的往往不是完成了什麼，而是和誰一起走過。「{ch}」說的是{g}——謝謝那些陪你的人，也謝謝願意打開心的你。",
           nowAction: "翻一翻今年的照片，挑一張和重要的人的合照存好。",
-          nextText: "明年的「{ch}」，是{g}的一年。一個人走得快，一群人走得遠；明年，適合把身邊的人聚起來。",
+          nextText: "明年的「{ch}」，是{g}的一年。一個人走得快，一群人走得遠；明年，適合把身邊的人聚起來，好好吃頓飯。",
           nextAction: "主動約一次聚會，或加入一個你有興趣的團體。"
         },
         {
-          id: "explore", name: "探索",
-          now: [["探","探索未知的領域"],["尋","尋找心中的答案"],["問","勇於提問、不怕不懂"],["望","望向更遠的地方"],["行","用雙腳走出見識"],["遊","在旅途中打開眼界"],["觀","細心觀察世界"],["聽","傾聽不同的聲音"],["試","勇敢嘗試新事物"],["學","持續學習、充實自己"]],
-          next: [["覽","覽遍更多風景與書頁"],["歷","親身經歷、累積閱歷"],["訪","拜訪想見的人與地方"],["渡","渡過一道新的關卡"],["遠","走向更遠的目標"],["廣","把眼界放得更廣"],["深","把一件事鑽研得更深"],["索","探索心底真正的渴望"],["知","求知若渴、保持好奇"],["悟","在經歷中領悟道理"]],
+          id: "explore", name: "好奇",
+          now: [["尋","尋找心中的答案"],["問","勇於提問，不怕不懂"],["望","望向更遠的地方"],["行","用雙腳走出見識"],["遊","在旅途中打開眼界"],["聽","傾聽不同的聲音"],["試","勇敢嘗試新事物"],["學","持續學習，充實自己"],["找","找一找心裡真正想要的"],["看","好好看一看身邊的世界"]],
+          next: [["訪","拜訪想見的人與地方"],["遠","走向更遠的目標"],["深","把一件事慢慢鑽研"],["知","保持好奇，喜歡求知"],["悟","在經歷中領悟道理"],["去","去沒去過的地方看看"],["玩","認真玩，也是一種生活"],["讀","讀一本喜歡的書"],["逛","慢慢逛，發現小驚喜"],["嘗","嘗一口沒吃過的味道"]],
           nowText: "今年的你，沒有停在原地。「{ch}」是{g}，每一次好奇、每一次嘗試，都在悄悄擴大你的世界。這份好奇心，是很珍貴的禮物。",
           nowAction: "記下今年最有收穫的一次嘗試，它會是明年的起點。",
           nextText: "明年的「{ch}」，邀請你{g}。世界比想像中大，你的好奇心會帶你去對的地方。",
           nextAction: "每季安排一次小旅行，或讀一本完全不同領域的書。"
         },
         {
-          id: "order", name: "秩序",
-          now: [["整","把混亂整理成形"],["理","把事情理出頭緒"],["序","讓生活回到秩序"],["律","以自律穩住節奏"],["衡","在多重角色間取得平衡"],["節","懂得節制與取捨"],["規","為自己立下規矩"],["簡","化繁為簡、去蕪存菁"],["齊","把步調調整整齊"],["儉","珍惜資源、不浪費"]],
-          next: [["劃","為目標劃出藍圖"],["籌","提前籌備所需的資源"],["備","做好萬全的準備"],["準","精準地朝目標前進"],["度","拿捏好分寸與節奏"],["法","找到適合自己的方法"],["式","建立屬於自己的生活方式"],["效","讓努力產生真正的效益"],["積","一點一滴累積成果"],["算","精打細算、善用資源"]],
-          nowText: "今年的你，在忙亂裡努力把日子過好。「{ch}」說的是{g}——這份用心，讓生活沒有被忙碌吞沒。請也記得，秩序是為了讓你自由，不是綁住你。",
+          id: "order", name: "安頓",
+          now: [["整","把房間和心情整理好"],["簡","把日子過得簡單一點"],["平","把忙碌和休息放平衡"],["屋","把住的地方弄得舒服"],["湯","喝碗熱湯，照顧自己"],["衣","穿得舒服自在"],["步","一步一步來，不用急"],["早","早點睡，精神好一點"],["省","省下力氣，留給重要的人"],["順","順順地過日子"]],
+          next: [["排","把想做的事排進日子裡"],["記","記下重要的小事"],["存","存一點錢，也存一點安心"],["添","為生活添一點喜歡的東西"],["修","把壞掉的東西修好，也修復心情"],["掃","掃一掃房間，心也清爽"],["洗","洗個熱水澡，重新開始"],["曬","曬曬太陽，也曬曬被子"],["練","慢慢練，會越來越好"],["拾","把日子一點一點拾起來"]],
+          nowText: "今年的你，把生活一點一點安頓好。「{ch}」說的是{g}——好好吃飯、整理房間、把行程排好，這些小事讓日子沒有被忙碌沖走。請也記得，安頓是為了讓你舒服，不是綁住你。",
           nowAction: "肯定自己今年撐起的日常，那一點都不容易。",
-          nextText: "明年的「{ch}」，是{g}的一年。當節奏穩下來，你會發現自己其實有更多時間，去做真正重要的事。",
+          nextText: "明年的「{ch}」，是{g}的一年。當日常安頓下來，你會發現自己其實有更多時間，去做真正重要的事。",
           nextAction: "每週日花十五分鐘，排好下一週最重要的三件事。"
         },
         {
           id: "joy", name: "喜悅",
-          now: [["喜","迎來值得欣喜的消息"],["笑","笑聲陪你走過日常"],["趣","在生活裡找到樂趣"],["甜","嚐到努力後的甜美"],["幸","幸運地被眷顧"],["福","福氣悄悄來到身邊"],["豐","迎來豐盛的收穫"],["潤","日子被溫潤地滋養"],["燦","笑容燦爛明亮"],["慶","有值得慶祝的時刻"]],
-          next: [["悅","心悅誠服地享受生活"],["榮","迎來榮耀與肯定"],["興","興致勃勃地投入熱愛"],["暢","暢快地做自己"],["旺","運勢與人氣都旺起來"],["華","綻放屬於你的光華"],["盈","收穫盈滿、心滿意足"],["蜜","日子甜蜜如蜜"],["彩","生活色彩繽紛"],["光","成為照亮自己與他人的光"]],
+          now: [["喜","迎來值得欣喜的消息"],["笑","笑聲陪你走過日常"],["趣","在生活裡找到樂趣"],["甜","嚐到努力後的甜美"],["幸","幸運地被眷顧"],["福","福氣悄悄來到身邊"],["豐","迎來豐盛的收穫"],["潤","日子被溫潤地滋養"],["樂","快快樂樂過日子"],["慶","有值得慶祝的時刻"]],
+          next: [["悅","開開心心享受生活"],["讚","值得被好好稱讚"],["興","興致勃勃投入熱愛"],["暢","暢快地做自己"],["旺","運勢與人氣都旺起來"],["美","看見生活裡的小美好"],["滿","心裡滿滿的，很滿足"],["蜜","日子甜蜜如蜜"],["彩","生活色彩繽紛"],["光","成為照亮自己與他人的光"]],
           nowText: "今年的你，心裡留下了不少光。「{ch}」是{g}，這些快樂不是理所當然，是你用心生活換來的。願這份喜悅，陪你走得更遠。",
           nowAction: "把今年最開心的一件事告訴一個人，讓快樂再發生一次。",
           nextText: "明年的「{ch}」，邀請你{g}。快樂不需要等大事發生，從今天起，就練習把小確幸收進口袋。",
           nextAction: "準備一本「好事本」，每週記下一件讓你開心的小事。"
         },
         {
-          id: "release", name: "釋放",
-          now: [["放","放下心中的執著"],["捨","捨得放手、騰出空間"],["忘","忘掉不愉快的過去"],["散","讓煩惱隨風消散"],["解","解開心中的結"],["卸","卸下肩上的重擔"],["離","離開不適合的人事物"],["斷","斷開消耗你的關係"],["歸","回到自己、找回初心"],["還","把時間還給自己"]],
-          next: [["輕","輕裝上陣、不背負太多"],["自","做真實的自己"],["由","由自己決定方向"],["闊","心胸開闊、海闊天空"],["逸","安逸自在地生活"],["灑","瀟灑地揮別過去"],["脫","脫離舊有的束縛"],["飄","隨風飄向新的地方"],["漫","漫步在喜歡的風景裡"],["隨","隨心而行、順其自然"]],
+          id: "release", name: "放鬆",
+          now: [["放","放下心中的執著"],["捨","捨得放手，騰出空間"],["解","把心裡的結慢慢解開"],["歸","回到自己，找回初心"],["還","把時間還給自己"],["哭","想哭就哭，哭完會好一點"],["說","把心裡話說出來"],["躺","躺下來，好好休息"],["停","停下來也沒關係"],["歇","歇一歇，再繼續走"]],
+          next: [["輕","輕裝上陣，不背負太多"],["自","做真實的自己"],["由","由自己決定方向"],["逸","安逸自在地生活"],["漫","漫步在喜歡的風景裡"],["隨","隨心而行，順其自然"],["雲","像雲一樣慢慢飄"],["海","心像海一樣寬"],["風","吹吹風，心就鬆了"],["月","抬頭看看月亮"]],
           nowText: "今年的你，練習了放手。「{ch}」說的是{g}，這需要很大的勇氣。放下不是失去，而是把手空出來，迎接更適合你的東西。",
           nowAction: "對今年放下的那件事，輕輕說一聲謝謝，然後向前看。",
           nextText: "明年的「{ch}」，是{g}的一年。你已經卸下不少重量，明年，就輕輕地、自由地往前走吧。",
@@ -665,8 +672,8 @@
         },
         {
           id: "create", name: "創造",
-          now: [["耕","默默耕耘、不問收穫"],["種","種下一顆希望的種子"],["築","一磚一瓦築起夢想"],["造","親手打造想要的生活"],["織","把日子織成美好的圖案"],["寫","寫下屬於你的故事"],["畫","為生活添上色彩"],["磨","磨練自己的技藝"],["煉","在歷練中煉出心性"],["養","培養耐心與實力"]],
-          next: [["創","創造屬於你的作品"],["作","動手做出想做的事"],["構","構思一個新的計畫"],["建","建立穩固的基礎"],["塑","塑造理想中的自己"],["雕","細心雕琢每一個細節"],["吟","吟詠生活中的美好"],["歌","唱出心中的歌"],["舞","舞出自己的節奏"],["夢","勇敢追逐心中的夢"]],
+          now: [["耕","默默耕耘，不問收穫"],["種","種下一顆希望的種子"],["造","親手打造想要的生活"],["織","把日子織成美好的圖案"],["寫","寫下屬於你的故事"],["畫","為生活添上色彩"],["養","培養耐心與實力"],["蓋","蓋一個屬於自己的小天地"],["拍","拍下喜歡的畫面"],["煮","煮一頓喜歡的飯菜"]],
+          next: [["創","創造屬於你的作品"],["作","動手做出想做的事"],["想","想一個喜歡的點子"],["搭","搭起一個小小的夢想"],["捏","捏出想要的形狀"],["歌","唱出心中的歌"],["舞","舞出自己的節奏"],["夢","勇敢追逐心中的夢"],["彈","彈一首喜歡的歌"],["編","編一個屬於你的故事"]],
           nowText: "今年的你，把心力投進了長期的事。「{ch}」是{g}，成果或許還沒完全顯現，但根已經扎下去了。時間會站在認真的人這邊。",
           nowAction: "看看今年累積的進度，哪怕只有一點點，都值得肯定。",
           nextText: "明年的「{ch}」，邀請你{g}。靈感常常在動手之後才出現，先開始，就對了。",
@@ -687,81 +694,81 @@
       })();
 
       /* ============================================================
-         題目：前 6 題回顧今年，後 6 題展望明年。
+         題目分成兩個部分：今年 6 題回顧、明年 6 題展望，選哪一個就做哪一個。
          每個選項對應一種傾向（cat），第一題權重較高。
          ============================================================ */
       var QUESTIONS = [
-        { section: "今年回顧", text: "回想今年，最常陪著你的感受是？", options: [
-          { t: "事情很多，但我還是撐過來了", cat: "resilience" },
-          { t: "有些疲憊，想慢下來喘口氣", cat: "calm" },
-          { t: "和重要的人一起經歷了許多", cat: "connection" },
-          { t: "變化來得快，常常要重新適應", cat: "breakthrough" }
+        { section: "今年回顧", text: "回想今年，哪個畫面最常出現？", options: [
+          { t: "忙到很晚，回家路上只想放空，還是把事情做完了", cat: "resilience" },
+          { t: "週末睡到自然醒，慢慢吃一頓早餐", cat: "calm" },
+          { t: "和家人朋友圍著桌子吃飯、聊天", cat: "connection" },
+          { t: "行程一直變，常常臨時改計畫、重新安排", cat: "breakthrough" }
         ]},
-        { section: "今年回顧", text: "今年最大的挑戰，比較像哪一種？", options: [
-          { t: "計劃趕不上變化，只能邊走邊調整", cat: "breakthrough" },
-          { t: "責任變多，時間被切得很碎", cat: "order" },
-          { t: "心裡放不下某些人，或某些事", cat: "warmth" },
-          { t: "努力了很久，卻還看不到成果", cat: "create" }
+        { section: "今年回顧", text: "今年最讓你煩惱的一件事，比較像哪一種？", options: [
+          { t: "事情一件接一件，待辦清單永遠清不完", cat: "order" },
+          { t: "練習或準備了很久，還看不到成果", cat: "create" },
+          { t: "心裡掛念某個人，常常想傳訊息又放下", cat: "warmth" },
+          { t: "搬家、換工作或到新環境，要重新適應", cat: "breakthrough" }
         ]},
-        { section: "今年回顧", text: "今年你把最多的力氣，花在哪裡？", options: [
-          { t: "照顧家人、朋友或身邊的人", cat: "warmth" },
-          { t: "學習新東西、探索沒試過的領域", cat: "explore" },
-          { t: "把生活與工作整理出秩序", cat: "order" },
-          { t: "完成一件需要長期投入的事", cat: "create" }
+        { section: "今年回顧", text: "今年你的時間，大多花在哪裡？", options: [
+          { t: "陪家人吃飯、看醫生，照顧身邊的人", cat: "warmth" },
+          { t: "上課、看書，或學一個沒學過的新技能", cat: "explore" },
+          { t: "整理房間、記帳，把生活打理好", cat: "order" },
+          { t: "練習、寫作，或做一件需要很久的作品", cat: "create" }
         ]},
-        { section: "今年回顧", text: "今年哪個畫面，最讓你難忘？", options: [
-          { t: "咬著牙完成某件事的那一刻", cat: "resilience" },
-          { t: "和某個人相視而笑的瞬間", cat: "joy" },
-          { t: "終於想通、放下某件事的夜晚", cat: "release" },
-          { t: "第一次踏進陌生地方的新鮮感", cat: "explore" }
+        { section: "今年回顧", text: "今年哪個時刻，你到現在還記得？", options: [
+          { t: "咬著牙把一件難事做完，終於鬆一口氣", cat: "resilience" },
+          { t: "和某個人笑到停不下來", cat: "joy" },
+          { t: "半夜忽然想通一件事，決定放下", cat: "release" },
+          { t: "第一次去沒去過的地方旅行", cat: "explore" }
         ]},
-        { section: "今年回顧", text: "如果今年是一種天氣，它會是？", options: [
-          { t: "風雨交加，但天總會亮", cat: "resilience" },
-          { t: "微風晴天，偶爾飄點小雨", cat: "calm" },
-          { t: "雲開見日，越來越明亮", cat: "joy" },
-          { t: "季節交替，正在換季", cat: "breakthrough" }
+        { section: "今年回顧", text: "今年的假日，你最常怎麼過？", options: [
+          { t: "在家補眠、追劇，什麼都不想做", cat: "calm" },
+          { t: "約朋友吃飯、出門走走，熱熱鬧鬧", cat: "joy" },
+          { t: "買菜煮飯、整理家裡，把週末過好", cat: "order" },
+          { t: "去上課、看展覽，或到處逛逛看看", cat: "explore" }
         ]},
-        { section: "今年回顧", text: "今年教會你最重要的一課是？", options: [
-          { t: "人與人之間的陪伴最珍貴", cat: "connection" },
-          { t: "先照顧好自己，才有力氣往前", cat: "calm" },
-          { t: "捨得放下，才有空間迎接新的", cat: "release" },
-          { t: "慢慢累積，時間會給答案", cat: "create" }
+        { section: "今年回顧", text: "回頭看今年，你學到最實用的一件事是？", options: [
+          { t: "有人陪著，再難的事也比較好過", cat: "connection" },
+          { t: "睡飽、吃好，心情就穩很多", cat: "calm" },
+          { t: "不適合的人事物，早點放手比較輕鬆", cat: "release" },
+          { t: "每天做一點，幾個月後就看得出差別", cat: "create" }
         ]},
-        { section: "明年展望", text: "明年，你最想先改變的是？", options: [
-          { t: "不再被忙亂推著走", cat: "order" },
-          { t: "勇敢跨出舒適圈一步", cat: "breakthrough" },
-          { t: "把身體與心情照顧好", cat: "resilience" },
-          { t: "和重要的人有更多相處時間", cat: "connection" }
+        { section: "明年展望", text: "明年第一個月，你最想先做哪件事？", options: [
+          { t: "把行事曆排好，不再天天趕來趕去", cat: "order" },
+          { t: "嘗試一個新角色，或去一個沒去過的地方", cat: "breakthrough" },
+          { t: "開始運動、早點睡，把身體養好", cat: "resilience" },
+          { t: "約很久沒見的朋友，好好吃頓飯", cat: "connection" }
         ]},
-        { section: "明年展望", text: "明年想把力氣，優先放在哪裡？", options: [
-          { t: "創造一件屬於自己的作品或成果", cat: "create" },
-          { t: "學習與探索，讓眼界更寬", cat: "explore" },
-          { t: "經營關係，陪伴重要的人", cat: "warmth" },
-          { t: "建立穩定節奏與好習慣", cat: "order" }
+        { section: "明年展望", text: "明年你想把週末，優先留給什麼？", options: [
+          { t: "做自己的作品、寫東西，或動手做點什麼", cat: "create" },
+          { t: "去旅行、看展覽，認識沒見過的事物", cat: "explore" },
+          { t: "陪家人朋友，好好吃飯、聊天", cat: "warmth" },
+          { t: "整理房間、買菜煮飯，過規律的生活", cat: "order" }
         ]},
-        { section: "明年展望", text: "面對明年的未知，你希望自己？", options: [
-          { t: "沉著一點，不急著下結論", cat: "calm" },
-          { t: "主動一點，先試了再說", cat: "breakthrough" },
-          { t: "柔軟一點，允許事情不完美", cat: "release" },
-          { t: "堅定一點，守住自己的方向", cat: "resilience" }
+        { section: "明年展望", text: "明年遇到不順心的事，你希望自己怎麼做？", options: [
+          { t: "先睡一覺，隔天再慢慢想", cat: "calm" },
+          { t: "先試一個新方法，不行再換一個", cat: "breakthrough" },
+          { t: "告訴自己：不完美也沒關係", cat: "release" },
+          { t: "記得自己為什麼開始，繼續走下去", cat: "resilience" }
         ]},
-        { section: "明年展望", text: "明年想要的生活節奏是？", options: [
-          { t: "熱鬧充實，笑聲多一點", cat: "joy" },
-          { t: "從容自在，留白多一點", cat: "release" },
-          { t: "規律踏實，一步一步累積", cat: "order" },
-          { t: "新鮮多變，常常有驚喜", cat: "explore" }
+        { section: "明年展望", text: "明年你想要的日常畫面，是哪一種？", options: [
+          { t: "家裡常常有笑聲，朋友來作客", cat: "joy" },
+          { t: "下午有空喝茶、散步，不用趕時間", cat: "release" },
+          { t: "每天固定時間做事，生活有節奏", cat: "order" },
+          { t: "常常有新鮮事，假日到處走走", cat: "explore" }
         ]},
-        { section: "明年展望", text: "想送給明年的自己一句提醒，比較接近？", options: [
-          { t: "你比自己想的更有力量", cat: "resilience" },
-          { t: "別忘了享受沿途的風景", cat: "joy" },
-          { t: "把心打開，好事會靠近", cat: "warmth" },
-          { t: "想做的事，就從第一步開始", cat: "create" }
+        { section: "明年展望", text: "想在手機桌布放一句話提醒明年的自己，你會選？", options: [
+          { t: "「你比自己想的更有力氣」", cat: "resilience" },
+          { t: "「好好吃飯，好好玩」", cat: "joy" },
+          { t: "「想念誰，就傳訊息給他」", cat: "warmth" },
+          { t: "「想做的事，今天先做五分鐘」", cat: "create" }
         ]},
-        { section: "明年展望", text: "明年最期待看見的畫面是？", options: [
-          { t: "和一群人一起完成一件事", cat: "connection" },
-          { t: "站在新的地方，看見新的風景", cat: "explore" },
-          { t: "目標達成，心裡踏實滿足", cat: "breakthrough" },
-          { t: "日子安穩，家人朋友都好", cat: "calm" }
+        { section: "明年展望", text: "明年年底，你最希望手機相簿裡有什麼照片？", options: [
+          { t: "和一群人一起完成一件事的合照", cat: "connection" },
+          { t: "站在沒去過的地方拍的風景照", cat: "explore" },
+          { t: "目標達成那天，自己的笑臉", cat: "breakthrough" },
+          { t: "家人朋友平安一起吃飯的日常照", cat: "calm" }
         ]}
       ];
 
@@ -778,7 +785,9 @@
         return "© " + years + " gabcichen";
       }
 
-      /* 一次答完 12 題：前 6 題今年、後 6 題明年，兩個字同畫面揭曉 */
+      /* 兩個部分各自獨立：今年 6 題（0–5）、明年 6 題（6–11），選哪一個就做哪一個 */
+      var PART_START = { now: 0, next: 6 };
+      var activePart = null;
       var current = 0;
       var answers = new Array(QUESTIONS.length).fill(-1);
       var advancing = false;
@@ -798,15 +807,20 @@
         return CATEGORIES[0];
       }
 
+      function localIndex() { return current - PART_START[activePart]; }
+
       function renderQuestion() {
         var q = QUESTIONS[current];
+        var local = localIndex();
         el("quizSection").textContent =
-          (current < 6 ? "今年回顧・" + thisYear : "明年展望・" + nextYear);
-        el("quizCount").textContent = "第 " + (current + 1) + " / 12 題";
-        el("progressBar").style.width = (current / 12 * 100) + "%";
-        el("progressWrap").setAttribute("aria-valuenow", String(current));
+          (activePart === "now" ? "今年回顧・" + thisYear : "明年展望・" + nextYear);
+        el("quizCount").textContent = "第 " + (local + 1) + " / 6 題";
+        el("progressBar").style.width = (local / 6 * 100) + "%";
+        el("progressWrap").setAttribute("aria-valuenow", String(local));
         el("questionText").textContent = q.text;
-        el("backBtn").disabled = current === 0;
+        var otherDone = activePart === "now" ? !!nextResult : !!nowResult;
+        el("backBtn").disabled = local === 0 && !otherDone;
+        el("backBtn").textContent = (local === 0 && otherDone) ? "← 回字卡" : "← 上一題";
 
         var box = el("options");
         box.innerHTML = "";
@@ -843,10 +857,17 @@
         advancing = true;
         setTimeout(function () {
           advancing = false;
-          if (current < QUESTIONS.length - 1) {
+          if (localIndex() < 5) {
             current++;
             renderQuestion();
           } else {
+            el("progressBar").style.width = "100%";
+            el("progressWrap").setAttribute("aria-valuenow", "6");
+            if (activePart === "now") {
+              nowResult = computeSection(0, "now");
+            } else {
+              nextResult = computeSection(6, "next");
+            }
             showResult();
           }
         }, 320);
@@ -945,7 +966,7 @@
         clearTimeout(celebrationTimer);
         celebrationTimer = setTimeout(function () { layer.innerHTML = ""; }, 5800);
 
-        var stages = document.querySelectorAll(".char-stage");
+        var stages = document.querySelectorAll(".result-card:not(.is-hidden) .char-stage");
         for (var s = 0; s < stages.length; s++) {
           for (var j = 0; j < 12; j++) {
             var dot = document.createElement("span");
@@ -964,10 +985,24 @@
         }
       }
 
-      function showQuiz() {
-        current = 0;
+      function updateTiles() {
+        el("tileNowChar").textContent = nowResult ? nowResult.char : "？";
+        el("tileNextChar").textContent = nextResult ? nextResult.char : "？";
+        el("tileNowHint").textContent = nowResult ? "點我再測一次" : "點我開始・6 題";
+        el("tileNextHint").textContent = nextResult ? "點我再測一次" : "點我開始・6 題";
+      }
+
+      /* 開始（或重測）其中一個部分；另一個部分的結果保留 */
+      function startPart(part) {
+        activePart = part;
+        var start = PART_START[part];
+        for (var i = start; i < start + 6; i++) answers[i] = -1;
+        if (part === "now") nowResult = null; else nextResult = null;
+        lastResult = { now: nowResult, next: nextResult };
+        current = start;
         hideAllStages();
         el("quiz").classList.remove("is-hidden");
+        updateTiles();
         renderQuestion();
         scrollToId("quiz");
       }
@@ -982,62 +1017,89 @@
         });
       }
 
-      /* 答完 12 題：今年與明年兩個字並排在同一個畫面揭曉 */
+      /* 揭曉已完成的部分：一個字置中，兩個都完成就並排同畫面 */
       function showResult() {
-        el("progressBar").style.width = "100%";
-        el("progressWrap").setAttribute("aria-valuenow", "12");
-
-        var now = computeSection(0, "now");
-        var next = computeSection(6, "next");
-        nowResult = now;
-        nextResult = next;
+        var now = nowResult, next = nextResult;
         lastResult = { now: now, next: next };
 
-        el("resultSub").textContent =
-          thisYear + " 年的你由「" + now.char + "」作結，" +
-          nextYear + " 年則由「" + next.char + "」領路。";
+        if (now && next) {
+          el("resultTitle").textContent = "今年與明年，你的兩個字";
+          el("resultSub").textContent =
+            thisYear + " 年的你由「" + now.char + "」作結，" +
+            nextYear + " 年則由「" + next.char + "」領路。";
+        } else if (now) {
+          el("resultTitle").textContent = "今年，你的一字";
+          el("resultSub").textContent =
+            thisYear + " 年的你，由「" + now.char + "」作結。想看看明年嗎？接著測明年預測字吧。";
+        } else {
+          el("resultTitle").textContent = "明年，你的一字";
+          el("resultSub").textContent =
+            nextYear + " 年，由「" + next.char + "」為你領路。想回顧今年嗎？接著測今年代表字吧。";
+        }
 
-        el("nowYearLabel").textContent = thisYear + " 年";
-        el("nowChar").textContent = now.char;
-        el("nowGloss").textContent = "「" + now.char + "」——" + now.gloss;
-        el("nowTraits").innerHTML = traitChips(now);
-        el("nowFeedback").textContent = fill(now.category.nowText, now.char, now.gloss);
-        el("nowSecond").textContent = now.scores[now.second.id] > 0
-          ? "同時，你的答案也透著「" + now.second.name + "」的氣息，讓今年的你多了一層層次。"
-          : "";
-        el("nowAction").textContent = now.category.nowAction;
+        el("nowCard").classList.toggle("is-hidden", !now);
+        el("nextCard").classList.toggle("is-hidden", !next);
+        el("resultGrid").classList.toggle("single", !(now && next));
 
-        el("nextYearLabel").textContent = nextYear + " 年";
-        el("nextChar").textContent = next.char;
-        el("nextGloss").textContent = "「" + next.char + "」——" + next.gloss;
-        el("nextTraits").innerHTML = traitChips(next);
-        el("nextFeedback").textContent = fill(next.category.nextText, next.char, next.gloss);
-        el("nextSecond").textContent = next.scores[next.second.id] > 0
-          ? "而「" + next.second.name + "」會是明年陪著你的另一股力量，值得一起放在心上。"
-          : "";
-        el("nextAction").textContent = next.category.nextAction;
+        if (now) {
+          el("nowYearLabel").textContent = thisYear + " 年";
+          el("nowChar").textContent = now.char;
+          el("nowGloss").textContent = "「" + now.char + "」——" + now.gloss;
+          el("nowTraits").innerHTML = traitChips(now);
+          el("nowFeedback").textContent = fill(now.category.nowText, now.char, now.gloss);
+          el("nowSecond").textContent = now.scores[now.second.id] > 0
+            ? "同時，你的答案也透著「" + now.second.name + "」的氣息，讓今年的你多了一層層次。"
+            : "";
+          el("nowAction").textContent = now.category.nowAction;
+        }
+        if (next) {
+          el("nextYearLabel").textContent = nextYear + " 年";
+          el("nextChar").textContent = next.char;
+          el("nextGloss").textContent = "「" + next.char + "」——" + next.gloss;
+          el("nextTraits").innerHTML = traitChips(next);
+          el("nextFeedback").textContent = fill(next.category.nextText, next.char, next.gloss);
+          el("nextSecond").textContent = next.scores[next.second.id] > 0
+            ? "而「" + next.second.name + "」會是明年陪著你的另一股力量，值得一起放在心上。"
+            : "";
+          el("nextAction").textContent = next.category.nextAction;
+        }
 
+        var otherBtn = el("otherBtn");
+        if (now && next) {
+          otherBtn.classList.add("is-hidden");
+        } else {
+          otherBtn.classList.remove("is-hidden");
+          otherBtn.textContent = now ? "接著測明年預測字" : "接著測今年代表字";
+        }
+
+        updateTiles();
         hideAllStages();
         el("result").classList.add("show");
-        restartReveal(["nowChar", "nextChar"]);
+        var revealIds = [];
+        if (now) revealIds.push("nowChar");
+        if (next) revealIds.push("nextChar");
+        restartReveal(revealIds);
         launchCelebration();
         scrollToId("result");
       }
 
       function resultPlainText() {
-        if (!lastResult) return "";
+        if (!lastResult || (!lastResult.now && !lastResult.next)) return "";
         var now = lastResult.now, next = lastResult.next;
-        return [
-          "【我的代表字】",
-          thisYear + " 年代表字：「" + now.char + "」——" + now.gloss,
-          fill(now.category.nowText, now.char, now.gloss),
-          "",
-          nextYear + " 年預測字：「" + next.char + "」——" + next.gloss,
-          fill(next.category.nextText, next.char, next.gloss),
-          "明年小行動：" + next.category.nextAction,
-          "",
-          "—「代表字」" + copyrightText()
-        ].join("\n");
+        var lines = ["【我的代表字】"];
+        if (now) {
+          lines.push(thisYear + " 年代表字：「" + now.char + "」——" + now.gloss);
+          lines.push(fill(now.category.nowText, now.char, now.gloss));
+        }
+        if (now && next) lines.push("");
+        if (next) {
+          lines.push(nextYear + " 年預測字：「" + next.char + "」——" + next.gloss);
+          lines.push(fill(next.category.nextText, next.char, next.gloss));
+          lines.push("明年小行動：" + next.category.nextAction);
+        }
+        lines.push("");
+        lines.push("—「代表字」" + copyrightText());
+        return lines.join("\n");
       }
 
       var toastTimer = null;
@@ -1090,7 +1152,7 @@
       }
 
       function downloadCard() {
-        if (!lastResult) return;
+        if (!lastResult || (!lastResult.now && !lastResult.next)) return;
         var now = lastResult.now, next = lastResult.next;
         var draw = function () {
           var W = 1080, H = 1350;
@@ -1158,12 +1220,18 @@
             ctx.restore();
           }
 
-          panel(W / 2 - 245, thisYear, "今年代表字", now.char, now.gloss);
-          panel(W / 2 + 245, nextYear, "明年預測字", next.char, next.gloss);
+          if (now && next) {
+            panel(W / 2 - 245, thisYear, "今年代表字", now.char, now.gloss);
+            panel(W / 2 + 245, nextYear, "明年預測字", next.char, next.gloss);
+          } else if (now) {
+            panel(W / 2, thisYear, "今年代表字", now.char, now.gloss);
+          } else {
+            panel(W / 2, nextYear, "明年預測字", next.char, next.gloss);
+          }
 
           ctx.fillStyle = "#7d5a4d";
           ctx.font = "400 36px " + serif;
-          var yy = wrapText(ctx, fill(next.category.nextText, next.char, next.gloss), W / 2, 950, W - 220, 56);
+          var yy = wrapText(ctx, next ? fill(next.category.nextText, next.char, next.gloss) : fill(now.category.nowText, now.char, now.gloss), W / 2, 950, W - 220, 56);
 
           ctx.fillStyle = "#9a7a6a";
           ctx.font = "400 30px " + serif;
@@ -1173,7 +1241,9 @@
           ctx.fillText(copyrightText(), W / 2, footerY + 44);
 
           var a = document.createElement("a");
-          a.download = "代表字-" + thisYear + now.char + "-" + nextYear + next.char + ".png";
+          a.download = (now && next)
+            ? "代表字-" + thisYear + now.char + "-" + nextYear + next.char + ".png"
+            : "代表字-" + (now ? thisYear + now.char : nextYear + next.char) + ".png";
           a.href = canvas.toDataURL("image/png");
           document.body.appendChild(a);
           a.click();
@@ -1187,28 +1257,39 @@
         }
       }
 
-      el("startBtn").addEventListener("click", function () {
-        var target = el("result").classList.contains("show") ? "result" : "quiz";
-        el(target).scrollIntoView({ behavior: "smooth", block: "start" });
+      el("tileNowBtn").addEventListener("click", function () { startPart("now"); });
+      el("tileNextBtn").addEventListener("click", function () { startPart("next"); });
+      el("otherBtn").addEventListener("click", function () {
+        startPart(nowResult ? "next" : "now");
       });
       el("backBtn").addEventListener("click", function () {
-        if (current > 0 && !advancing) {
+        if (advancing || !activePart) return;
+        if (localIndex() > 0) {
           current--;
           renderQuestion();
+        } else if (nowResult || nextResult) {
+          showResult();
         }
       });
       el("copyBtn").addEventListener("click", copyResult);
       el("downloadBtn").addEventListener("click", downloadCard);
       el("retakeBtn").addEventListener("click", function () {
-        answers = new Array(QUESTIONS.length).fill(-1);
-        nowResult = null;
-        nextResult = null;
-        lastResult = null;
-        clearRevealedText();
-        showQuiz();
+        if (nowResult && nextResult) {
+          answers = new Array(QUESTIONS.length).fill(-1);
+          nowResult = null;
+          nextResult = null;
+          lastResult = null;
+          activePart = null;
+          clearRevealedText();
+          hideAllStages();
+          updateTiles();
+          scrollToId("hero");
+        } else {
+          startPart(nowResult ? "now" : "next");
+        }
       });
 
-      renderQuestion();
+      updateTiles();
     </script>
   </body>
 </html>
