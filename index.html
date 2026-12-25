@@ -1,0 +1,1060 @@
+<!doctype html>
+<!--
+  代表字｜今年與明年，你的一字
+  Copyright © 2026 gabcichen. All rights reserved.
+  本網站之文字、題目、字庫、程式碼與版面設計，其著作權與智慧財產權均歸 gabcichen 所有。
+  未經授權，不得重製、轉載、改作、散布或商業使用。
+  使用者之測驗結果文字與字卡圖片，得供個人非商業分享。
+-->
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="author" content="gabcichen" />
+    <meta name="copyright" content="© 2026 gabcichen. All rights reserved." />
+    <meta name="description" content="回答 12 道題，從今年與明年各 100 個不重複的候選字中，選出屬於你的今年代表字與明年預測字。" />
+    <link rel="icon" href="data:," />
+    <title>代表字｜今年與明年，你的一字</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fff4e8;
+        --bg-2: #ffe9d6;
+        --panel: #fffdf9;
+        --panel-2: #fff7ee;
+        --line: #f0d7c3;
+        --ink: #4a3228;
+        --muted: #7d5a4d;
+        --faint: #9a7a6a;
+        --seal: #d95545;
+        --seal-bright: #e86a58;
+        --gold: #b9822e;
+        --gold-soft: #f6d9a8;
+        --pink: #fbd9cc;
+        --mint: #cfe8dc;
+        --mint-ink: #2f6f5c;
+        --paper: #fffdf9;
+        --paper-2: #fff3e4;
+        --paper-ink: #4a3228;
+        --paper-muted: #8a6757;
+        --radius: 22px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle, rgba(217,85,69,.10) 2.2px, transparent 2.8px) 0 0/46px 46px,
+          radial-gradient(circle, rgba(185,130,46,.12) 1.8px, transparent 2.4px) 23px 23px/46px 46px,
+          linear-gradient(180deg, #fff6ec 0%, #ffefe0 46%, #fff8f1 100%);
+        color: var(--ink);
+        font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+        line-height: 1.75;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px 72px; position: relative; }
+      button { font-family: inherit; cursor: pointer; min-height: 44px; }
+      button:focus-visible, a:focus-visible { outline: 3px solid rgba(217,85,69,.55); outline-offset: 3px; }
+      .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 18px 0 8px; text-align: center; position: relative; }
+      .garland { width: min(880px, 100%); height: auto; display: block; margin: 0 auto; }
+      .hero .kicker {
+        display: inline-block; margin-top: 6px;
+        color: #a85a2a; background: #fffdf9;
+        letter-spacing: 0.42em; text-indent: 0.42em;
+        font-size: 0.82rem; font-weight: 700;
+        border: 1.5px dashed rgba(185,130,46,.65);
+        border-radius: 999px; padding: 5px 18px;
+      }
+      .hero h1 { margin: 22px 0 10px; font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 900; letter-spacing: 0.06em; line-height: 1.3; }
+      .hero h1 .accent { color: var(--seal); }
+      .hero .lede { margin: 0 auto; max-width: 660px; color: var(--muted); font-size: 1.02rem; }
+      .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 640px; margin: 38px auto 0; position: relative; }
+      .tile {
+        position: relative;
+        background: linear-gradient(165deg, #fffdf9 0%, #fff1de 100%);
+        color: var(--paper-ink); border: 1px solid var(--line);
+        border-radius: 26px; padding: 26px 16px 20px;
+        box-shadow: 0 16px 36px rgba(190,110,70,.16);
+      }
+      .tile.next-tile { background: linear-gradient(165deg, #fffdf9 0%, #e9f4ec 100%); }
+      .tile::after { content: ""; position: absolute; inset: 9px; border: 1.5px dashed rgba(185,130,46,.45); border-radius: 18px; pointer-events: none; }
+      .tile .year { font-size: 0.85rem; letter-spacing: 0.34em; text-indent: 0.34em; color: var(--paper-muted); font-weight: 700; }
+      .tile .big { font-family: "LXGW WenKai TC", "Noto Serif TC", serif; font-size: clamp(4.6rem, 15vw, 7rem); line-height: 1.15; font-weight: 700; color: #5a3d2e; }
+      .tile .label { font-weight: 700; letter-spacing: 0.22em; text-indent: 0.22em; font-size: 0.92rem; }
+      .tile .seal {
+        position: absolute; right: 16px; bottom: 16px; width: 34px; height: 34px;
+        background: var(--seal); color: #fff7ea; border-radius: 9px;
+        display: grid; place-items: center; font-size: 0.95rem; font-weight: 700;
+        transform: rotate(-4deg); box-shadow: 0 3px 8px rgba(190,70,50,.35);
+      }
+      .tile .tile-art { position: absolute; top: -26px; width: 58px; height: 58px; filter: drop-shadow(0 6px 8px rgba(190,110,70,.22)); }
+      .tile .tile-art.left { left: -14px; transform: rotate(-8deg); }
+      .tile .tile-art.right { right: -14px; transform: rotate(8deg); }
+      .deco { position: absolute; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(190,110,70,.18)); animation: bob 4.5s ease-in-out infinite; }
+      .deco.d1 { width: 64px; left: 2%; top: 150px; }
+      .deco.d2 { width: 52px; right: 3%; top: 170px; animation-delay: -1.4s; }
+      .deco.d3 { width: 46px; left: 7%; top: 430px; animation-delay: -2.6s; }
+      .deco.d4 { width: 58px; right: 6%; top: 450px; animation-delay: -0.8s; }
+      @keyframes bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-9px) rotate(3deg); } }
+      .cta-row { margin-top: 36px; }
+      .btn-primary {
+        background: var(--seal); color: #fff7ea; border: none; border-radius: 999px;
+        padding: 14px 44px; font-size: 1.08rem; font-weight: 700;
+        letter-spacing: 0.18em; text-indent: 0.18em;
+        box-shadow: 0 10px 24px rgba(217,85,69,.32);
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      .btn-primary:hover { background: var(--seal-bright); transform: translateY(-2px); }
+      .cta-note { margin-top: 14px; color: var(--faint); font-size: 0.9rem; }
+
+      /* ---------- Principles ---------- */
+      .principles { margin-top: 64px; }
+      .principles h2, .section-title { text-align: center; font-size: 1.45rem; font-weight: 900; letter-spacing: 0.14em; margin: 0 0 8px; }
+      .title-art { display: flex; justify-content: center; gap: 10px; margin-bottom: 6px; }
+      .title-art svg { width: 34px; height: 34px; }
+      .principles .sub { text-align: center; color: var(--muted); max-width: 680px; margin: 0 auto 28px; font-size: 0.98rem; }
+      .principle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .principle { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; box-shadow: 0 10px 24px rgba(190,110,70,.10); position: relative; overflow: hidden; }
+      .principle .p-art { position: absolute; right: 12px; top: 12px; width: 46px; height: 46px; opacity: .95; }
+      .principle .num { font-family: "LXGW WenKai TC", serif; font-size: 1.9rem; color: var(--gold); line-height: 1; }
+      .principle h3 { margin: 10px 0 6px; font-size: 1.12rem; letter-spacing: 0.1em; }
+      .principle p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+      /* ---------- Quiz ---------- */
+      .quiz { margin-top: 72px; scroll-margin-top: 24px; }
+      .quiz-card {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 28px;
+        padding: 30px clamp(20px, 5vw, 44px) 34px;
+        box-shadow: 0 20px 44px rgba(190,110,70,.14); position: relative; overflow: hidden;
+      }
+      .quiz-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 8px; background: repeating-linear-gradient(90deg, #f2b8a0 0 26px, #f6d9a8 26px 52px, #bcdccb 52px 78px, #fbd9cc 78px 104px); }
+      .quiz-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+      .quiz-section { color: #a85a2a; font-weight: 700; letter-spacing: 0.24em; font-size: 0.9rem; }
+      .quiz-count { color: var(--faint); font-size: 0.9rem; letter-spacing: 0.1em; }
+      .progress { height: 8px; background: #f7e3d2; border-radius: 999px; margin: 14px 0 28px; overflow: hidden; }
+      .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #e9b44c, var(--seal-bright)); border-radius: 999px; transition: width 0.35s ease; }
+      .question { font-size: clamp(1.3rem, 4vw, 1.65rem); font-weight: 900; letter-spacing: 0.04em; line-height: 1.5; margin: 0 0 24px; min-height: 2.4em; }
+      .options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .option {
+        text-align: left; background: #fff8f1; border: 1.5px solid var(--line); border-radius: 18px;
+        color: var(--ink); padding: 18px 20px; font-size: 1.02rem; line-height: 1.65;
+        display: flex; gap: 14px; align-items: flex-start;
+        transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+      }
+      .option .mark { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--gold); color: #a8741a; background: #fffdf9; display: grid; place-items: center; font-size: 0.9rem; font-weight: 700; margin-top: 2px; }
+      .option:hover { border-color: #e9b44c; background: #fff1de; transform: translateY(-2px); }
+      .option.selected { border-color: var(--seal); background: #fde7dd; }
+      .option.selected .mark { background: var(--seal); border-color: var(--seal); color: #fff7ea; }
+      .quiz-nav { margin-top: 26px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+      .btn-ghost { background: #fffdf9; border: 1.5px solid var(--line); color: var(--muted); border-radius: 999px; padding: 10px 26px; font-size: 0.98rem; letter-spacing: 0.12em; }
+      .btn-ghost:hover:not(:disabled) { border-color: #e9b44c; color: var(--ink); }
+      .btn-ghost:disabled { opacity: 0.4; cursor: default; }
+      .quiz-hint { color: var(--faint); font-size: 0.88rem; }
+      .fade-swap { animation: fadeSwap 0.3s ease; }
+      @keyframes fadeSwap { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+      /* ---------- Result（兩字同畫面） ---------- */
+      .is-hidden { display: none !important; }
+      .result { margin-top: 72px; scroll-margin-top: 24px; display: none; }
+      .result.show { display: block; }
+      .result .sub { text-align: center; color: var(--muted); margin: 0 auto 30px; max-width: 620px; }
+      .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+      .result-card {
+        position: relative; background: linear-gradient(165deg, #fffdf9 0%, #fff1de 100%);
+        color: var(--paper-ink); border: 1px solid var(--line); border-radius: 26px;
+        padding: 34px clamp(22px, 4vw, 36px) 32px;
+        box-shadow: 0 20px 44px rgba(190,110,70,.16);
+        display: flex; flex-direction: column;
+      }
+      .result-card.next-card { background: linear-gradient(165deg, #fffdf9 0%, #e9f4ec 100%); }
+      .result-card::after { content: ""; position: absolute; inset: 10px; border: 1.5px dashed rgba(185,130,46,.4); border-radius: 18px; pointer-events: none; }
+      .result-card .card-art { position: absolute; top: -24px; width: 54px; height: 54px; filter: drop-shadow(0 6px 8px rgba(190,110,70,.22)); z-index: 1; }
+      .result-card .card-art.left { left: 14px; transform: rotate(-8deg); }
+      .result-card .card-art.right { right: 14px; transform: rotate(8deg); }
+      .result-card .year-line { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+      .result-card .year { letter-spacing: 0.3em; font-weight: 700; color: var(--paper-muted); font-size: 0.92rem; }
+      .result-card .kind { background: var(--seal); color: #fff7ea; border-radius: 8px; padding: 3px 12px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.2em; text-indent: 0.2em; transform: rotate(-2deg); }
+      .result-card.next-card .kind { background: var(--mint-ink); }
+      .result-card .big-char { font-family: "LXGW WenKai TC", "Noto Serif TC", serif; font-size: clamp(6rem, 18vw, 8.5rem); line-height: 1.18; text-align: center; font-weight: 700; margin: 6px 0 0; color: #5a3d2e; }
+      .result-card .gloss { text-align: center; font-size: 1.12rem; font-weight: 700; letter-spacing: 0.08em; margin: 0 0 4px; }
+      .result-card .trait-line { text-align: center; margin: 10px 0 18px; }
+      .chip { display: inline-block; border: 1.5px solid rgba(138,103,87,.4); border-radius: 999px; padding: 2px 14px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; margin: 0 3px; color: #6d4c3d; background: rgba(255,255,255,.6); }
+      .chip.main { background: #fde7dd; border-color: rgba(217,85,69,.55); color: #b03a2c; }
+      .next-card .chip.main { background: #dff0e8; border-color: rgba(47,111,92,.5); color: var(--mint-ink); }
+      .result-card .feedback { margin: 0 0 14px; font-size: 1rem; }
+      .result-card .second { margin: 0 0 14px; color: var(--paper-muted); font-size: 0.94rem; }
+      .result-card .action { margin-top: auto; background: rgba(255,255,255,.65); border: 1px dashed rgba(185,130,46,.5); border-radius: 14px; padding: 14px 18px; font-size: 0.96rem; }
+      .result-card .action strong { color: #b03a2c; letter-spacing: 0.1em; }
+      .next-card .action strong { color: var(--mint-ink); }
+      .reveal { animation: revealChar 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+      .reveal-delay { animation-delay: 0.35s; }
+      @keyframes revealChar { from { opacity: 0; transform: scale(0.72) rotate(-3deg); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+      .result-actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+      .btn-secondary { background: #fffdf9; border: 1.5px solid var(--line); color: var(--ink); border-radius: 999px; padding: 13px 32px; font-size: 1rem; font-weight: 700; letter-spacing: 0.14em; transition: border-color 0.15s ease, transform 0.15s ease; }
+      .btn-secondary:hover { border-color: #e9b44c; transform: translateY(-2px); }
+      .method-note { margin: 40px auto 0; max-width: 680px; text-align: center; color: var(--faint); font-size: 0.9rem; }
+      .toast {
+        position: fixed; left: 50%;
+        bottom: calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translate(-50%, 16px);
+        background: #4a3228; color: #fff7ea; border-radius: 999px; padding: 11px 28px;
+        font-weight: 700; letter-spacing: 0.1em; box-shadow: 0 14px 36px rgba(90,50,30,.35);
+        opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 50;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+      footer { margin: 70px auto 0; max-width: 680px; padding-top: 28px; border-top: 1.5px dashed var(--line); text-align: center; color: var(--faint); font-size: 0.88rem; }
+      footer p { margin: 0; }
+      .footer-tagline { letter-spacing: 0.12em; }
+      .copyright { margin-top: 14px; color: var(--muted); font-weight: 700; letter-spacing: 0.08em; }
+      .copyright-note { margin-top: 6px; font-size: 0.82rem; line-height: 1.7; }
+
+      @media (max-width: 720px) {
+        .principle-grid { grid-template-columns: 1fr; }
+        .options { grid-template-columns: 1fr; }
+        .result-grid { grid-template-columns: 1fr; gap: 34px; }
+        .hero { padding-top: 8px; }
+        .question { min-height: 0; }
+        .tile .label { font-size: 0.86rem; letter-spacing: 0.1em; text-indent: 0; padding-right: 32px; }
+        .tile .seal { width: 28px; height: 28px; right: 12px; bottom: 12px; font-size: 0.85rem; }
+        .deco.d1, .deco.d2 { width: 42px; top: 118px; }
+        .deco.d3, .deco.d4 { display: none; }
+        .tile .tile-art { width: 44px; height: 44px; top: -20px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .fade-swap, .reveal, .deco { animation: none; }
+        .progress-bar, .option, .btn-primary, .btn-secondary, .toast { transition: none; }
+      }
+
+    </style>
+  </head>
+  <body>
+    
+    <svg class="svg-defs" aria-hidden="true">
+      <defs>
+        <symbol id="art-lantern" viewBox="0 0 64 64">
+          <line x1="32" y1="2" x2="32" y2="12" stroke="#b9822e" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="24" y="11" width="16" height="6" rx="3" fill="#e9b44c"/>
+          <ellipse cx="32" cy="32" rx="21" ry="17" fill="#f28b74"/>
+          <path d="M20 19c-4 8-4 18 0 26M32 15v34M44 19c4 8 4 18 0 26" fill="none" stroke="#d95545" stroke-width="2" opacity=".65"/>
+          <circle cx="26" cy="30" r="2.2" fill="#5a3d2e"/><circle cx="38" cy="30" r="2.2" fill="#5a3d2e"/>
+          <path d="M27 36q5 4 10 0" fill="none" stroke="#5a3d2e" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="21" cy="35" r="3" fill="#fbd9cc"/><circle cx="43" cy="35" r="3" fill="#fbd9cc"/>
+          <rect x="24" y="47" width="16" height="6" rx="3" fill="#e9b44c"/>
+          <path d="M28 53v7M32 53v9M36 53v7" stroke="#d95545" stroke-width="2.5" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="art-lantern-mint" viewBox="0 0 64 64">
+          <line x1="32" y1="2" x2="32" y2="12" stroke="#b9822e" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="24" y="11" width="16" height="6" rx="3" fill="#e9b44c"/>
+          <ellipse cx="32" cy="32" rx="21" ry="17" fill="#9fd3bc"/>
+          <path d="M20 19c-4 8-4 18 0 26M32 15v34M44 19c4 8 4 18 0 26" fill="none" stroke="#2f6f5c" stroke-width="2" opacity=".55"/>
+          <circle cx="26" cy="30" r="2.2" fill="#2e4a3e"/><circle cx="38" cy="30" r="2.2" fill="#2e4a3e"/>
+          <path d="M27 36q5 4 10 0" fill="none" stroke="#2e4a3e" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="21" cy="35" r="3" fill="#fbd9cc"/><circle cx="43" cy="35" r="3" fill="#fbd9cc"/>
+          <rect x="24" y="47" width="16" height="6" rx="3" fill="#e9b44c"/>
+          <path d="M28 53v7M32 53v9M36 53v7" stroke="#2f6f5c" stroke-width="2.5" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="art-plum" viewBox="0 0 64 64">
+          <g fill="#f6a8b8">
+            <circle cx="32" cy="17" r="11"/><circle cx="46" cy="28" r="11"/><circle cx="41" cy="44" r="11"/><circle cx="23" cy="44" r="11"/><circle cx="18" cy="28" r="11"/>
+          </g>
+          <circle cx="32" cy="32" r="8" fill="#fbd9cc"/>
+          <g stroke="#d95545" stroke-width="2" stroke-linecap="round">
+            <line x1="32" y1="32" x2="32" y2="24"/><line x1="32" y1="32" x2="39" y2="28"/><line x1="32" y1="32" x2="37" y2="38"/><line x1="32" y1="32" x2="27" y2="38"/><line x1="32" y1="32" x2="25" y2="28"/>
+          </g>
+          <g fill="#e9b44c"><circle cx="32" cy="23" r="2.6"/><circle cx="40" cy="27" r="2.6"/><circle cx="38" cy="39" r="2.6"/><circle cx="26" cy="39" r="2.6"/><circle cx="24" cy="27" r="2.6"/></g>
+        </symbol>
+        <symbol id="art-coin" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="24" fill="#f6c453"/>
+          <circle cx="32" cy="32" r="24" fill="none" stroke="#d99a2b" stroke-width="3"/>
+          <circle cx="32" cy="32" r="18" fill="none" stroke="#d99a2b" stroke-width="2" stroke-dasharray="3 4"/>
+          <rect x="25" y="25" width="14" height="14" rx="2" fill="#fff4e8" stroke="#d99a2b" stroke-width="2.5"/>
+          <circle cx="22" cy="20" r="3" fill="#ffe9b8"/>
+        </symbol>
+        <symbol id="art-ingot" viewBox="0 0 64 64">
+          <path d="M10 38q-2 14 14 14h16q16 0 14-14-8 6-22 6t-22-6z" fill="#f6c453" stroke="#d99a2b" stroke-width="2.5"/>
+          <ellipse cx="32" cy="34" rx="15" ry="11" fill="#ffd97a" stroke="#d99a2b" stroke-width="2.5"/>
+          <ellipse cx="26" cy="30" rx="5" ry="3" fill="#fff0c4"/>
+        </symbol>
+        <symbol id="art-tangerine" viewBox="0 0 64 64">
+          <circle cx="32" cy="38" r="20" fill="#f59a4e"/>
+          <circle cx="24" cy="31" r="4" fill="#ffc38f"/>
+          <path d="M32 19q2-9 12-10-1 10-12 10z" fill="#5da88a"/>
+          <path d="M32 20q0-6 4-9" fill="none" stroke="#2f6f5c" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="26" cy="38" r="2.2" fill="#5a3d2e"/><circle cx="38" cy="38" r="2.2" fill="#5a3d2e"/>
+          <path d="M27 44q5 4 10 0" fill="none" stroke="#5a3d2e" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="21" cy="43" r="3" fill="#fbd9cc"/><circle cx="43" cy="43" r="3" fill="#fbd9cc"/>
+        </symbol>
+        <symbol id="art-cat" viewBox="0 0 64 64">
+          <path d="M16 22l-3-12 13 6M48 22l3-12-13 6" fill="#fff3e4" stroke="#e0b48f" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="32" cy="36" r="21" fill="#fff8f1" stroke="#e0b48f" stroke-width="2.5"/>
+          <circle cx="32" cy="18" r="6" fill="#f28b74"/>
+          <path d="M24 34q3-3 6 0M34 34q3-3 6 0" fill="none" stroke="#5a3d2e" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M29 42q3 3 6 0" fill="none" stroke="#5a3d2e" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="20" cy="41" r="3.4" fill="#fbd9cc"/><circle cx="44" cy="41" r="3.4" fill="#fbd9cc"/>
+          <path d="M8 38h8M48 38h8" stroke="#e0b48f" stroke-width="2" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="art-cloud" viewBox="0 0 64 64">
+          <path d="M14 44a10 10 0 0 1 2-19.8A14 14 0 0 1 43 20a11 11 0 0 1 7 20.6c-2 2-5 3.4-9 3.4H22q-6 0-8-4z" fill="#dff0e8" stroke="#9fd3bc" stroke-width="2.5"/>
+          <path d="M24 36q8-6 16 0" fill="none" stroke="#5da88a" stroke-width="2.5" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="art-sparkle" viewBox="0 0 64 64">
+          <path d="M32 6l5 17 17 9-17 9-5 17-5-17-17-9 17-9z" fill="#f6c453"/>
+          <circle cx="50" cy="14" r="4" fill="#f6a8b8"/><circle cx="13" cy="48" r="3.4" fill="#9fd3bc"/>
+        </symbol>
+      </defs>
+    </svg>
+    <main class="wrap">
+      <!-- Hero -->
+      <section class="hero">
+        <svg class="garland" viewBox="0 0 880 118" aria-hidden="true">
+          <path d="M-10 6 Q 220 78 440 34 T 890 6" fill="none" stroke="#d9a05b" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/>
+          <use href="#art-plum" x="36" y="22" width="44" height="44"/>
+          <use href="#art-lantern" x="128" y="30" width="56" height="56"/>
+          <use href="#art-coin" x="228" y="40" width="42" height="42"/>
+          <use href="#art-tangerine" x="318" y="34" width="50" height="50"/>
+          <use href="#art-cat" x="412" y="30" width="56" height="56"/>
+          <use href="#art-plum" x="512" y="34" width="50" height="50"/>
+          <use href="#art-ingot" x="604" y="42" width="48" height="48"/>
+          <use href="#art-lantern-mint" x="692" y="30" width="56" height="56"/>
+          <use href="#art-sparkle" x="792" y="24" width="44" height="44"/>
+        </svg>
+        <svg class="deco d1" aria-hidden="true"><use href="#art-lantern"/></svg>
+        <svg class="deco d2" aria-hidden="true"><use href="#art-plum"/></svg>
+        <svg class="deco d3" aria-hidden="true"><use href="#art-tangerine"/></svg>
+        <svg class="deco d4" aria-hidden="true"><use href="#art-cat"/></svg>
+
+        <span class="kicker">年度代表字</span>
+        <h1>今年，你的<span class="accent">一字</span>是什麼？</h1>
+        <p class="lede">
+          每年年底，日本選「今年の漢字」、臺灣選「年度代表字」、英語世界選 Word of the Year——
+          用一個字，為一整年下註腳。現在，換你為自己選字：回顧今年，再為明年許一個方向。
+        </p>
+        <div class="tiles" aria-hidden="true">
+          <div class="tile">
+            <svg class="tile-art left" aria-hidden="true"><use href="#art-coin"/></svg>
+            <div class="year" id="tileYearNow">今年</div>
+            <div class="big">？</div>
+            <div class="label">今年代表字</div>
+            <div class="seal">今</div>
+          </div>
+          <div class="tile next-tile">
+            <svg class="tile-art right" aria-hidden="true"><use href="#art-cloud"/></svg>
+            <div class="year" id="tileYearNext">明年</div>
+            <div class="big">？</div>
+            <div class="label">明年預測字</div>
+            <div class="seal">明</div>
+          </div>
+        </div>
+        <div class="cta-row">
+          <button class="btn-primary" id="startBtn" type="button">開始選字</button>
+          <p class="cta-note">共 12 題：前 6 題回顧今年、後 6 題展望明年，答完在同一個畫面揭曉兩個字・約 2 分鐘，憑直覺作答就好</p>
+        </div>
+      </section>
+
+      <!-- Principles -->
+      <section class="principles">
+        <div class="title-art" aria-hidden="true"><svg><use href="#art-plum"/></svg><svg><use href="#art-sparkle"/></svg><svg><use href="#art-plum"/></svg></div>
+        <h2>全世界選代表字的共同規則</h2>
+        <p class="sub">
+          不論是日本的漢字、臺灣的代表字，還是英語世界的年度詞彙，選字的方法其實相通。
+          這個網站也依照同樣的原則，為你配出屬於你的兩個字。
+        </p>
+        <div class="principle-grid">
+          <div class="principle">
+            <svg class="p-art" aria-hidden="true"><use href="#art-lantern"/></svg>
+            <div class="num">壹</div>
+            <h3>回顧真實經歷</h3>
+            <p>代表字不是憑空想像，而是從這一年的事件與感受中提煉出來。前 6 題陪你回顧今年，為今年的那個字打底。</p>
+          </div>
+          <div class="principle">
+            <svg class="p-art" aria-hidden="true"><use href="#art-cat"/></svg>
+            <div class="num">貳</div>
+            <h3>凝聚共同感受</h3>
+            <p>好字能一字傳神，說出許多人共同的心情。你的選擇會被歸納成幾種傾向，再從今年 100 個候選字中，挑出最能代表你的那一個。</p>
+          </div>
+          <div class="principle">
+            <svg class="p-art" aria-hidden="true"><use href="#art-tangerine"/></svg>
+            <div class="num">參</div>
+            <h3>指向未來期許</h3>
+            <p>選字不只回顧，也寄託願望。後 6 題展望明年，從另一組 100 個不重複的字中，為你預測明年的方向與祝福；兩個字會並排在同一個畫面揭曉。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quiz -->
+      <section class="quiz" id="quiz">
+        <div class="quiz-card">
+          <div class="quiz-meta">
+            <span class="quiz-section" id="quizSection">今年回顧</span>
+            <span class="quiz-count" id="quizCount">第 1 / 12 題</span>
+          </div>
+          <div class="progress" role="progressbar" aria-label="作答進度" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="progressWrap">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <div id="quizBody">
+            <p class="question" id="questionText" aria-live="polite"></p>
+            <div class="options" id="options"></div>
+          </div>
+          <div class="quiz-nav">
+            <button class="btn-ghost" id="backBtn" type="button" disabled>← 上一題</button>
+            <span class="quiz-hint">點選答案後自動進入下一題</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 揭曉：今年與明年兩個字並排在同一個畫面 -->
+      <section class="result" id="result" aria-live="polite">
+        <div class="title-art" aria-hidden="true"><svg><use href="#art-lantern"/></svg><svg><use href="#art-plum"/></svg><svg><use href="#art-lantern-mint"/></svg></div>
+        <h2 class="section-title">今年與明年，你的兩個字</h2>
+        <p class="sub" id="resultSub"></p>
+        <div class="result-grid">
+          <article class="result-card">
+            <svg class="card-art left" aria-hidden="true"><use href="#art-tangerine"/></svg>
+            <div class="year-line">
+              <span class="year" id="nowYearLabel"></span>
+              <span class="kind">今年代表字</span>
+            </div>
+            <div class="big-char reveal" id="nowChar"></div>
+            <p class="gloss" id="nowGloss"></p>
+            <div class="trait-line" id="nowTraits"></div>
+            <p class="feedback" id="nowFeedback"></p>
+            <p class="second" id="nowSecond"></p>
+            <div class="action"><strong>給今年的你｜</strong><span id="nowAction"></span></div>
+          </article>
+          <article class="result-card next-card">
+            <svg class="card-art right" aria-hidden="true"><use href="#art-cat"/></svg>
+            <div class="year-line">
+              <span class="year" id="nextYearLabel"></span>
+              <span class="kind">明年預測字</span>
+            </div>
+            <div class="big-char reveal reveal-delay" id="nextChar"></div>
+            <p class="gloss" id="nextGloss"></p>
+            <div class="trait-line" id="nextTraits"></div>
+            <p class="feedback" id="nextFeedback"></p>
+            <p class="second" id="nextSecond"></p>
+            <div class="action"><strong>明年小行動｜</strong><span id="nextAction"></span></div>
+          </article>
+        </div>
+        <div class="result-actions">
+          <button class="btn-primary" id="copyBtn" type="button">複製結果文字</button>
+          <button class="btn-secondary" id="downloadBtn" type="button">下載字卡圖片</button>
+          <button class="btn-secondary" id="retakeBtn" type="button">再測一次</button>
+        </div>
+        <p class="method-note">
+          選字方式：今年與明年各有 100 個候選字，兩組互不重複、也不使用同義字，
+          所以你的兩個字保證不同。明年預測字是依你的期許配出的方向與祝福，不是命運的定論——
+          明年真正的代表字，由你親手寫下。
+        </p>
+      </section>
+
+      <footer>
+        <p class="footer-tagline">一字一年 ・ 為自己留下註腳</p>
+        <p class="copyright"><span id="copyrightLine">© 2026 gabcichen</span>・版權所有，保留一切權利</p>
+        <p class="copyright-note">
+          本網站之文字、題目、字庫與版面設計，其著作權與智慧財產權均歸 gabcichen 所有；
+          未經授權，不得重製、轉載、改作或商業使用。你的測驗結果與字卡，歡迎個人分享。
+        </p>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      /* ============================================================
+         字庫：10 種傾向 × 每種 10 字 = 今年 100 字、明年 100 字
+         兩組互不重複、不使用同義字。
+         每字附一句字義說明（gloss），回饋文字依傾向撰寫。
+         ============================================================ */
+      var CATEGORIES = [
+        {
+          id: "resilience", name: "堅韌",
+          now: [["韌","柔而不折、越壓越有彈性"],["撐","把日子穩穩托住"],["守","守住重要的人與事"],["穩","在風浪裡站得穩"],["根","向下扎根、穩住自己"],["磐","沉著如磐石"],["毅","一步一步、不輕言放棄"],["耐","把時間熬成力量"],["承","接住責任與變化"],["挺","挺過最難的那一段"]],
+          next: [["勇","帶著害怕仍向前走"],["勁","把力氣用在對的地方"],["剛","溫柔而有原則"],["立","站穩自己的位置"],["昂","抬頭迎向新局"],["奮","主動為目標出力"],["健","讓身心一起強健"],["拓","把路走得更寬"],["進","穩穩向前推進"],["勝","贏過昨天的自己"]],
+          nowText: "這一年你未必過得輕鬆，卻一次又一次把日子接住。「{ch}」說的正是{g}——那些沒人看見的堅持，都算數。你已經證明自己比想像中更能承受，也請記得，休息不是退步，是讓力量回來。",
+          nowAction: "謝謝今年這麼努力的你，找一天好好休息，不用證明什麼。",
+          nextText: "明年的「{ch}」，邀請你{g}。你不需要變成另一個人，只要把今年練出的韌性，轉成主動選擇方向的力量。",
+          nextAction: "每週留一個時段運動或散步，先把身體的電量充回來。"
+        },
+        {
+          id: "warmth", name: "溫暖",
+          now: [["暖","把溫度帶給身邊的人"],["慰","在低潮時給人安慰"],["惜","珍惜相處的時光"],["念","把人放在心上惦記"],["陪","靜靜陪在重要的人身邊"],["抱","給人一個安心的擁抱"],["柔","以柔軟回應世界的堅硬"],["慈","心懷慈悲與體諒"],["恩","記得別人給過的好"],["愛","把愛放在心裡也說出口"]],
+          next: [["善","以善意待人待己"],["惠","把好意化成實際的幫助"],["和","讓關係回到和諧"],["厚","以厚道回應世界的尖銳"],["容","容得下不同的人與意見"],["恕","放過別人的無心，也放過自己"],["誠","真誠地說出心裡的話"],["信","成為值得信任、也信任自己的人"],["義","在重要的事上站得住"],["禮","以禮相待，讓相處有分寸也有溫度"]],
+          nowText: "今年的你，把很多心力放在人身上。「{ch}」是{g}，也是你給身邊人的感受。被你惦記的人，其實都感受得到；也請把同樣的溫柔，留一份給自己。",
+          nowAction: "想一想今年誰陪過你，傳一句謝謝給他，也謝謝自己。",
+          nextText: "明年的「{ch}」提醒你{g}。善意不用很大聲，一句問候、一次主動聯絡，就能讓關係慢慢升溫。",
+          nextAction: "每個月主動聯絡一位許久沒說話、但你惦記的人。"
+        },
+        {
+          id: "breakthrough", name: "突破",
+          now: [["破","打破舊有的僵局"],["闖","硬著頭皮闖過難關"],["變","在變化裡重新適應"],["轉","在轉彎處找到新方向"],["衝","鼓起勇氣向前衝"],["越","跨過一道又一道門檻"],["啟","開啟一段新的篇章"],["醒","在某個時刻忽然想通"],["翻","把局面翻轉過來"],["逆","在逆境裡不低頭"]],
+          next: [["新","迎接全新的開始"],["開","打開一扇新的門"],["飛","讓夢想離地起飛"],["躍","勇敢跳向更高的地方"],["升","一步步向上提升"],["達","抵達你設定的目標"],["成","把想做的事做成"],["圓","讓心願慢慢圓滿"],["亮","讓自己被看見、發光"],["展","把舞台展開得更寬"]],
+          nowText: "今年的變化沒有少過你。「{ch}」說的是{g}——你不是被推著走，你是在一次次調整裡，長出了新的自己。辛苦了，這些轉折都會成為明年的底氣。",
+          nowAction: "回顧今年跨過的一個難關，把它寫下來，提醒自己做得到。",
+          nextText: "明年的「{ch}」，是{g}的一年。機會往往留給先伸手的人，你今年累積的勇氣，正好派上用場。",
+          nextAction: "選一件一直想試的事，在明年第一季就排進日曆。"
+        },
+        {
+          id: "calm", name: "沉澱",
+          now: [["靜","在喧鬧裡守住安靜"],["安","讓心慢慢安定下來"],["沉","沉得住氣、不慌亂"],["止","懂得停下來喘口氣"],["凝","把心神凝聚在當下"],["澱","讓經歷沉澱成智慧"],["緩","放慢腳步、不被催趕"],["淡","看淡得失、自在從容"],["空","清空心裡的雜音"],["澄","讓思緒變得清澈"]],
+          next: [["怡","怡然自得地過日子"],["閒","為自己留一點閒暇"],["舒","把身心舒展開來"],["泰","泰然面對起伏"],["清","把生活過得清爽明白"],["朗","心境開朗明亮"],["淨","保持內心的乾淨純粹"],["悠","悠然地走自己的步調"],["恬","恬淡知足"],["泊","淡泊名利、心無掛礙"]],
+          nowText: "今年的你，學會了和自己相處。「{ch}」是{g}，這不是退縮，而是知道什麼值得放在心上。願你帶著這份安定，慢慢走進新的一年。",
+          nowAction: "為今年留一個安靜的夜晚，什麼都不做，只是好好待著。",
+          nextText: "明年的「{ch}」，邀請你{g}。慢，不是落後；當心安靜下來，方向反而看得更清楚。",
+          nextAction: "每天留十分鐘不滑手機的時間，散步、喝茶或只是發呆。"
+        },
+        {
+          id: "connection", name: "連結",
+          now: [["連","與人緊緊相連"],["結","與人結伴同行"],["聚","與重要的人相聚"],["依","彼此依靠扶持"],["遇","遇見對的人"],["緣","珍惜難得的緣分"],["橋","成為人與人之間的橋樑"],["群","在一群人裡找到歸屬"],["攜","攜手一起向前"],["牽","牽起彼此的手"]],
+          next: [["盟","與志同道合的人結盟"],["友","交到真心相待的朋友"],["鄰","與身邊的人和睦相處"],["團","和團隊一起完成大事"],["合","與人合作、彼此成全"],["共","與人共享成果與喜悅"],["享","分享你的經驗與好意"],["應","回應他人的需要"],["響","讓你的聲音得到回響"],["通","讓溝通暢通無阻"]],
+          nowText: "回頭看今年，最珍貴的往往不是完成了什麼，而是和誰一起走過。「{ch}」說的是{g}——謝謝那些陪你的人，也謝謝願意打開心的你。",
+          nowAction: "翻一翻今年的照片，挑一張和重要的人的合照存好。",
+          nextText: "明年的「{ch}」，是{g}的一年。一個人走得快，一群人走得遠；明年，適合把身邊的人聚起來。",
+          nextAction: "主動約一次聚會，或加入一個你有興趣的團體。"
+        },
+        {
+          id: "explore", name: "探索",
+          now: [["探","探索未知的領域"],["尋","尋找心中的答案"],["問","勇於提問、不怕不懂"],["望","望向更遠的地方"],["行","用雙腳走出見識"],["遊","在旅途中打開眼界"],["觀","細心觀察世界"],["聽","傾聽不同的聲音"],["試","勇敢嘗試新事物"],["學","持續學習、充實自己"]],
+          next: [["覽","覽遍更多風景與書頁"],["歷","親身經歷、累積閱歷"],["訪","拜訪想見的人與地方"],["渡","渡過一道新的關卡"],["遠","走向更遠的目標"],["廣","把眼界放得更廣"],["深","把一件事鑽研得更深"],["索","探索心底真正的渴望"],["知","求知若渴、保持好奇"],["悟","在經歷中領悟道理"]],
+          nowText: "今年的你，沒有停在原地。「{ch}」是{g}，每一次好奇、每一次嘗試，都在悄悄擴大你的世界。這份好奇心，是很珍貴的禮物。",
+          nowAction: "記下今年最有收穫的一次嘗試，它會是明年的起點。",
+          nextText: "明年的「{ch}」，邀請你{g}。世界比想像中大，你的好奇心會帶你去對的地方。",
+          nextAction: "每季安排一次小旅行，或讀一本完全不同領域的書。"
+        },
+        {
+          id: "order", name: "秩序",
+          now: [["整","把混亂整理成形"],["理","把事情理出頭緒"],["序","讓生活回到秩序"],["律","以自律穩住節奏"],["衡","在多重角色間取得平衡"],["節","懂得節制與取捨"],["規","為自己立下規矩"],["簡","化繁為簡、去蕪存菁"],["齊","把步調調整整齊"],["儉","珍惜資源、不浪費"]],
+          next: [["劃","為目標劃出藍圖"],["籌","提前籌備所需的資源"],["備","做好萬全的準備"],["準","精準地朝目標前進"],["度","拿捏好分寸與節奏"],["法","找到適合自己的方法"],["式","建立屬於自己的生活方式"],["效","讓努力產生真正的效益"],["積","一點一滴累積成果"],["算","精打細算、善用資源"]],
+          nowText: "今年的你，在忙亂裡努力把日子過好。「{ch}」說的是{g}——這份用心，讓生活沒有被忙碌吞沒。請也記得，秩序是為了讓你自由，不是綁住你。",
+          nowAction: "肯定自己今年撐起的日常，那一點都不容易。",
+          nextText: "明年的「{ch}」，是{g}的一年。當節奏穩下來，你會發現自己其實有更多時間，去做真正重要的事。",
+          nextAction: "每週日花十五分鐘，排好下一週最重要的三件事。"
+        },
+        {
+          id: "joy", name: "喜悅",
+          now: [["喜","迎來值得欣喜的消息"],["笑","笑聲陪你走過日常"],["趣","在生活裡找到樂趣"],["甜","嚐到努力後的甜美"],["幸","幸運地被眷顧"],["福","福氣悄悄來到身邊"],["豐","迎來豐盛的收穫"],["潤","日子被溫潤地滋養"],["燦","笑容燦爛明亮"],["慶","有值得慶祝的時刻"]],
+          next: [["悅","心悅誠服地享受生活"],["榮","迎來榮耀與肯定"],["興","興致勃勃地投入熱愛"],["暢","暢快地做自己"],["旺","運勢與人氣都旺起來"],["華","綻放屬於你的光華"],["盈","收穫盈滿、心滿意足"],["蜜","日子甜蜜如蜜"],["彩","生活色彩繽紛"],["光","成為照亮自己與他人的光"]],
+          nowText: "今年的你，心裡留下了不少光。「{ch}」是{g}，這些快樂不是理所當然，是你用心生活換來的。願這份喜悅，陪你走得更遠。",
+          nowAction: "把今年最開心的一件事告訴一個人，讓快樂再發生一次。",
+          nextText: "明年的「{ch}」，邀請你{g}。快樂不需要等大事發生，從今天起，就練習把小確幸收進口袋。",
+          nextAction: "準備一本「好事本」，每週記下一件讓你開心的小事。"
+        },
+        {
+          id: "release", name: "釋放",
+          now: [["放","放下心中的執著"],["捨","捨得放手、騰出空間"],["忘","忘掉不愉快的過去"],["散","讓煩惱隨風消散"],["解","解開心中的結"],["卸","卸下肩上的重擔"],["離","離開不適合的人事物"],["斷","斷開消耗你的關係"],["歸","回到自己、找回初心"],["還","把時間還給自己"]],
+          next: [["輕","輕裝上陣、不背負太多"],["自","做真實的自己"],["由","由自己決定方向"],["闊","心胸開闊、海闊天空"],["逸","安逸自在地生活"],["灑","瀟灑地揮別過去"],["脫","脫離舊有的束縛"],["飄","隨風飄向新的地方"],["漫","漫步在喜歡的風景裡"],["隨","隨心而行、順其自然"]],
+          nowText: "今年的你，練習了放手。「{ch}」說的是{g}，這需要很大的勇氣。放下不是失去，而是把手空出來，迎接更適合你的東西。",
+          nowAction: "對今年放下的那件事，輕輕說一聲謝謝，然後向前看。",
+          nextText: "明年的「{ch}」，是{g}的一年。你已經卸下不少重量，明年，就輕輕地、自由地往前走吧。",
+          nextAction: "每個月清理一個角落——房間、手機，或心裡的一件小事。"
+        },
+        {
+          id: "create", name: "創造",
+          now: [["耕","默默耕耘、不問收穫"],["種","種下一顆希望的種子"],["築","一磚一瓦築起夢想"],["造","親手打造想要的生活"],["織","把日子織成美好的圖案"],["寫","寫下屬於你的故事"],["畫","為生活添上色彩"],["磨","磨練自己的技藝"],["煉","在歷練中煉出心性"],["養","培養耐心與實力"]],
+          next: [["創","創造屬於你的作品"],["作","動手做出想做的事"],["構","構思一個新的計畫"],["建","建立穩固的基礎"],["塑","塑造理想中的自己"],["雕","細心雕琢每一個細節"],["吟","吟詠生活中的美好"],["歌","唱出心中的歌"],["舞","舞出自己的節奏"],["夢","勇敢追逐心中的夢"]],
+          nowText: "今年的你，把心力投進了長期的事。「{ch}」是{g}，成果或許還沒完全顯現，但根已經扎下去了。時間會站在認真的人這邊。",
+          nowAction: "看看今年累積的進度，哪怕只有一點點，都值得肯定。",
+          nextText: "明年的「{ch}」，邀請你{g}。靈感常常在動手之後才出現，先開始，就對了。",
+          nextAction: "把想做的事拆成最小的一步，本週就完成第一步。"
+        }
+      ];
+
+      /* 字庫自我檢查：今年 100 字、明年 100 字、互不重複 */
+      (function validatePool() {
+        var nowSet = {}, nextSet = {}, nowCount = 0, nextCount = 0, dup = [];
+        CATEGORIES.forEach(function (c) {
+          c.now.forEach(function (e) { nowCount++; if (nowSet[e[0]] || nextSet[e[0]]) dup.push(e[0]); nowSet[e[0]] = 1; });
+          c.next.forEach(function (e) { nextCount++; if (nowSet[e[0]] || nextSet[e[0]]) dup.push(e[0]); nextSet[e[0]] = 1; });
+        });
+        if (nowCount !== 100 || nextCount !== 100 || dup.length) {
+          console.warn("字庫檢查未通過", nowCount, nextCount, dup);
+        }
+      })();
+
+      /* ============================================================
+         題目：前 6 題回顧今年，後 6 題展望明年。
+         每個選項對應一種傾向（cat），第一題權重較高。
+         ============================================================ */
+      var QUESTIONS = [
+        { section: "今年回顧", text: "回想今年，最常陪著你的感受是？", options: [
+          { t: "事情很多，但我還是撐過來了", cat: "resilience" },
+          { t: "有些疲憊，想慢下來喘口氣", cat: "calm" },
+          { t: "和重要的人一起經歷了許多", cat: "connection" },
+          { t: "變化來得快，常常要重新適應", cat: "breakthrough" }
+        ]},
+        { section: "今年回顧", text: "今年最大的挑戰，比較像哪一種？", options: [
+          { t: "計劃趕不上變化，只能邊走邊調整", cat: "breakthrough" },
+          { t: "責任變多，時間被切得很碎", cat: "order" },
+          { t: "心裡放不下某些人，或某些事", cat: "warmth" },
+          { t: "努力了很久，卻還看不到成果", cat: "create" }
+        ]},
+        { section: "今年回顧", text: "今年你把最多的力氣，花在哪裡？", options: [
+          { t: "照顧家人、朋友或身邊的人", cat: "warmth" },
+          { t: "學習新東西、探索沒試過的領域", cat: "explore" },
+          { t: "把生活與工作整理出秩序", cat: "order" },
+          { t: "完成一件需要長期投入的事", cat: "create" }
+        ]},
+        { section: "今年回顧", text: "今年哪個畫面，最讓你難忘？", options: [
+          { t: "咬著牙完成某件事的那一刻", cat: "resilience" },
+          { t: "和某個人相視而笑的瞬間", cat: "joy" },
+          { t: "終於想通、放下某件事的夜晚", cat: "release" },
+          { t: "第一次踏進陌生地方的新鮮感", cat: "explore" }
+        ]},
+        { section: "今年回顧", text: "如果今年是一種天氣，它會是？", options: [
+          { t: "風雨交加，但天總會亮", cat: "resilience" },
+          { t: "微風晴天，偶爾飄點小雨", cat: "calm" },
+          { t: "雲開見日，越來越明亮", cat: "joy" },
+          { t: "季節交替，正在換季", cat: "breakthrough" }
+        ]},
+        { section: "今年回顧", text: "今年教會你最重要的一課是？", options: [
+          { t: "人與人之間的陪伴最珍貴", cat: "connection" },
+          { t: "先照顧好自己，才有力氣往前", cat: "calm" },
+          { t: "捨得放下，才有空間迎接新的", cat: "release" },
+          { t: "慢慢累積，時間會給答案", cat: "create" }
+        ]},
+        { section: "明年展望", text: "明年，你最想先改變的是？", options: [
+          { t: "不再被忙亂推著走", cat: "order" },
+          { t: "勇敢跨出舒適圈一步", cat: "breakthrough" },
+          { t: "把身體與心情照顧好", cat: "resilience" },
+          { t: "和重要的人有更多相處時間", cat: "connection" }
+        ]},
+        { section: "明年展望", text: "明年想把力氣，優先放在哪裡？", options: [
+          { t: "創造一件屬於自己的作品或成果", cat: "create" },
+          { t: "學習與探索，讓眼界更寬", cat: "explore" },
+          { t: "經營關係，陪伴重要的人", cat: "warmth" },
+          { t: "建立穩定節奏與好習慣", cat: "order" }
+        ]},
+        { section: "明年展望", text: "面對明年的未知，你希望自己？", options: [
+          { t: "沉著一點，不急著下結論", cat: "calm" },
+          { t: "主動一點，先試了再說", cat: "breakthrough" },
+          { t: "柔軟一點，允許事情不完美", cat: "release" },
+          { t: "堅定一點，守住自己的方向", cat: "resilience" }
+        ]},
+        { section: "明年展望", text: "明年想要的生活節奏是？", options: [
+          { t: "熱鬧充實，笑聲多一點", cat: "joy" },
+          { t: "從容自在，留白多一點", cat: "release" },
+          { t: "規律踏實，一步一步累積", cat: "order" },
+          { t: "新鮮多變，常常有驚喜", cat: "explore" }
+        ]},
+        { section: "明年展望", text: "想送給明年的自己一句提醒，比較接近？", options: [
+          { t: "你比自己想的更有力量", cat: "resilience" },
+          { t: "別忘了享受沿途的風景", cat: "joy" },
+          { t: "把心打開，好事會靠近", cat: "warmth" },
+          { t: "想做的事，就從第一步開始", cat: "create" }
+        ]},
+        { section: "明年展望", text: "明年最期待看見的畫面是？", options: [
+          { t: "和一群人一起完成一件事", cat: "connection" },
+          { t: "站在新的地方，看見新的風景", cat: "explore" },
+          { t: "目標達成，心裡踏實滿足", cat: "breakthrough" },
+          { t: "日子安穩，家人朋友都好", cat: "calm" }
+        ]}
+      ];
+
+      var MARKS = ["甲", "乙", "丙", "丁"];
+      var thisYear = new Date().getFullYear();
+      var nextYear = thisYear + 1;
+
+      /* 版權：署名 gabcichen，起始年 2026，跨年自動顯示年份區間 */
+      var COPYRIGHT_START = 2026;
+      function copyrightText() {
+        var years = thisYear > COPYRIGHT_START
+          ? COPYRIGHT_START + "–" + thisYear
+          : String(COPYRIGHT_START);
+        return "© " + years + " gabcichen";
+      }
+
+      /* 一次答完 12 題：前 6 題今年、後 6 題明年，兩個字同畫面揭曉 */
+      var current = 0;
+      var answers = new Array(QUESTIONS.length).fill(-1);
+      var advancing = false;
+      var nowResult = null;
+      var nextResult = null;
+      var lastResult = null;
+
+      var el = function (id) { return document.getElementById(id); };
+      el("tileYearNow").textContent = thisYear + " 年";
+      el("tileYearNext").textContent = nextYear + " 年";
+      el("copyrightLine").textContent = copyrightText();
+
+      function catById(id) {
+        for (var i = 0; i < CATEGORIES.length; i++) {
+          if (CATEGORIES[i].id === id) return CATEGORIES[i];
+        }
+        return CATEGORIES[0];
+      }
+
+      function renderQuestion() {
+        var q = QUESTIONS[current];
+        el("quizSection").textContent =
+          (current < 6 ? "今年回顧・" + thisYear : "明年展望・" + nextYear);
+        el("quizCount").textContent = "第 " + (current + 1) + " / 12 題";
+        el("progressBar").style.width = (current / 12 * 100) + "%";
+        el("progressWrap").setAttribute("aria-valuenow", String(current));
+        el("questionText").textContent = q.text;
+        el("backBtn").disabled = current === 0;
+
+        var box = el("options");
+        box.innerHTML = "";
+        q.options.forEach(function (opt, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option" + (answers[current] === idx ? " selected" : "");
+          btn.setAttribute("aria-pressed", answers[current] === idx ? "true" : "false");
+          var mark = document.createElement("span");
+          mark.className = "mark";
+          mark.textContent = MARKS[idx];
+          var label = document.createElement("span");
+          label.textContent = opt.t;
+          btn.appendChild(mark);
+          btn.appendChild(label);
+          btn.addEventListener("click", function () { choose(idx); });
+          box.appendChild(btn);
+        });
+
+        var body = el("quizBody");
+        body.classList.remove("fade-swap");
+        void body.offsetWidth;
+        body.classList.add("fade-swap");
+      }
+
+      function choose(idx) {
+        if (advancing) return;
+        answers[current] = idx;
+        var buttons = el("options").children;
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].classList.toggle("selected", i === idx);
+          buttons[i].setAttribute("aria-pressed", i === idx ? "true" : "false");
+        }
+        advancing = true;
+        setTimeout(function () {
+          advancing = false;
+          if (current < QUESTIONS.length - 1) {
+            current++;
+            renderQuestion();
+          } else {
+            showResult();
+          }
+        }, 320);
+      }
+
+      /* 依一段題目（今年或明年）計分，回傳傾向排序與選出的字 */
+      function computeSection(startIdx, poolKey) {
+        var scores = {}, lastSeen = {}, flavor = 0;
+        CATEGORIES.forEach(function (c) { scores[c.id] = 0; lastSeen[c.id] = -1; });
+        for (var i = startIdx; i < startIdx + 6; i++) {
+          var optIdx = answers[i];
+          var opt = QUESTIONS[i].options[optIdx];
+          var weight = (i === startIdx) ? 3 : 2;
+          scores[opt.cat] += weight;
+          lastSeen[opt.cat] = i;
+          flavor += (i * 3 + optIdx * 7 + opt.cat.length) % 10;
+        }
+        var ranked = CATEGORIES.slice().sort(function (a, b) {
+          if (scores[b.id] !== scores[a.id]) return scores[b.id] - scores[a.id];
+          return lastSeen[b.id] - lastSeen[a.id];
+        });
+        var top = ranked[0];
+        var pool = top[poolKey];
+        var entry = pool[(flavor + scores[top.id]) % pool.length];
+        return {
+          category: top,
+          second: ranked[1],
+          third: ranked[2],
+          scores: scores,
+          char: entry[0],
+          gloss: entry[1]
+        };
+      }
+
+      function fill(template, ch, gloss) {
+        return template.split("{ch}").join(ch).split("{g}").join(gloss);
+      }
+
+      function traitChips(result) {
+        var html = '<span class="chip main">' + result.category.name + "</span>";
+        if (result.scores[result.second.id] > 0) {
+          html += '<span class="chip">' + result.second.name + "</span>";
+        }
+        if (result.scores[result.third.id] > 0 && result.scores[result.third.id] >= 3) {
+          html += '<span class="chip">' + result.third.name + "</span>";
+        }
+        return html;
+      }
+
+      function scrollToId(id) {
+        setTimeout(function () {
+          el(id).scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 60);
+      }
+
+      function restartReveal(ids) {
+        ids.forEach(function (id) {
+          var node = el(id);
+          node.classList.remove("reveal");
+          void node.offsetWidth;
+          node.classList.add("reveal");
+        });
+      }
+
+      function hideAllStages() {
+        el("quiz").classList.add("is-hidden");
+        el("result").classList.remove("show");
+      }
+
+      function showQuiz() {
+        current = 0;
+        hideAllStages();
+        el("quiz").classList.remove("is-hidden");
+        renderQuestion();
+        scrollToId("quiz");
+      }
+
+      function clearRevealedText() {
+        ["resultSub", "nowYearLabel", "nowChar", "nowGloss", "nowFeedback", "nowSecond", "nowAction",
+         "nextYearLabel", "nextChar", "nextGloss", "nextFeedback", "nextSecond", "nextAction"].forEach(function (id) {
+          el(id).textContent = "";
+        });
+        ["nowTraits", "nextTraits"].forEach(function (id) {
+          el(id).innerHTML = "";
+        });
+      }
+
+      /* 答完 12 題：今年與明年兩個字並排在同一個畫面揭曉 */
+      function showResult() {
+        el("progressBar").style.width = "100%";
+        el("progressWrap").setAttribute("aria-valuenow", "12");
+
+        var now = computeSection(0, "now");
+        var next = computeSection(6, "next");
+        nowResult = now;
+        nextResult = next;
+        lastResult = { now: now, next: next };
+
+        el("resultSub").textContent =
+          thisYear + " 年的你由「" + now.char + "」作結，" +
+          nextYear + " 年則由「" + next.char + "」領路。";
+
+        el("nowYearLabel").textContent = thisYear + " 年";
+        el("nowChar").textContent = now.char;
+        el("nowGloss").textContent = "「" + now.char + "」——" + now.gloss;
+        el("nowTraits").innerHTML = traitChips(now);
+        el("nowFeedback").textContent = fill(now.category.nowText, now.char, now.gloss);
+        el("nowSecond").textContent = now.scores[now.second.id] > 0
+          ? "同時，你的答案也透著「" + now.second.name + "」的氣息，讓今年的你多了一層層次。"
+          : "";
+        el("nowAction").textContent = now.category.nowAction;
+
+        el("nextYearLabel").textContent = nextYear + " 年";
+        el("nextChar").textContent = next.char;
+        el("nextGloss").textContent = "「" + next.char + "」——" + next.gloss;
+        el("nextTraits").innerHTML = traitChips(next);
+        el("nextFeedback").textContent = fill(next.category.nextText, next.char, next.gloss);
+        el("nextSecond").textContent = next.scores[next.second.id] > 0
+          ? "而「" + next.second.name + "」會是明年陪著你的另一股力量，值得一起放在心上。"
+          : "";
+        el("nextAction").textContent = next.category.nextAction;
+
+        hideAllStages();
+        el("result").classList.add("show");
+        restartReveal(["nowChar", "nextChar"]);
+        scrollToId("result");
+      }
+
+      function resultPlainText() {
+        if (!lastResult) return "";
+        var now = lastResult.now, next = lastResult.next;
+        return [
+          "【我的代表字】",
+          thisYear + " 年代表字：「" + now.char + "」——" + now.gloss,
+          fill(now.category.nowText, now.char, now.gloss),
+          "",
+          nextYear + " 年預測字：「" + next.char + "」——" + next.gloss,
+          fill(next.category.nextText, next.char, next.gloss),
+          "明年小行動：" + next.category.nextAction,
+          "",
+          "—「代表字」" + copyrightText()
+        ].join("\n");
+      }
+
+      var toastTimer = null;
+      function toast(msg) {
+        var t = el("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+      }
+
+      function copyResult() {
+        var text = resultPlainText();
+        if (!text) return;
+        function done() { toast("已複製，可以貼給朋友看"); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); }
+          catch (e) { toast("複製失敗，請手動選取文字"); }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      /* 下載字卡圖片（Canvas 繪製，1080×1350） */
+      function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+        var chars = text.split("");
+        var line = "", yy = y;
+        for (var i = 0; i < chars.length; i++) {
+          var test = line + chars[i];
+          if (ctx.measureText(test).width > maxWidth && line) {
+            ctx.fillText(line, x, yy);
+            line = chars[i];
+            yy += lineHeight;
+          } else {
+            line = test;
+          }
+        }
+        if (line) { ctx.fillText(line, x, yy); yy += lineHeight; }
+        return yy;
+      }
+
+      function downloadCard() {
+        if (!lastResult) return;
+        var now = lastResult.now, next = lastResult.next;
+        var draw = function () {
+          var W = 1080, H = 1350;
+          var canvas = document.createElement("canvas");
+          canvas.width = W; canvas.height = H;
+          var ctx = canvas.getContext("2d");
+          var serif = '"Noto Serif TC", serif';
+          var kai = '"LXGW WenKai TC", "Noto Serif TC", serif';
+
+          ctx.fillStyle = "#fff4e8";
+          ctx.fillRect(0, 0, W, H);
+          var dotColors = ["rgba(217,85,69,0.35)", "rgba(233,180,76,0.5)", "rgba(95,168,138,0.4)", "rgba(246,168,184,0.55)"];
+          for (var di = 0; di < 90; di++) {
+            ctx.fillStyle = dotColors[di % dotColors.length];
+            ctx.beginPath();
+            ctx.arc((di * 173) % W, (di * 269) % H, 5 + (di % 3) * 2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.strokeStyle = "rgba(185,130,46,0.65)";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(42, 42, W - 84, H - 84);
+
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#b9822e";
+          ctx.font = "600 34px " + serif;
+          ctx.fillText("年 度 代 表 字", W / 2, 138);
+
+          ctx.fillStyle = "#4a3228";
+          ctx.font = "900 54px " + serif;
+          ctx.fillText("我的一字", W / 2, 212);
+
+          function panel(cx, year, kind, ch, gloss) {
+            var pw = 420, ph = 560, x = cx - pw / 2, y = 280;
+            ctx.fillStyle = "#fffdf9";
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(x, y, pw, ph, 26); else ctx.rect(x, y, pw, ph);
+            ctx.fill();
+            ctx.strokeStyle = "rgba(185,130,46,0.45)";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x + 16, y + 16, pw - 32, ph - 32);
+
+            ctx.fillStyle = "#8a6757";
+            ctx.font = "700 32px " + serif;
+            ctx.fillText(year + " 年・" + kind, cx, y + 78);
+
+            ctx.fillStyle = "#5a3d2e";
+            ctx.font = "700 300px " + kai;
+            ctx.fillText(ch, cx, y + 400);
+
+            ctx.fillStyle = "#6d4c3d";
+            ctx.font = "600 33px " + serif;
+            wrapText(ctx, gloss, cx, y + 478, pw - 90, 46);
+
+            /* 印章 */
+            ctx.save();
+            ctx.translate(x + pw - 66, y + ph - 66);
+            ctx.rotate(-0.07);
+            ctx.fillStyle = "#d95545";
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(-34, -34, 68, 68, 10); else ctx.rect(-34, -34, 68, 68);
+            ctx.fill();
+            ctx.fillStyle = "#fff7ea";
+            ctx.font = "700 38px " + serif;
+            ctx.fillText(kind.charAt(0), 0, 14);
+            ctx.restore();
+          }
+
+          panel(W / 2 - 245, thisYear, "今年代表字", now.char, now.gloss);
+          panel(W / 2 + 245, nextYear, "明年預測字", next.char, next.gloss);
+
+          ctx.fillStyle = "#7d5a4d";
+          ctx.font = "400 36px " + serif;
+          var yy = wrapText(ctx, fill(next.category.nextText, next.char, next.gloss), W / 2, 950, W - 220, 56);
+
+          ctx.fillStyle = "#9a7a6a";
+          ctx.font = "400 30px " + serif;
+          var footerY = Math.min(yy + 64, H - 150);
+          ctx.fillText("一字一年 ・ 為自己留下註腳", W / 2, footerY);
+          ctx.font = "400 26px " + serif;
+          ctx.fillText(copyrightText(), W / 2, footerY + 44);
+
+          var a = document.createElement("a");
+          a.download = "代表字-" + thisYear + now.char + "-" + nextYear + next.char + ".png";
+          a.href = canvas.toDataURL("image/png");
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          toast("字卡圖片已下載");
+        };
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(draw);
+        } else {
+          draw();
+        }
+      }
+
+      el("startBtn").addEventListener("click", function () {
+        var target = el("result").classList.contains("show") ? "result" : "quiz";
+        el(target).scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      el("backBtn").addEventListener("click", function () {
+        if (current > 0 && !advancing) {
+          current--;
+          renderQuestion();
+        }
+      });
+      el("copyBtn").addEventListener("click", copyResult);
+      el("downloadBtn").addEventListener("click", downloadCard);
+      el("retakeBtn").addEventListener("click", function () {
+        answers = new Array(QUESTIONS.length).fill(-1);
+        nowResult = null;
+        nextResult = null;
+        lastResult = null;
+        clearRevealedText();
+        showQuiz();
+      });
+
+      renderQuestion();
+    </script>
+  </body>
+</html>
