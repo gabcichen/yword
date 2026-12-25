@@ -443,6 +443,32 @@
       .tab-btn[aria-selected="true"] { background: var(--seal); border-color: var(--seal); color: #fff7ea; box-shadow: 0 10px 24px rgba(217,85,69,.32); }
       .tab-btn.bible-tab[aria-selected="true"] { background: #6b2230; border-color: #6b2230; box-shadow: 0 10px 24px rgba(107,34,48,.35); }
 
+      /* ---------- 使用人數計數器（兩個分頁都看得到） ---------- */
+      .visitor-counter { text-align: center; margin: 16px auto 0; padding: 0 8px; }
+      .vc-pill {
+        display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+        background: rgba(255,253,249,.92); border: 1.5px dashed rgba(185,130,46,.65);
+        border-radius: 999px; padding: 6px 20px 6px 12px;
+        color: #6d4c3d; font-weight: 700; letter-spacing: 0.08em;
+        box-shadow: 0 8px 20px rgba(190,110,70,.12);
+      }
+      .vc-art { width: 30px; height: 30px; flex: none; }
+      .vc-num {
+        color: var(--seal); font-size: 1.3em; font-weight: 900; line-height: 1;
+        font-variant-numeric: tabular-nums; min-width: 1ch; text-align: center;
+      }
+      .vc-num.pop { animation: vcPop 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+      @keyframes vcPop { 0% { transform: scale(0.6); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+      .vc-welcome {
+        background: #dff0e8; color: var(--mint-ink); border-radius: 999px;
+        padding: 1px 12px; font-size: 0.86em; letter-spacing: 0.1em;
+      }
+      .vc-note {
+        margin: 8px auto 0; max-width: 640px; color: var(--faint);
+        font-size: 0.82rem; line-height: 1.65;
+      }
+      @media (prefers-reduced-motion: reduce) { .vc-num.pop { animation: none; } }
+
       /* ---------- 聖經金句分頁 ---------- */
       .bible-hero { text-align: center; padding: 14px 0 8px; }
       .bible-hero .kicker {
@@ -726,6 +752,17 @@
         <button class="tab-btn" id="tabWordBtn" type="button" role="tab" aria-selected="true">代表字</button>
         <button class="tab-btn bible-tab" id="tabBibleBtn" type="button" role="tab" aria-selected="false">聖經金句</button>
       </nav>
+      <div class="visitor-counter" id="visitorCounter">
+        <span class="vc-pill" aria-live="polite">
+          <svg class="vc-art" aria-hidden="true"><use href="#art-cat"/></svg>
+          已有 <span class="vc-num" id="visitorCountNumber">…</span> 人來玩過
+          <span class="vc-welcome is-hidden" id="visitorWelcome">歡迎新朋友！</span>
+        </span>
+        <p class="vc-note">
+          以匿名裝置碼＋IP 雜湊估計人數，同一裝置、同一 IP 不重複計算；
+          本站不蒐集個人資料、不儲存原始 IP。瀏覽器基於隱私無法取得 MAC Address，故以匿名裝置碼代表一台裝置。
+        </p>
+      </div>
       <div id="panelWord" role="tabpanel" aria-label="代表字">
       <!-- Hero -->
       <section class="hero" id="hero">
@@ -3684,6 +3721,242 @@
       syncBibleProfile();
       renderBibleSpread();
 
+    </script>
+    <script>
+      /* ============================================================
+         使用人數計數器（visitor-counter:start）
+         ------------------------------------------------------------
+         判定「新登入／新使用者」的方式：
+         1. MAC Address：瀏覽器基於隱私與安全，任何網頁都無法取得裝置的
+            MAC Address，因此不假裝偵測 MAC，改用「匿名裝置識別碼」——
+            首次造訪時在本機 localStorage 產生一組隨機 UUID，代表一台
+            裝置／一個瀏覽器，不含任何個人資料。
+         2. IP：透過公開 IP 查詢服務取得造訪者的公開 IP，立刻在瀏覽器端
+            以 SHA-256（加本站專屬鹽值）雜湊；原始 IP 不儲存、不顯示、
+            不送往計數後端，本機只留雜湊值。
+         3. 新使用者判定：裝置識別碼未曾計數，或 IP 雜湊未曾計數，
+            就算一個新登入，全站計數 +1；同一裝置＋同一 IP 重複造訪
+            不重複計數。換了 IP（換網路）或換了裝置／瀏覽器，則視為
+            新的一位。已計數的裝置碼與 IP 雜湊集合只存在造訪者本機。
+         4. 全站總數：本站是 GitHub Pages 靜態網站、沒有自己的伺服器，
+            使用免註冊的免費計數 API（Abacus）。只有判定為新使用者時
+            才呼叫 +1，一般造訪只讀取目前總數顯示。
+            ※ 2026-12-25 實測：counterapi.dev 的 v1 已停用（回 410），
+              故選用 Abacus（abacus.jasoncameron.dev），+1／讀取／CORS
+              皆驗證正常。
+         5. 已知限制與日後升級：免費計數 API 任何人知道命名空間都能
+            呼叫 +1，去重也只靠造訪者本機紀錄（清除瀏覽資料會再算
+            一次）。若日後要更嚴謹的伺服器端 IP 去重與防灌水，只需
+            把下方 COUNTER_API_BASE 換成自己的 Cloudflare Worker／
+            Supabase 端點（提供 /hit/<namespace>/<key> 與
+            /get/<namespace>/<key>，回傳 {"value": 總數}），其餘邏輯
+            不必改。計數 API 或 IP 查詢失敗時優雅降級：數字顯示「—」
+            或只以裝置碼判定，不影響網站任何功能。
+         ============================================================ */
+      (function () {
+        "use strict";
+
+        /* ---- 可替換的後端端點（換後端只改這三個常數） ---- */
+        var COUNTER_API_BASE = "https://abacus.jasoncameron.dev";
+        var COUNTER_NAMESPACE = "gabcichen-yword";
+        var COUNTER_KEY = "unique-visitors";
+        var COUNTER_HIT_URL = COUNTER_API_BASE + "/hit/" + COUNTER_NAMESPACE + "/" + COUNTER_KEY;
+        var COUNTER_GET_URL = COUNTER_API_BASE + "/get/" + COUNTER_NAMESPACE + "/" + COUNTER_KEY;
+
+        /* 公開 IP 查詢（只用單一來源，避免不同來源回傳 IPv4／IPv6 不一致造成誤判重算） */
+        var IP_LOOKUP_URL = "https://api.ipify.org?format=json";
+        var IP_HASH_SALT = "gabcichen-yword|";
+        var STORAGE_KEY = "yword.visitor.v1";
+        var MAX_REMEMBERED = 50; /* 本機最多記住幾組已計數的裝置碼／IP 雜湊 */
+
+        var numberEl = document.getElementById("visitorCountNumber");
+        var welcomeEl = document.getElementById("visitorWelcome");
+        if (!numberEl) return;
+
+        function showCount(value, isNew) {
+          numberEl.textContent = value.toLocaleString("zh-TW");
+          if (numberEl.classList) numberEl.classList.add("pop");
+          if (isNew && welcomeEl && welcomeEl.classList) welcomeEl.classList.remove("is-hidden");
+        }
+        function showUnknown() {
+          numberEl.textContent = "—";
+        }
+
+        /* ---- 本機紀錄（localStorage 不可用時只讀顯示、不 +1，避免每次重整都灌水） ---- */
+        var storageOK = true;
+        function loadState() {
+          var fallback = { deviceId: "", countedDevices: [], countedIpHashes: [] };
+          try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return fallback;
+            var parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== "object") return fallback;
+            return {
+              deviceId: typeof parsed.deviceId === "string" ? parsed.deviceId : "",
+              countedDevices: Array.isArray(parsed.countedDevices) ? parsed.countedDevices : [],
+              countedIpHashes: Array.isArray(parsed.countedIpHashes) ? parsed.countedIpHashes : []
+            };
+          } catch (e) {
+            storageOK = false;
+            return fallback;
+          }
+        }
+        function saveState(state) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (e) {
+            storageOK = false;
+          }
+        }
+
+        /* ---- 匿名裝置識別碼（隨機 UUID，代表一台裝置／一個瀏覽器） ---- */
+        function newDeviceId() {
+          if (window.crypto && typeof window.crypto.randomUUID === "function") {
+            return window.crypto.randomUUID();
+          }
+          if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+            var bytes = new Uint8Array(16);
+            window.crypto.getRandomValues(bytes);
+            bytes[6] = (bytes[6] & 0x0f) | 0x40;
+            bytes[8] = (bytes[8] & 0x3f) | 0x80;
+            var hex = "";
+            for (var i = 0; i < bytes.length; i++) {
+              hex += ("0" + bytes[i].toString(16)).slice(-2);
+              if (i === 3 || i === 5 || i === 7 || i === 9) hex += "-";
+            }
+            return hex;
+          }
+          return "dev-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+        }
+
+        /* ---- 有逾時的 JSON 請求 ---- */
+        function fetchJSON(url, timeoutMs) {
+          if (typeof fetch !== "function") return Promise.reject(new Error("fetch unavailable"));
+          var options = { method: "GET", cache: "no-store" };
+          var timer = null;
+          if (typeof AbortController === "function") {
+            var controller = new AbortController();
+            options.signal = controller.signal;
+            timer = setTimeout(function () { controller.abort(); }, timeoutMs || 5000);
+          }
+          return fetch(url, options).then(function (res) {
+            if (timer) clearTimeout(timer);
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          }, function (err) {
+            if (timer) clearTimeout(timer);
+            throw err;
+          });
+        }
+
+        /* ---- IP 雜湊：SHA-256 為主；非安全內容等環境無 crypto.subtle 時退回 FNV 雜湊，
+                兩者都不儲存原始 IP ---- */
+        function fallbackHash(text) {
+          function fnv(seed) {
+            var h = seed;
+            for (var i = 0; i < text.length; i++) {
+              h ^= text.charCodeAt(i);
+              h = Math.imul(h, 0x01000193) >>> 0;
+            }
+            return ("0000000" + h.toString(16)).slice(-8);
+          }
+          return "fnv-" + fnv(0x811c9dc5) + fnv(0x01000193);
+        }
+        function hashIP(ip) {
+          var salted = IP_HASH_SALT + ip;
+          if (window.crypto && window.crypto.subtle && typeof TextEncoder === "function") {
+            return window.crypto.subtle
+              .digest("SHA-256", new TextEncoder().encode(salted))
+              .then(function (buffer) {
+                var bytes = new Uint8Array(buffer);
+                var hex = "";
+                for (var i = 0; i < bytes.length; i++) hex += ("0" + bytes[i].toString(16)).slice(-2);
+                return "sha256-" + hex;
+              })
+              .catch(function () { return fallbackHash(salted); });
+          }
+          return Promise.resolve(fallbackHash(salted));
+        }
+        function getIpHash() {
+          return fetchJSON(IP_LOOKUP_URL, 4000)
+            .then(function (data) {
+              var ip = data && typeof data.ip === "string" ? data.ip.trim() : "";
+              if (!ip) return null;
+              return hashIP(ip);
+            })
+            .catch(function () { return null; }); /* 查不到 IP 時只以裝置碼判定 */
+        }
+
+        /* ---- 新使用者判定：裝置碼未見過，或 IP 雜湊未見過 ---- */
+        function isNewVisitor(state, deviceId, ipHash) {
+          if (state.countedDevices.indexOf(deviceId) === -1) return true;
+          if (ipHash && state.countedIpHashes.indexOf(ipHash) === -1) return true;
+          return false;
+        }
+        function remember(state, deviceId, ipHash) {
+          if (state.countedDevices.indexOf(deviceId) === -1) state.countedDevices.push(deviceId);
+          if (ipHash && state.countedIpHashes.indexOf(ipHash) === -1) state.countedIpHashes.push(ipHash);
+          state.countedDevices = state.countedDevices.slice(-MAX_REMEMBERED);
+          state.countedIpHashes = state.countedIpHashes.slice(-MAX_REMEMBERED);
+        }
+        function counterValue(data) {
+          if (data && typeof data.value === "number" && isFinite(data.value)) {
+            return Math.max(0, Math.floor(data.value));
+          }
+          return null;
+        }
+        function readCount() {
+          return fetchJSON(COUNTER_GET_URL, 5000)
+            .then(function (data) {
+              var value = counterValue(data);
+              if (value === null) showUnknown();
+              else showCount(value, false);
+            })
+            .catch(function () { showUnknown(); });
+        }
+
+        function run() {
+          var state = loadState();
+          if (!state.deviceId) {
+            state.deviceId = newDeviceId();
+            saveState(state);
+          }
+          var deviceId = state.deviceId;
+          /* 自動化瀏覽器（測試／稽核）與預先渲染只讀顯示，不灌水計數 */
+          var automated = !!(
+            (window.navigator && window.navigator.webdriver) || document.prerendering
+          );
+          return getIpHash().then(function (ipHash) {
+            if (isNewVisitor(state, deviceId, ipHash) && storageOK && !automated) {
+              return fetchJSON(COUNTER_HIT_URL, 5000)
+                .then(function (data) {
+                  var value = counterValue(data);
+                  if (value === null) throw new Error("bad counter response");
+                  /* +1 成功後才在本機記下，下次同裝置同 IP 就不重複計算 */
+                  remember(state, deviceId, ipHash);
+                  saveState(state);
+                  showCount(value, true);
+                })
+                .catch(function () {
+                  /* +1 失敗不記錄，下次造訪再試；先讀目前總數顯示 */
+                  return readCount();
+                });
+            }
+            return readCount();
+          });
+        }
+
+        /* 同一瀏覽器多個分頁同時首次開啟時，用 Web Locks 排隊，避免重複 +1 */
+        if (window.navigator && navigator.locks && typeof navigator.locks.request === "function") {
+          navigator.locks.request("yword-visitor-counter", function () { return run(); })
+            .catch(function () { run(); });
+        } else {
+          run();
+        }
+      })();
+      /* ============================================================
+         使用人數計數器（visitor-counter:end）
+         ============================================================ */
     </script>
   </body>
 </html>
