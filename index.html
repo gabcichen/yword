@@ -488,7 +488,10 @@
         box-shadow: 2px 3px 8px rgba(0,0,0,.25);
       }
       .book-inner { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 36px 30px 36px 44px; }
-      .book-cross { font-size: clamp(5rem, 20vw, 6.2rem); line-height: 0.95; color: #f0bc4e; text-shadow: 0 0 26px rgba(240,188,78,.75), 0 0 58px rgba(233,180,76,.45), 0 3px 12px rgba(0,0,0,.45); margin-bottom: 2px; }
+      /* 大型立體金十字架（SVG 圖像，非文字符號）：厚度側面＋金屬漸層＋高光＋投影 */
+      .book-cross { display: block; width: clamp(104px, 29vw, 124px); margin-bottom: 0;
+        filter: drop-shadow(0 16px 20px rgba(0,0,0,.48)) drop-shadow(0 0 26px rgba(240,188,78,.55)); }
+      .book-cross svg, .ph-cross svg, .note-cross svg { width: 100%; height: auto; display: block; }
       .book-title { font-family: var(--font-round); font-size: clamp(4.2rem, 16vw, 5.6rem); font-weight: 900; letter-spacing: 0.28em; text-indent: 0.28em; line-height: 1.15; color: #f6d9a8; text-shadow: 0 3px 14px rgba(0,0,0,.4); }
       .book-sub { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.5em; text-indent: 0.5em; color: #ffe9b8; }
       .book-en { font-size: 0.8rem; letter-spacing: 0.42em; text-indent: 0.42em; color: rgba(246,217,168,.75); }
@@ -513,7 +516,8 @@
       .page-placeholder { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; padding: 26px 6px; }
       .ph-row { display: flex; align-items: flex-end; justify-content: center; gap: 14px; }
       .ph-jesus { width: 92px; flex: none; filter: drop-shadow(0 6px 12px rgba(90,50,30,.22)); }
-      .page-placeholder .ph-cross { font-size: 3.8rem; line-height: 1; color: #c9972f; text-shadow: 0 0 20px rgba(233,180,76,.55), 0 2px 8px rgba(160,110,40,.30); }
+      .page-placeholder .ph-cross { display: block; width: 72px; flex: none;
+        filter: drop-shadow(0 11px 15px rgba(140,90,30,.38)) drop-shadow(0 0 16px rgba(233,180,76,.45)); }
       .page-placeholder .ph-title { font-family: var(--font-round); font-size: 1.9rem; font-weight: 700; letter-spacing: 0.14em; color: #5a3d2e; }
       .page-placeholder p { margin: 0; color: var(--muted); max-width: 300px; }
       .btn-bible {
@@ -553,7 +557,8 @@
       .verse-note strong { color: #6b2230; letter-spacing: 0.1em; }
       .note-jesus { float: right; width: 80px; margin: -6px -4px 2px 12px; filter: drop-shadow(0 5px 10px rgba(90,50,30,.20)); }
       .verse-note::after { content: ""; display: block; clear: both; }
-      .verse-note .note-cross { font-size: 1.6em; line-height: 1; vertical-align: -0.14em; color: #b9822e; text-shadow: 0 0 12px rgba(233,180,76,.6); margin-right: 2px; }
+      .verse-note .note-cross { display: block; float: left; width: 36px; margin: 1px 12px 5px 0;
+        filter: drop-shadow(0 6px 8px rgba(140,90,30,.38)) drop-shadow(0 0 10px rgba(233,180,76,.45)); }
       .verse-nickname { text-align: center; font-weight: 700; letter-spacing: 0.14em; color: #a85a2a; margin: 10px 0 0; }
       .page-retake { align-self: center; margin-top: 14px; }
       .bible-actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
@@ -645,6 +650,74 @@
         <symbol id="art-sparkle" viewBox="0 0 64 64">
           <path d="M32 6l5 17 17 9-17 9-5 17-5-17-17-9 17-9z" fill="#f6c453"/>
           <circle cx="50" cy="14" r="4" fill="#f6a8b8"/><circle cx="13" cy="48" r="3.4" fill="#9fd3bc"/>
+        </symbol>
+        <!-- 立體金十字架：正面金屬漸層＋斜角內框＋右/下厚度側面＋光暈＋寶石 -->
+        <radialGradient id="crossHalo" cx="50%" cy="46%" r="55%">
+          <stop offset="0%" stop-color="#ffd66e" stop-opacity=".85"/>
+          <stop offset="55%" stop-color="#f0bc4e" stop-opacity=".38"/>
+          <stop offset="100%" stop-color="#f0bc4e" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="crossGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fff3c4"/>
+          <stop offset="26%" stop-color="#f9d976"/>
+          <stop offset="54%" stop-color="#e9a93c"/>
+          <stop offset="79%" stop-color="#c47f1e"/>
+          <stop offset="100%" stop-color="#f2c14e"/>
+        </linearGradient>
+        <linearGradient id="crossGoldInner" x1="0%" y1="0%" x2="85%" y2="100%">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="48%" stop-color="#ffe9a8"/>
+          <stop offset="100%" stop-color="#f0b93f"/>
+        </linearGradient>
+        <linearGradient id="crossSideR" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#b57a1c"/>
+          <stop offset="100%" stop-color="#6e4308"/>
+        </linearGradient>
+        <linearGradient id="crossSideB" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#d29a2e"/>
+          <stop offset="100%" stop-color="#8a5a12"/>
+        </linearGradient>
+        <radialGradient id="crossGem" cx="35%" cy="30%" r="80%">
+          <stop offset="0%" stop-color="#ffb3ba"/>
+          <stop offset="45%" stop-color="#d95545"/>
+          <stop offset="100%" stop-color="#8e2434"/>
+        </radialGradient>
+        <clipPath id="crossClip">
+          <path d="M45 8 H75 V42 H105 V72 H75 V158 H45 V72 H15 V42 H45 Z"/>
+        </clipPath>
+        <symbol id="art-cross-3d" viewBox="0 0 128 178">
+          <ellipse cx="63" cy="88" rx="61" ry="85" fill="url(#crossHalo)"/>
+          <!-- 厚度側面（右面較暗、底面次之，營造 3D 厚度） -->
+          <g stroke="#5e3906" stroke-width="1.4" stroke-linejoin="round">
+            <path d="M75 8 L85 18 L85 52 L75 42 Z" fill="url(#crossSideR)"/>
+            <path d="M105 42 L115 52 L115 82 L105 72 Z" fill="url(#crossSideR)"/>
+            <path d="M75 72 L85 82 L85 168 L75 158 Z" fill="url(#crossSideR)"/>
+            <path d="M105 72 L115 82 L85 82 L75 72 Z" fill="url(#crossSideB)"/>
+            <path d="M75 158 L85 168 L55 168 L45 158 Z" fill="url(#crossSideB)"/>
+            <path d="M45 72 L15 72 L25 82 L55 82 Z" fill="url(#crossSideB)"/>
+          </g>
+          <!-- 正面 -->
+          <path d="M45 8 H75 V42 H105 V72 H75 V158 H45 V72 H15 V42 H45 Z"
+                fill="url(#crossGold)" stroke="#8a5a12" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- 斜角內框（凸起的鑲邊） -->
+          <path d="M51 14 H69 V48 H99 V66 H69 V152 H51 V66 H21 V48 H51 Z"
+                fill="url(#crossGoldInner)" stroke="rgba(255,246,205,.95)" stroke-width="1.6" stroke-linejoin="round"/>
+          <!-- 金屬反光斜紋 -->
+          <g clip-path="url(#crossClip)">
+            <polygon points="34,0 60,0 36,178 10,178" fill="#ffffff" opacity=".34"/>
+            <polygon points="68,0 79,0 55,178 44,178" fill="#ffffff" opacity=".20"/>
+          </g>
+          <!-- 左上受光邊 -->
+          <path d="M17 44 H43 V10 H73 M77 44 H103" fill="none" stroke="rgba(255,255,255,.65)"
+                stroke-width="3" stroke-linecap="round"/>
+          <!-- 中央寶石 -->
+          <circle cx="60" cy="57" r="8.5" fill="url(#crossGem)" stroke="#7d1f2d" stroke-width="1.8"/>
+          <circle cx="56.8" cy="53.6" r="2.7" fill="#ffffff" opacity=".92"/>
+          <!-- 閃光 -->
+          <path d="M0 -10 L2.7 -2.7 L10 0 L2.7 2.7 L0 10 L-2.7 2.7 L-10 0 L-2.7 -2.7 Z"
+                transform="translate(16 18)" fill="#ffe9a8"/>
+          <path d="M0 -7 L1.9 -1.9 L7 0 L1.9 1.9 L0 7 L-1.9 1.9 L-7 0 L-1.9 -1.9 Z"
+                transform="translate(112 24)" fill="#ffe9a8"/>
         </symbol>
       </defs>
     </svg>
@@ -877,7 +950,7 @@
               <span class="book-pages-edge" aria-hidden="true"></span>
               <span class="book-ribbon" aria-hidden="true"></span>
               <span class="book-inner">
-                <span class="book-cross" aria-hidden="true">✝</span>
+                <span class="book-cross" aria-hidden="true"><svg viewBox="0 0 128 178"><use href="#art-cross-3d" width="128" height="178"/></svg></span>
                 <span class="book-title">聖經</span>
                 <span class="book-sub">中文和合本</span>
                 <span class="book-en">HOLY BIBLE</span>
@@ -1400,6 +1473,10 @@
         { kind: "tangerine", label: "橘子", keys: ["橘", "橙", "柑", "tangerine", "orange"] }
       ];
       var MASCOT_ACCENTS = ["#f28b74", "#f6a8b8", "#e9b44c", "#9fd3bc", "#a8c8ec", "#c9a8e8"];
+      /* 大型立體金十字架 SVG（與封面同一款） */
+      function crossSVG() {
+        return '<svg viewBox="0 0 128 178" aria-hidden="true"><use href="#art-cross-3d" width="128" height="178"/></svg>';
+      }
       /* 原創 Q 萌小耶穌插圖：圓臉、長髮、鬍鬚、白色長袍、光環、張開雙手微笑 */
       function jesusSVG() {
         return '<svg viewBox="0 0 200 224" role="img" aria-label="Q 萌小耶穌">' +
@@ -3077,7 +3154,7 @@
           return head +
             '<div class="page-placeholder">' +
             '<div class="ph-row"><span class="ph-jesus" aria-hidden="true">' + jesusSVG() + '</span>' +
-            '<span class="ph-cross" aria-hidden="true">✝</span></div>' +
+            '<span class="ph-cross" aria-hidden="true">' + crossSVG() + '</span></div>' +
             '<span class="ph-title">' + kind + "</span>" +
             "<p>" + (isNow
               ? "以「" + themeLabel() + "」主題、" + ageLabel() + "的情境，回答 6 道回顧今年的小題，為今年領受一節安慰與盼望的話。"
@@ -3097,7 +3174,7 @@
           '<p class="verse-en">' + v.en + "</p>" +
           '<p class="verse-en-ref">— ' + v.enRef + " (King James Version)</p>" +
           '<div class="verse-note"><span class="note-jesus" aria-hidden="true">' + jesusSVG() + '</span>' +
-          '<strong><span class="note-cross" aria-hidden="true">✝</span>勸勉｜</strong>' +
+          '<strong><span class="note-cross" aria-hidden="true">' + crossSVG() + '</span>勸勉｜</strong>' +
           (isElementary() ? v.kid : v.note) + "</div>" +
           '<button class="btn-ghost page-retake" type="button" data-bstart="' + part + '">這一邊再測一次</button>';
       }
@@ -3360,13 +3437,80 @@
           var cardHead = themeLabel() + "主題・" + ageLabel();
           var cardHeadW = ctx.measureText(cardHead).width;
           ctx.fillText(cardHead, W / 2, 140);
-          ctx.fillStyle = "#c9972f";
-          ctx.font = "700 78px " + roundFont;
-          ctx.shadowColor = "rgba(233,180,76,0.65)";
-          ctx.shadowBlur = 22;
-          ctx.fillText("✝", W / 2 - cardHeadW / 2 - 72, 158);
-          ctx.fillText("✝", W / 2 + cardHeadW / 2 + 72, 158);
-          ctx.shadowBlur = 0;
+          /* 名片小卡立體金十字架（漸層正面＋厚度側面＋投影＋寶石，與網頁同一款） */
+          function drawCross3D(cx, cy, h) {
+            var w = h * 128 / 178;
+            ctx.save();
+            ctx.translate(cx - w / 2, cy - h / 2);
+            ctx.scale(h / 178, h / 178);
+            function poly(pts, fill) {
+              ctx.beginPath();
+              ctx.moveTo(pts[0][0], pts[0][1]);
+              for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+              ctx.closePath();
+              ctx.fillStyle = fill;
+              ctx.fill();
+              ctx.strokeStyle = "rgba(94,57,6,0.85)";
+              ctx.lineWidth = 1.6;
+              ctx.lineJoin = "round";
+              ctx.stroke();
+            }
+            var halo = ctx.createRadialGradient(63, 82, 8, 63, 88, 88);
+            halo.addColorStop(0, "rgba(255,214,110,0.85)");
+            halo.addColorStop(0.55, "rgba(240,188,78,0.36)");
+            halo.addColorStop(1, "rgba(240,188,78,0)");
+            ctx.fillStyle = halo;
+            ctx.beginPath(); ctx.ellipse(63, 88, 61, 85, 0, 0, Math.PI * 2); ctx.fill();
+            var sideR = ctx.createLinearGradient(75, 0, 115, 0);
+            sideR.addColorStop(0, "#b57a1c"); sideR.addColorStop(1, "#6e4308");
+            var sideB = ctx.createLinearGradient(0, 66, 0, 168);
+            sideB.addColorStop(0, "#d29a2e"); sideB.addColorStop(1, "#8a5a12");
+            ctx.shadowColor = "rgba(110,66,10,0.50)";
+            ctx.shadowBlur = 16;
+            ctx.shadowOffsetY = 10;
+            poly([[75,8],[85,18],[85,52],[75,42]], sideR);
+            poly([[105,42],[115,52],[115,82],[105,72]], sideR);
+            poly([[75,72],[85,82],[85,168],[75,158]], sideR);
+            ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+            poly([[105,72],[115,82],[85,82],[75,72]], sideB);
+            poly([[75,158],[85,168],[55,168],[45,158]], sideB);
+            poly([[45,72],[15,72],[25,82],[55,82]], sideB);
+            var gold = ctx.createLinearGradient(15, 8, 105, 158);
+            gold.addColorStop(0, "#fff3c4");
+            gold.addColorStop(0.26, "#f9d976");
+            gold.addColorStop(0.54, "#e9a93c");
+            gold.addColorStop(0.79, "#c47f1e");
+            gold.addColorStop(1, "#f2c14e");
+            poly([[45,8],[75,8],[75,42],[105,42],[105,72],[75,72],[75,158],[45,158],[45,72],[15,72],[15,42],[45,42]], gold);
+            var inner = ctx.createLinearGradient(21, 14, 99, 152);
+            inner.addColorStop(0, "#fff8dc");
+            inner.addColorStop(0.48, "#ffe9a8");
+            inner.addColorStop(1, "#f0b93f");
+            poly([[51,14],[69,14],[69,48],[99,48],[99,66],[69,66],[69,152],[51,152],[51,66],[21,66],[21,48],[51,48]], inner);
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(45, 8); ctx.lineTo(75, 8); ctx.lineTo(75, 42); ctx.lineTo(105, 42);
+            ctx.lineTo(105, 72); ctx.lineTo(75, 72); ctx.lineTo(75, 158); ctx.lineTo(45, 158);
+            ctx.lineTo(45, 72); ctx.lineTo(15, 72); ctx.lineTo(15, 42); ctx.lineTo(45, 42);
+            ctx.closePath(); ctx.clip();
+            ctx.fillStyle = "rgba(255,255,255,0.32)";
+            ctx.beginPath();
+            ctx.moveTo(34, 0); ctx.lineTo(60, 0); ctx.lineTo(36, 178); ctx.lineTo(10, 178);
+            ctx.closePath(); ctx.fill();
+            ctx.restore();
+            var gem = ctx.createRadialGradient(57, 53, 1, 60, 57, 9);
+            gem.addColorStop(0, "#ffb3ba");
+            gem.addColorStop(0.45, "#d95545");
+            gem.addColorStop(1, "#8e2434");
+            ctx.fillStyle = gem;
+            ctx.beginPath(); ctx.arc(60, 57, 8.5, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "#7d1f2d"; ctx.lineWidth = 1.8; ctx.stroke();
+            ctx.fillStyle = "rgba(255,255,255,0.92)";
+            ctx.beginPath(); ctx.arc(56.8, 53.6, 2.7, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+          drawCross3D(W / 2 - cardHeadW / 2 - 82, 132, 110);
+          drawCross3D(W / 2 + cardHeadW / 2 + 82, 132, 110);
           /* 名片小卡上的簡化版 Q 萌小耶穌（左上角，不遮擋標題與經文） */
           function drawJesus(cx, cy, w) {
             var u = w / 200;
