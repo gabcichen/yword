@@ -453,7 +453,10 @@
       .bible-hero h2 { margin: 20px 0 10px; font-size: clamp(1.9rem, 6vw, 3.1rem); font-weight: 900; letter-spacing: 0.06em; line-height: 1.35; }
       .bible-hero h2 .accent { color: #6b2230; }
       .bible-hero .lede { margin: 0 auto; max-width: 660px; color: var(--muted); font-size: 1.02rem; }
-      .book-stage { perspective: 1600px; display: flex; justify-content: center; margin: 40px auto 10px; padding: 0 8px; }
+      .book-stage { position: relative; perspective: 1600px; display: flex; justify-content: center; margin: 40px auto 10px; padding: 0 8px; }
+      .book-jesus { position: absolute; right: max(0px, calc(50% - 318px)); bottom: -4px; width: clamp(104px, 27vw, 148px); z-index: 3; pointer-events: none; filter: drop-shadow(0 10px 18px rgba(90,50,30,.30)); animation: bob 3.6s ease-in-out infinite; }
+      .book-jesus svg, .ph-jesus svg, .note-jesus svg { width: 100%; height: auto; display: block; }
+      @media (prefers-reduced-motion: reduce) { .book-jesus { animation: none; } }
       .bible-book {
         position: relative; width: min(380px, 86vw); aspect-ratio: 0.72;
         background: linear-gradient(150deg, #7d2a3a 0%, #5e1c29 55%, #4a1420 100%);
@@ -485,7 +488,7 @@
         box-shadow: 2px 3px 8px rgba(0,0,0,.25);
       }
       .book-inner { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 36px 30px 36px 44px; }
-      .book-cross { font-size: 2.6rem; line-height: 1; color: #e9b44c; text-shadow: 0 2px 10px rgba(233,180,76,.55); }
+      .book-cross { font-size: clamp(5rem, 20vw, 6.2rem); line-height: 0.95; color: #f0bc4e; text-shadow: 0 0 26px rgba(240,188,78,.75), 0 0 58px rgba(233,180,76,.45), 0 3px 12px rgba(0,0,0,.45); margin-bottom: 2px; }
       .book-title { font-family: var(--font-round); font-size: clamp(4.2rem, 16vw, 5.6rem); font-weight: 900; letter-spacing: 0.28em; text-indent: 0.28em; line-height: 1.15; color: #f6d9a8; text-shadow: 0 3px 14px rgba(0,0,0,.4); }
       .book-sub { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.5em; text-indent: 0.5em; color: #ffe9b8; }
       .book-en { font-size: 0.8rem; letter-spacing: 0.42em; text-indent: 0.42em; color: rgba(246,217,168,.75); }
@@ -508,7 +511,9 @@
       .page-kind { display: inline-block; background: #6b2230; color: #ffe9b8; border-radius: 8px; padding: 3px 14px; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.2em; text-indent: 0.2em; }
       .page-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
       .page-placeholder { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; padding: 26px 6px; }
-      .page-placeholder .ph-cross { font-size: 2.2rem; color: #c9a24b; }
+      .ph-row { display: flex; align-items: flex-end; justify-content: center; gap: 14px; }
+      .ph-jesus { width: 92px; flex: none; filter: drop-shadow(0 6px 12px rgba(90,50,30,.22)); }
+      .page-placeholder .ph-cross { font-size: 3.8rem; line-height: 1; color: #c9972f; text-shadow: 0 0 20px rgba(233,180,76,.55), 0 2px 8px rgba(160,110,40,.30); }
       .page-placeholder .ph-title { font-family: var(--font-round); font-size: 1.9rem; font-weight: 700; letter-spacing: 0.14em; color: #5a3d2e; }
       .page-placeholder p { margin: 0; color: var(--muted); max-width: 300px; }
       .btn-bible {
@@ -546,6 +551,9 @@
       .verse-en-ref { color: #9a7a6a; font-size: 0.86rem; letter-spacing: 0.08em; margin: 0 0 16px; }
       .verse-note { margin-top: auto; background: rgba(255,255,255,.62); border: 1px dashed rgba(185,130,46,.55); border-radius: 14px; padding: 13px 17px; font-size: 0.96rem; }
       .verse-note strong { color: #6b2230; letter-spacing: 0.1em; }
+      .note-jesus { float: right; width: 80px; margin: -6px -4px 2px 12px; filter: drop-shadow(0 5px 10px rgba(90,50,30,.20)); }
+      .verse-note::after { content: ""; display: block; clear: both; }
+      .verse-note .note-cross { font-size: 1.6em; line-height: 1; vertical-align: -0.14em; color: #b9822e; text-shadow: 0 0 12px rgba(233,180,76,.6); margin-right: 2px; }
       .verse-nickname { text-align: center; font-weight: 700; letter-spacing: 0.14em; color: #a85a2a; margin: 10px 0 0; }
       .page-retake { align-self: center; margin-top: 14px; }
       .bible-actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
@@ -876,6 +884,7 @@
                 <span class="book-hint">點我打開聖經</span>
               </span>
             </button>
+            <div class="book-jesus" id="bookJesus" aria-hidden="true"></div>
           </div>
           <p class="cta-note" id="bookNote">點一下大聖經，把它打開——左頁今年、右頁明年，點哪一頁就先做哪一邊的 6 題</p>
           <div class="profile" id="bibleProfile">
@@ -1391,6 +1400,36 @@
         { kind: "tangerine", label: "橘子", keys: ["橘", "橙", "柑", "tangerine", "orange"] }
       ];
       var MASCOT_ACCENTS = ["#f28b74", "#f6a8b8", "#e9b44c", "#9fd3bc", "#a8c8ec", "#c9a8e8"];
+      /* 原創 Q 萌小耶穌插圖：圓臉、長髮、鬍鬚、白色長袍、光環、張開雙手微笑 */
+      function jesusSVG() {
+        return '<svg viewBox="0 0 200 224" role="img" aria-label="Q 萌小耶穌">' +
+          '<ellipse cx="100" cy="30" rx="52" ry="15" fill="rgba(240,188,78,.28)"/>' +
+          '<ellipse cx="100" cy="30" rx="44" ry="12" fill="none" stroke="#e9b44c" stroke-width="7"/>' +
+          '<path d="M100 30 C60 30 45 62 47 104 C48 132 41 150 53 159 C65 167 75 151 77 138 L123 138 C125 151 135 167 147 159 C159 150 152 132 153 104 C155 62 140 30 100 30 Z" fill="#7a4a2b"/>' +
+          '<path d="M66 150 L30 114" stroke="#e6d7ba" stroke-width="31" stroke-linecap="round"/>' +
+          '<path d="M134 150 L170 114" stroke="#e6d7ba" stroke-width="31" stroke-linecap="round"/>' +
+          '<path d="M66 150 L30 114" stroke="#fffaf0" stroke-width="24" stroke-linecap="round"/>' +
+          '<path d="M134 150 L170 114" stroke="#fffaf0" stroke-width="24" stroke-linecap="round"/>' +
+          '<circle cx="27" cy="111" r="11.5" fill="#ffd9b8"/><circle cx="173" cy="111" r="11.5" fill="#ffd9b8"/>' +
+          '<path d="M100 130 C71 130 57 158 50 212 L150 212 C143 158 129 130 100 130 Z" fill="#fffaf0" stroke="#e6d7ba" stroke-width="3"/>' +
+          '<path d="M76 138 L128 198 L114 212 L62 154 Z" fill="#a63a4a" opacity=".92"/>' +
+          '<path d="M64 146 q36 14 72 0" fill="none" stroke="#e9b44c" stroke-width="5" stroke-linecap="round"/>' +
+          '<ellipse cx="76" cy="214" rx="15" ry="7" fill="#8a5a36"/><ellipse cx="124" cy="214" rx="15" ry="7" fill="#8a5a36"/>' +
+          '<circle cx="100" cy="86" r="41" fill="#ffd9b8"/>' +
+          '<ellipse cx="100" cy="117" rx="31" ry="25" fill="#8a5a36"/>' +
+          '<ellipse cx="100" cy="103" rx="27" ry="21" fill="#ffd9b8"/>' +
+          '<path d="M59 86 C57 48 78 36 100 36 C122 36 143 48 141 86 C131 61 118 56 100 56 C82 56 69 61 59 86 Z" fill="#7a4a2b"/>' +
+          '<ellipse cx="60" cy="106" rx="11" ry="29" fill="#7a4a2b"/><ellipse cx="140" cy="106" rx="11" ry="29" fill="#7a4a2b"/>' +
+          '<path d="M76 78 q8 -6 16 -1 M108 77 q8 -5 16 1" fill="none" stroke="#7a4a2b" stroke-width="3.6" stroke-linecap="round"/>' +
+          '<circle cx="84" cy="90" r="4.8" fill="#4a2f22"/><circle cx="116" cy="90" r="4.8" fill="#4a2f22"/>' +
+          '<circle cx="85.8" cy="88.2" r="1.7" fill="#fff"/><circle cx="117.8" cy="88.2" r="1.7" fill="#fff"/>' +
+          '<path d="M100 94 q3 5 -1 8" fill="none" stroke="#d99a6c" stroke-width="3" stroke-linecap="round"/>' +
+          '<path d="M87 108 q13 11 26 0" fill="none" stroke="#a85a3a" stroke-width="4" stroke-linecap="round"/>' +
+          '<circle cx="70" cy="103" r="8" fill="#f6b8a0" opacity=".85"/><circle cx="130" cy="103" r="8" fill="#f6b8a0" opacity=".85"/>' +
+          '<path d="M24 58 l3.5 9 9 3.5 -9 3.5 -3.5 9 -3.5 -9 -9 -3.5 9 -3.5 Z" fill="#e9b44c"/>' +
+          '<path d="M172 44 l2.8 7.2 7.2 2.8 -7.2 2.8 -2.8 7.2 -2.8 -7.2 -7.2 -2.8 7.2 -2.8 Z" fill="#e9b44c"/>' +
+          '</svg>';
+      }
       function mascotHash(str) {
         var h = 0;
         for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 997;
@@ -3037,7 +3076,8 @@
         if (!result) {
           return head +
             '<div class="page-placeholder">' +
-            '<span class="ph-cross" aria-hidden="true">✝</span>' +
+            '<div class="ph-row"><span class="ph-jesus" aria-hidden="true">' + jesusSVG() + '</span>' +
+            '<span class="ph-cross" aria-hidden="true">✝</span></div>' +
             '<span class="ph-title">' + kind + "</span>" +
             "<p>" + (isNow
               ? "以「" + themeLabel() + "」主題、" + ageLabel() + "的情境，回答 6 道回顧今年的小題，為今年領受一節安慰與盼望的話。"
@@ -3056,7 +3096,8 @@
           '<p class="verse-ref">——' + v.zhRef + "（中文和合本）</p>" +
           '<p class="verse-en">' + v.en + "</p>" +
           '<p class="verse-en-ref">— ' + v.enRef + " (King James Version)</p>" +
-          '<div class="verse-note"><strong>✝ 勸勉｜</strong>' +
+          '<div class="verse-note"><span class="note-jesus" aria-hidden="true">' + jesusSVG() + '</span>' +
+          '<strong><span class="note-cross" aria-hidden="true">✝</span>勸勉｜</strong>' +
           (isElementary() ? v.kid : v.note) + "</div>" +
           '<button class="btn-ghost page-retake" type="button" data-bstart="' + part + '">這一邊再測一次</button>';
       }
@@ -3316,7 +3357,80 @@
           ctx.textAlign = "center";
           ctx.fillStyle = "#b9822e";
           ctx.font = "700 38px " + roundFont;
-          ctx.fillText("✝　" + themeLabel() + "主題・" + ageLabel() + "　✝", W / 2, 140);
+          var cardHead = themeLabel() + "主題・" + ageLabel();
+          var cardHeadW = ctx.measureText(cardHead).width;
+          ctx.fillText(cardHead, W / 2, 140);
+          ctx.fillStyle = "#c9972f";
+          ctx.font = "700 78px " + roundFont;
+          ctx.shadowColor = "rgba(233,180,76,0.65)";
+          ctx.shadowBlur = 22;
+          ctx.fillText("✝", W / 2 - cardHeadW / 2 - 72, 158);
+          ctx.fillText("✝", W / 2 + cardHeadW / 2 + 72, 158);
+          ctx.shadowBlur = 0;
+          /* 名片小卡上的簡化版 Q 萌小耶穌（左上角，不遮擋標題與經文） */
+          function drawJesus(cx, cy, w) {
+            var u = w / 200;
+            ctx.save();
+            ctx.translate(cx - w / 2, cy - w * 0.56);
+            ctx.scale(u, u);
+            ctx.lineCap = "round";
+            ctx.strokeStyle = "#e9b44c"; ctx.lineWidth = 7;
+            ctx.beginPath(); ctx.ellipse(100, 30, 44, 12, 0, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = "#7a4a2b";
+            ctx.beginPath();
+            ctx.moveTo(100, 30);
+            ctx.bezierCurveTo(60, 30, 45, 62, 47, 104);
+            ctx.bezierCurveTo(48, 132, 41, 150, 53, 159);
+            ctx.bezierCurveTo(65, 167, 75, 151, 77, 138);
+            ctx.lineTo(123, 138);
+            ctx.bezierCurveTo(125, 151, 135, 167, 147, 159);
+            ctx.bezierCurveTo(159, 150, 152, 132, 153, 104);
+            ctx.bezierCurveTo(155, 62, 140, 30, 100, 30);
+            ctx.fill();
+            ctx.strokeStyle = "#fffaf0"; ctx.lineWidth = 24;
+            ctx.beginPath(); ctx.moveTo(66, 150); ctx.lineTo(30, 114); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(134, 150); ctx.lineTo(170, 114); ctx.stroke();
+            ctx.fillStyle = "#ffd9b8";
+            ctx.beginPath(); ctx.arc(27, 111, 11.5, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(173, 111, 11.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#fffaf0";
+            ctx.beginPath();
+            ctx.moveTo(100, 130);
+            ctx.bezierCurveTo(71, 130, 57, 158, 50, 212);
+            ctx.lineTo(150, 212);
+            ctx.bezierCurveTo(143, 158, 129, 130, 100, 130);
+            ctx.fill();
+            ctx.fillStyle = "rgba(166,58,74,0.92)";
+            ctx.beginPath();
+            ctx.moveTo(76, 138); ctx.lineTo(128, 198); ctx.lineTo(114, 212); ctx.lineTo(62, 154);
+            ctx.closePath(); ctx.fill();
+            ctx.fillStyle = "#ffd9b8";
+            ctx.beginPath(); ctx.arc(100, 86, 41, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#8a5a36";
+            ctx.beginPath(); ctx.ellipse(100, 117, 31, 25, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#ffd9b8";
+            ctx.beginPath(); ctx.ellipse(100, 103, 27, 21, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#7a4a2b";
+            ctx.beginPath();
+            ctx.moveTo(59, 86);
+            ctx.bezierCurveTo(57, 48, 78, 36, 100, 36);
+            ctx.bezierCurveTo(122, 36, 143, 48, 141, 86);
+            ctx.bezierCurveTo(131, 61, 118, 56, 100, 56);
+            ctx.bezierCurveTo(82, 56, 69, 61, 59, 86);
+            ctx.fill();
+            ctx.beginPath(); ctx.ellipse(60, 106, 11, 29, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(140, 106, 11, 29, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#4a2f22";
+            ctx.beginPath(); ctx.arc(84, 90, 4.8, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(116, 90, 4.8, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "#a85a3a"; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.moveTo(87, 108); ctx.quadraticCurveTo(100, 119, 113, 108); ctx.stroke();
+            ctx.fillStyle = "rgba(246,184,160,0.85)";
+            ctx.beginPath(); ctx.arc(70, 103, 8, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(130, 103, 8, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+          drawJesus(158, 162, 152);
           ctx.fillStyle = "#43302a";
           ctx.font = "900 58px " + roundFont;
           ctx.fillText(nickname ? nickname + "的金句" : "我的金句", W / 2, 216);
@@ -3422,6 +3536,7 @@
       }
       el("bDownloadBtn").addEventListener("click", downloadBibleCard);
 
+      el("bookJesus").innerHTML = jesusSVG();
       syncBibleProfile();
       renderBibleSpread();
 
