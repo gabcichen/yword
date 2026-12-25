@@ -13,7 +13,7 @@
     <meta name="color-scheme" content="light" />
     <meta name="author" content="gabcichen" />
     <meta name="copyright" content="© 2026 gabcichen. All rights reserved." />
-    <meta name="description" content="代表字：依年齡層與需求主題（親情、友情、愛情、學業・工作、健康平安、自我成長）回答 6 道生活小題，選出今年代表字或明年預測字。聖經金句：打開中文和合本大聖經，左頁今年金句、右頁明年金句，經文附出處與英文 KJV。可填暱稱、年齡層與 Q 萌夥伴，下載名片小卡。" />
+    <meta name="description" content="代表字：依年齡層與需求主題（親情、友情、愛情、學業・工作、健康平安、自我成長）回答 6 道生活小題，選出今年代表字或明年預測字。聖經金句：打開中文和合本大聖經，左頁今年金句、右頁明年金句，經文附出處與英文 KJV。可填暱稱與年齡層，今年、明年各下載一張名片大小小卡；代表字卡有 Q 萌夥伴，金句卡有 Q 萌耶穌與立體十字架。" />
     <link rel="icon" href="data:," />
     <title>代表字・聖經金句｜今年與明年，你的一字與一節話</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -868,7 +868,7 @@
             <svg class="p-art" aria-hidden="true"><use href="#art-tangerine"/></svg>
             <div class="num">參</div>
             <h3>指向未來期許</h3>
-            <p>選字不只回顧，也寄託願望。明年的 6 題展望來年，從另一組 100 個不重複、溫馨而充滿希望的字中，為你預測明年的方向與祝福；兩個部分都做完，兩個字會並排在同一個畫面揭曉，還能下載成名片大小的小卡。</p>
+            <p>選字不只回顧，也寄託願望。明年的 6 題展望來年，從另一組 100 個不重複、溫馨而充滿希望的字中，為你預測明年的方向與祝福；兩個部分都做完，兩個字會並排在同一個畫面揭曉；小卡則是今年、明年各一張名片大小（90×54mm），自己選擇要下載哪一張。</p>
           </div>
         </div>
       </section>
@@ -951,7 +951,9 @@
         <div class="result-actions">
           <button class="btn-primary" id="otherBtn" type="button">接著測明年預測字</button>
           <button class="btn-secondary" id="copyBtn" type="button">複製結果文字</button>
-          <button class="btn-secondary" id="downloadBtn" type="button">下載名片小卡</button>
+          <button class="btn-secondary is-hidden" id="downloadNowBtn" type="button">下載今年小卡</button>
+          <button class="btn-secondary is-hidden" id="downloadNextBtn" type="button">下載明年小卡</button>
+          <button class="btn-secondary is-hidden" id="downloadBothBtn" type="button">兩張都下載</button>
           <button class="btn-secondary" id="retakeBtn" type="button">再測一次</button>
         </div>
         <p class="method-note">
@@ -997,15 +999,6 @@
                 <label for="bNicknameInput">暱稱 <span class="opt">（選填，會印在金句小卡上）</span></label>
                 <input type="text" id="bNicknameInput" maxlength="12" placeholder="例如：小明" autocomplete="off" />
               </div>
-              <div class="profile-field">
-                <div class="mascot-field">
-                  <div class="grow">
-                    <label for="bMascotInput">喜歡的動物或植物 <span class="opt">（選填，變成 Q 萌夥伴）</span></label>
-                    <input type="text" id="bMascotInput" maxlength="10" placeholder="例如：熊貓、向日葵" autocomplete="off" />
-                  </div>
-                  <div class="mascot-preview" id="bMascotPreview" aria-hidden="true"><span class="empty">Q萌<br/>夥伴</span></div>
-                </div>
-              </div>
             </div>
             <div class="age-row" role="group" aria-label="選擇年齡層">
               <span class="age-label">年齡層</span>
@@ -1026,15 +1019,10 @@
               <button class="age-pill theme-pill b-theme-pill" type="button" data-btheme="health" aria-pressed="false">健康平安</button>
               <button class="age-pill theme-pill b-theme-pill" type="button" data-btheme="growth" aria-pressed="false">自我成長</button>
             </div>
-            <p class="profile-note">暱稱、年齡、需求主題與 Q 萌夥伴和「代表字」分頁共用；題目與經文會依主題調整，國小注音與經文放大、說明變簡單。</p>
+            <p class="profile-note">暱稱、年齡與需求主題和「代表字」分頁共用；金句小卡只放 Q 萌耶穌與立體十字架。題目與經文會依主題調整，國小注音與經文放大、說明變簡單。</p>
           </div>
 
         </div>
-
-        <figure class="mascot-figure bible-mascot is-hidden" id="bMascotFigure">
-          <div class="mascot-art" id="bMascotArt"></div>
-          <figcaption id="bMascotCaption"></figcaption>
-        </figure>
 
         <div class="bible-spread is-hidden" id="bibleSpread" aria-live="polite">
           <article class="bible-page left" id="bNowPage"></article>
@@ -1064,7 +1052,9 @@
         <div class="bible-actions is-hidden" id="bibleActions">
           <button class="btn-bible is-hidden" id="bOtherBtn" type="button">接著測明年金句</button>
           <button class="btn-secondary" id="bCopyBtn" type="button">複製金句文字</button>
-          <button class="btn-secondary" id="bDownloadBtn" type="button">下載金句名片小卡</button>
+          <button class="btn-secondary is-hidden" id="bDownloadNowBtn" type="button">下載今年金句小卡</button>
+          <button class="btn-secondary is-hidden" id="bDownloadNextBtn" type="button">下載明年金句小卡</button>
+          <button class="btn-secondary is-hidden" id="bDownloadBothBtn" type="button">兩張都下載</button>
           <button class="btn-secondary" id="bRetakeBtn" type="button">再測一次</button>
           <button class="btn-secondary" id="bCloseBtn" type="button">合上聖經</button>
         </div>
@@ -2435,6 +2425,10 @@
           otherBtn.classList.remove("is-hidden");
           otherBtn.textContent = now ? "接著測明年預測字" : "接著測今年代表字";
         }
+        /* 小卡今年、明年各一張：只完成一邊就只顯示該邊的下載按鈕 */
+        el("downloadNowBtn").classList.toggle("is-hidden", !now);
+        el("downloadNextBtn").classList.toggle("is-hidden", !next);
+        el("downloadBothBtn").classList.toggle("is-hidden", !(now && next));
 
         updateTiles();
         hideAllStages();
@@ -2518,6 +2512,56 @@
         return yy;
       }
 
+      /* 小卡排版工具：長文字自動縮字／換行，確保各區塊零重疊 */
+      function fitFontSize(ctx, text, maxWidth, baseSize, weight, fontFamily, minSize) {
+        var size = baseSize;
+        while (size > minSize) {
+          ctx.font = weight + " " + size + "px " + fontFamily;
+          if (ctx.measureText(text).width <= maxWidth) break;
+          size -= 2;
+        }
+        ctx.font = weight + " " + size + "px " + fontFamily;
+        return size;
+      }
+      function wrapLines(ctx, text, maxWidth, byWord) {
+        var units = byWord ? text.split(" ") : text.split("");
+        var lines = [], line = "";
+        units.forEach(function (unit) {
+          var test = line ? (byWord ? line + " " + unit : line + unit) : unit;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = unit;
+          } else {
+            line = test;
+          }
+        });
+        if (line) lines.push(line);
+        return lines.length ? lines : [""];
+      }
+      function drawCenteredLines(ctx, lines, cx, y, lineHeight) {
+        lines.forEach(function (line, i) { ctx.fillText(line, cx, y + i * lineHeight); });
+        return y + lines.length * lineHeight;
+      }
+      function saveCanvasPNG(canvas, filename) {
+        var a = document.createElement("a");
+        a.download = filename;
+        a.href = canvas.toDataURL("image/png");
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+      function loadMascotImage(mascot, cb) {
+        var start = function () {
+          if (!mascot) { cb(null); return; }
+          var img = new Image();
+          img.onload = function () { cb(img); };
+          img.onerror = function () { cb(null); };
+          img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(mascotSVG(mascot));
+        };
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+        else start();
+      }
+
       function drawZhuyinCanvas(ctx, zhuyin, x, cy, size, color) {
         var tone = "";
         var symbols = zhuyin.split("");
@@ -2548,7 +2592,7 @@
         ctx.restore();
       }
 
-      function drawCardDeco(ctx, W, H) {
+      function drawCardDeco(ctx, W, H, hasMascot) {
         var dotColors = ["rgba(217,85,69,0.30)", "rgba(233,180,76,0.45)", "rgba(95,168,138,0.35)", "rgba(246,168,184,0.5)"];
         for (var di = 0; di < 70; di++) {
           ctx.fillStyle = dotColors[di % dotColors.length];
@@ -2569,8 +2613,8 @@
           ctx.beginPath(); ctx.arc(cx, cy, r * 0.3, 0, Math.PI * 2); ctx.fill();
         }
         plum(110, 104, 42, "#f6a8b8");
-        plum(W - 104, H - 100, 36, "#f9c4d4");
-        plum(W - 180, 92, 26, "#f6a8b8");
+        plum(W - 92, H - 88, 30, "#f9c4d4");
+        if (!hasMascot) plum(W - 180, 92, 26, "#f6a8b8");
         /* 燈籠 */
         function lantern(cx, cy, s, color, dark) {
           ctx.strokeStyle = "#b9822e"; ctx.lineWidth = 4;
@@ -2596,7 +2640,7 @@
             ctx.beginPath(); ctx.moveTo(cx + f * s, cy + s * 0.88); ctx.lineTo(cx + f * s, cy + s * 1.18); ctx.stroke();
           });
         }
-        lantern(W - 112, 150, 62, "#f28b74", "#d95545");
+        if (!hasMascot) lantern(W - 112, 150, 62, "#f28b74", "#d95545");
         lantern(104, H - 140, 50, "#9fd3bc", "#2f6f5c");
         /* 元寶 */
         function ingot(cx, cy, s) {
@@ -2612,162 +2656,164 @@
           ctx.beginPath(); ctx.ellipse(cx, cy - s * 0.12, s * 0.52, s * 0.4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         }
         ingot(210, H - 108, 52);
-        ingot(W - 226, 112, 42);
+        if (!hasMascot) ingot(W - 226, 112, 42);
       }
 
-      function downloadCard() {
-        if (!lastResult || (!lastResult.now && !lastResult.next)) return;
-        var now = lastResult.now, next = lastResult.next;
+      /* 今年、明年各一張名片小卡（90×54mm，1800×1080），不再擠在同一張。
+         版面分區固定：左側文字區（標題／大字＋注音／拼音英文／字義／祝福）、
+         右側夥伴區（Q萌夥伴圖＋正下方獨立一行的夥伴文字＋印章）、底部版權列，
+         長暱稱自動縮字、長字義自動換行，零重疊。 */
+      function buildRepresentativeCard(part, mascotImg) {
+        var result = part === "now" ? lastResult.now : lastResult.next;
+        if (!result) return null;
+        var year = part === "now" ? thisYear : nextYear;
+        var kindLabel = part === "now" ? "今年代表字" : "明年預測字";
+        var accent = part === "now" ? "#d95545" : "#2f6f5c";
         var nickname = getNickname();
         var mascot = currentMascot();
-        var draw = function (mascotImg) {
-          var W = 1800, H = 1080;
-          var canvas = document.createElement("canvas");
-          canvas.width = W; canvas.height = H;
-          var ctx = canvas.getContext("2d");
-          var roundFont = '"Huninn", "jf-openhuninn", "Zen Maru Gothic", "M PLUS Rounded 1c", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif';
-          var roundBig = '"Huninn", "jf-openhuninn", "Zen Maru Gothic", "M PLUS Rounded 1c", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif';
+        var hasMascot = !!(mascot && mascotImg);
+        var W = 1800, H = 1080;
+        var canvas = document.createElement("canvas");
+        canvas.width = W; canvas.height = H;
+        var ctx = canvas.getContext("2d");
+        var roundFont = '"Huninn", "jf-openhuninn", "Zen Maru Gothic", "M PLUS Rounded 1c", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif';
 
-          ctx.fillStyle = "#fff4e8";
-          ctx.fillRect(0, 0, W, H);
-          var grad = ctx.createLinearGradient(0, 0, W, H);
-          grad.addColorStop(0, "rgba(255,233,214,0.9)");
-          grad.addColorStop(0.55, "rgba(255,248,241,0.25)");
-          grad.addColorStop(1, "rgba(233,244,236,0.9)");
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, W, H);
-          drawCardDeco(ctx, W, H);
-          ctx.strokeStyle = "rgba(185,130,46,0.7)";
-          ctx.lineWidth = 4;
-          ctx.strokeRect(36, 36, W - 72, H - 72);
-          ctx.strokeStyle = "rgba(185,130,46,0.4)";
-          ctx.lineWidth = 2.5;
-          ctx.setLineDash([12, 10]);
-          ctx.strokeRect(58, 58, W - 116, H - 116);
+        ctx.fillStyle = "#fff4e8";
+        ctx.fillRect(0, 0, W, H);
+        var grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, "rgba(255,233,214,0.9)");
+        grad.addColorStop(0.55, "rgba(255,248,241,0.25)");
+        grad.addColorStop(1, part === "now" ? "rgba(253,231,221,0.9)" : "rgba(233,244,236,0.9)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+        drawCardDeco(ctx, W, H, hasMascot);
+        ctx.strokeStyle = "rgba(185,130,46,0.7)";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(36, 36, W - 72, H - 72);
+        ctx.strokeStyle = "rgba(185,130,46,0.4)";
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([12, 10]);
+        ctx.strokeRect(58, 58, W - 116, H - 116);
+        ctx.setLineDash([]);
+
+        /* 左側文字區（有夥伴時收窄，右側整欄留給夥伴） */
+        var cx = hasMascot ? 635 : 900;
+        var contentW = hasMascot ? 1040 : 1320;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillStyle = "#b9822e";
+        fitFontSize(ctx, themeLabel() + "主題・" + ageLabel(), contentW, 38, "700", roundFont, 26);
+        ctx.fillText(themeLabel() + "主題・" + ageLabel(), cx, 128);
+        ctx.fillStyle = "#4a3228";
+        var title = (nickname ? nickname + "的" : "我的") + kindLabel;
+        fitFontSize(ctx, title, contentW - 40, 62, "900", roundFont, 34);
+        ctx.fillText(title, cx, 214);
+
+        /* 年份小牌 */
+        var yearText = year + " 年";
+        ctx.font = "700 34px " + roundFont;
+        var pillW = ctx.measureText(yearText).width + 64;
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(cx - pillW / 2, 244, pillW, 58, 29);
+        else ctx.rect(cx - pillW / 2, 244, pillW, 58);
+        ctx.fill();
+        ctx.fillStyle = "#fff7ea";
+        ctx.textBaseline = "middle";
+        ctx.fillText(yearText, cx, 275);
+        ctx.textBaseline = "alphabetic";
+
+        /* 大字＋逐字注音（注音直式緊貼大字右側） */
+        var charSize = 360;
+        ctx.fillStyle = "#5a3d2e";
+        ctx.font = "700 " + charSize + "px " + roundFont;
+        ctx.textBaseline = "middle";
+        ctx.fillText(result.char, cx - 45, 535);
+        ctx.textBaseline = "alphabetic";
+        drawZhuyinCanvas(ctx, result.zhuyin, cx - 45 + charSize * 0.58, 535,
+          isElementary() ? 84 : 68, "#a85a2a");
+
+        /* 拼音・英文：大字正下方獨立一行 */
+        ctx.fillStyle = accent;
+        var pronText = "拼音 " + result.pinyin + "　・　英文 " + result.en;
+        fitFontSize(ctx, pronText, contentW - 60, 46, "700", roundFont, 30);
+        ctx.fillText(pronText, cx, 778);
+
+        /* 字義：自動換行（最多兩行，祝福語固定在下方不重疊） */
+        ctx.fillStyle = "#6d4c3d";
+        ctx.font = "600 38px " + roundFont;
+        var glossLines = wrapLines(ctx, result.gloss, contentW - 120, false).slice(0, 2);
+        drawCenteredLines(ctx, glossLines, cx, 846, 52);
+
+        ctx.fillStyle = "#7d5a4d";
+        var blessing = part === "now"
+          ? "今年，謝謝這麼努力的你。"
+          : "明年，願你" + result.gloss + "。";
+        fitFontSize(ctx, blessing, contentW - 80, 36, "400", roundFont, 26);
+        ctx.fillText(blessing, cx, 962);
+
+        /* 右側夥伴區：夥伴圖＋正下方獨立一行的夥伴文字＋印章，互不重疊 */
+        var sealX = hasMascot ? 1465 : 1635;
+        if (hasMascot) {
+          var mx = 1465, my = 445, ms = 380;
+          ctx.save();
+          ctx.fillStyle = "rgba(255,253,249,0.94)";
+          ctx.beginPath(); ctx.arc(mx, my, ms / 2 + 16, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "rgba(185,130,46,0.6)";
+          ctx.lineWidth = 3.5;
+          ctx.setLineDash([11, 9]);
+          ctx.stroke();
           ctx.setLineDash([]);
-
-          ctx.textAlign = "center";
-          ctx.textBaseline = "alphabetic";
-          ctx.fillStyle = "#b9822e";
-          ctx.font = "700 40px " + roundFont;
-          ctx.fillText(themeLabel() + "主題・" + ageLabel(), W / 2, 128);
-          ctx.fillStyle = "#4a3228";
-          ctx.font = "900 64px " + roundFont;
-          ctx.fillText(nickname ? nickname + "的一字" : "我的一字", W / 2, 208);
-
-          function panel(cx, cy, pw, ph, year, kind, result, accent) {
-            var x = cx - pw / 2, y = cy - ph / 2;
-            ctx.fillStyle = "rgba(255,253,249,0.96)";
-            ctx.beginPath();
-            if (ctx.roundRect) ctx.roundRect(x, y, pw, ph, 34); else ctx.rect(x, y, pw, ph);
-            ctx.fill();
-            ctx.strokeStyle = "rgba(185,130,46,0.45)";
-            ctx.lineWidth = 3;
-            ctx.stroke();
-            ctx.strokeStyle = "rgba(185,130,46,0.35)";
-            ctx.setLineDash([9, 8]);
-            ctx.strokeRect(x + 18, y + 18, pw - 36, ph - 36);
-            ctx.setLineDash([]);
-
-            ctx.fillStyle = "#8a6757";
-            ctx.font = "700 " + (kind.length > 12 ? 30 : 36) + "px " + roundFont;
-            ctx.fillText(year + " 年・" + kind, cx, y + 76);
-
-            var charSize = ph > 520 ? 320 : 285;
-            ctx.fillStyle = "#5a3d2e";
-            ctx.font = "700 " + charSize + "px " + roundBig;
-            ctx.textBaseline = "middle";
-            /* 大字略左移，注音直式緊貼在大字右側（像字典標音） */
-            ctx.fillText(result.char, cx - 42, cy - 64);
-            ctx.textBaseline = "alphabetic";
-            drawZhuyinCanvas(ctx, result.zhuyin, cx - 42 + charSize * 0.56, cy - 64,
-              isElementary() ? 74 : 58, "#a85a2a");
-
-            ctx.fillStyle = accent;
-            ctx.font = "700 44px " + roundFont;
-            ctx.fillText("拼音 " + result.pinyin + "　・　英文 " + result.en, cx, y + ph - 132);
-            ctx.fillStyle = "#6d4c3d";
-            ctx.font = "600 34px " + roundFont;
-            wrapText(ctx, result.gloss, cx, y + ph - 80, pw - 110, 42);
-
-            /* 印章 */
-            ctx.save();
-            ctx.translate(x + pw - 72, y + ph - 72);
-            ctx.rotate(-0.07);
-            ctx.fillStyle = accent;
-            ctx.beginPath();
-            if (ctx.roundRect) ctx.roundRect(-38, -38, 76, 76, 12); else ctx.rect(-38, -38, 76, 76);
-            ctx.fill();
-            ctx.fillStyle = "#fff7ea";
-            ctx.font = "700 42px " + roundFont;
-            ctx.textBaseline = "middle";
-            ctx.fillText(kind.indexOf("今年") !== -1 ? "今" : "明", 0, 3);
-            ctx.restore();
-            ctx.textBaseline = "alphabetic";
-          }
-
-          var hasMascot = !!(mascot && mascotImg);
-          if (now && next) {
-            panel(W / 2 - 440, 560, 640, 560, thisYear, themePrefix() + "今年代表字", now, "#d95545");
-            panel(W / 2 + 440, 560, 640, 560, nextYear, themePrefix() + "明年預測字", next, "#2f6f5c");
-          } else if (now) {
-            panel(hasMascot ? W / 2 - 300 : W / 2, 560, 760, 580, thisYear, themePrefix() + "今年代表字", now, "#d95545");
-          } else {
-            panel(hasMascot ? W / 2 - 300 : W / 2, 560, 760, 580, nextYear, themePrefix() + "明年預測字", next, "#2f6f5c");
-          }
-
-          if (hasMascot) {
-            var mx, my, ms;
-            if (now && next) { mx = W / 2; my = 540; ms = 280; }
-            else { mx = W / 2 + 480; my = 520; ms = 440; }
-            ctx.save();
-            ctx.fillStyle = "rgba(255,253,249,0.92)";
-            ctx.beginPath(); ctx.arc(mx, my, ms / 2 + 16, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = "rgba(185,130,46,0.6)";
-            ctx.lineWidth = 3.5;
-            ctx.setLineDash([11, 9]);
-            ctx.stroke();
-            ctx.setLineDash([]);
-            ctx.restore();
-            ctx.drawImage(mascotImg, mx - ms / 2, my - ms / 2, ms, ms);
-            ctx.fillStyle = "#6d4c3d";
-            ctx.font = "700 38px " + roundFont;
-            var caption = (nickname ? nickname + "的夥伴・" : "我的夥伴・") + mascot.label;
-            ctx.fillText(caption, mx, my + ms / 2 + 66);
-          }
-
-          ctx.fillStyle = "#7d5a4d";
-          ctx.font = "400 36px " + roundFont;
-          var blessing = next
-            ? "明年，願你" + next.gloss + "。"
-            : "今年，謝謝這麼努力的你。";
-          ctx.fillText(blessing, W / 2, 934);
-          ctx.fillStyle = "#9a7a6a";
-          ctx.font = "400 30px " + roundFont;
-          ctx.fillText("一字一年 ・ 為自己留下註腳　｜　" + copyrightText(), W / 2, 992);
-
-          var a = document.createElement("a");
-          a.download = (now && next)
-            ? "代表字名片小卡-" + themeLabel() + "主題-" + thisYear + now.char + "-" + nextYear + next.char + ".png"
-            : "代表字名片小卡-" + themeLabel() + "主題-" + (now ? thisYear + now.char : nextYear + next.char) + ".png";
-          a.href = canvas.toDataURL("image/png");
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          toast("名片小卡已下載（90×54mm）");
-        };
-        var start = function () {
-          if (!mascot) { draw(null); return; }
-          var img = new Image();
-          img.onload = function () { draw(img); };
-          img.onerror = function () { draw(null); };
-          img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(mascotSVG(mascot));
-        };
-        if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(start);
-        } else {
-          start();
+          ctx.restore();
+          ctx.drawImage(mascotImg, mx - ms / 2, my - ms / 2, ms, ms);
+          ctx.fillStyle = "#6d4c3d";
+          var caption = (nickname ? nickname + "的夥伴・" : "我的夥伴・") + mascot.label;
+          fitFontSize(ctx, caption, 450, 36, "700", roundFont, 26);
+          var captionLines = wrapLines(ctx, caption, 450, false).slice(0, 2);
+          drawCenteredLines(ctx, captionLines, mx, 716, 48);
         }
+        ctx.save();
+        ctx.translate(sealX, 885);
+        ctx.rotate(-0.07);
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(-46, -46, 92, 92, 14);
+        else ctx.rect(-46, -46, 92, 92);
+        ctx.fill();
+        ctx.fillStyle = "#fff7ea";
+        ctx.font = "700 52px " + roundFont;
+        ctx.textBaseline = "middle";
+        ctx.fillText(part === "now" ? "今" : "明", 0, 4);
+        ctx.restore();
+        ctx.textBaseline = "alphabetic";
+
+        ctx.fillStyle = "#9a7a6a";
+        var footer = "一字一年 ・ 為自己留下註腳　｜　" + copyrightText();
+        fitFontSize(ctx, footer, 1500, 29, "400", roundFont, 22);
+        ctx.fillText(footer, W / 2, 1024);
+
+        return {
+          canvas: canvas,
+          filename: "代表字名片小卡-" + (part === "now" ? "今年" : "明年") + "-" +
+            year + result.char + "-" + themeLabel() + "主題.png"
+        };
+      }
+      function downloadCard(part) {
+        if (!lastResult || (!lastResult.now && !lastResult.next)) return;
+        var parts = part === "both" ? ["now", "next"] : [part];
+        parts = parts.filter(function (pt) { return pt === "now" ? lastResult.now : lastResult.next; });
+        if (!parts.length) return;
+        loadMascotImage(currentMascot(), function (mascotImg) {
+          parts.forEach(function (pt, i) {
+            setTimeout(function () {
+              var card = buildRepresentativeCard(pt, mascotImg);
+              if (card) saveCanvasPNG(card.canvas, card.filename);
+            }, i * 500);
+          });
+          toast(parts.length > 1
+            ? "今年與明年兩張名片小卡已下載（90×54mm）"
+            : (parts[0] === "now" ? "今年" : "明年") + "名片小卡已下載（90×54mm）");
+        });
       }
 
       el("tileNowBtn").addEventListener("click", function () { startPart("now"); });
@@ -2785,7 +2831,9 @@
         }
       });
       el("copyBtn").addEventListener("click", copyResult);
-      el("downloadBtn").addEventListener("click", downloadCard);
+      el("downloadNowBtn").addEventListener("click", function () { downloadCard("now"); });
+      el("downloadNextBtn").addEventListener("click", function () { downloadCard("next"); });
+      el("downloadBothBtn").addEventListener("click", function () { downloadCard("both"); });
       el("retakeBtn").addEventListener("click", function () {
         if (nowResult && nextResult) {
           answers = new Array(QUESTIONS.length).fill(-1);
@@ -3082,12 +3130,9 @@
       el("tabWordBtn").addEventListener("click", function () { switchTab("word"); });
       el("tabBibleBtn").addEventListener("click", function () { switchTab("bible"); });
 
-      /* ---------- 聖經分頁：暱稱／夥伴／年齡與代表字分頁共用 ---------- */
+      /* ---------- 聖經分頁：暱稱／年齡與代表字分頁共用（金句不放 Q萌夥伴） ---------- */
       function syncBibleProfile() {
         el("bNicknameInput").value = el("nicknameInput").value;
-        el("bMascotInput").value = el("mascotInput").value;
-        var m = currentMascot();
-        el("bMascotPreview").innerHTML = m ? mascotSVG(m) : '<span class="empty">Q萌<br/>夥伴</span>';
         document.querySelectorAll(".b-age-pill").forEach(function (pill) {
           pill.setAttribute("aria-pressed", pill.getAttribute("data-bage") === selectedAge ? "true" : "false");
         });
@@ -3095,30 +3140,11 @@
           ? "看不懂的字可以請大人念給你聽，點一個最像你的就好"
           : themePrefix() + ageLabel() + "｜點選答案後自動進入下一題";
         syncThemePills();
-        renderBibleMascot();
-      }
-      function renderBibleMascot() {
-        var m = currentMascot();
-        var nickname = getNickname();
-        if (m && (bNowResult || bNextResult)) {
-          el("bMascotArt").innerHTML = mascotSVG(m);
-          el("bMascotCaption").textContent =
-            (nickname ? nickname + "的 Q 萌夥伴・" : "我的 Q 萌夥伴・") + m.label;
-          el("bMascotFigure").classList.remove("is-hidden");
-        } else {
-          el("bMascotFigure").classList.add("is-hidden");
-        }
       }
       el("bNicknameInput").addEventListener("input", function () {
         el("nicknameInput").value = el("bNicknameInput").value;
         refreshResultMeta();
         renderBibleSpread();
-      });
-      el("bMascotInput").addEventListener("input", function () {
-        el("mascotInput").value = el("bMascotInput").value;
-        updateMascotPreview();
-        refreshResultMeta();
-        syncBibleProfile();
       });
       el("nicknameInput").addEventListener("input", syncBibleProfile);
       el("mascotInput").addEventListener("input", syncBibleProfile);
@@ -3171,7 +3197,6 @@
         el("bookStage").classList.remove("is-hidden");
         el("bookNote").classList.remove("is-hidden");
         el("bibleBookBtn").classList.remove("opening");
-        renderBibleMascot();
         scrollToId("bookStage");
       });
 
@@ -3225,7 +3250,10 @@
           other.classList.remove("is-hidden");
           other.textContent = bNowResult ? "接著測明年金句" : "接著測今年金句";
         }
-        renderBibleMascot();
+        /* 金句小卡今年、明年各一張：只完成一邊就只顯示該邊的下載按鈕 */
+        el("bDownloadNowBtn").classList.toggle("is-hidden", !bNowResult);
+        el("bDownloadNextBtn").classList.toggle("is-hidden", !bNextResult);
+        el("bDownloadBothBtn").classList.toggle("is-hidden", !(bNowResult && bNextResult));
       }
 
       function bLocalIndex() { return bCurrent - (bPart === "now" ? 0 : 6); }
@@ -3373,9 +3401,7 @@
       function biblePlainText() {
         if (!bNowResult && !bNextResult) return "";
         var nickname = getNickname();
-        var mascot = currentMascot();
         var lines = ["【" + (nickname ? nickname + "的" : "我的") + themePrefix() + "聖經金句】", "年齡層：" + ageLabel() + "｜需求主題：" + themeLabel()];
-        if (mascot) lines.push("Q 萌夥伴：" + mascot.label);
         function addPart(result, year, kind) {
           lines.push(year + " 年" + themePrefix() + kind + "（" + result.theme.word + " " + result.theme.zhuyin + "｜拼音 " + result.theme.pinyin + "｜英文 " + result.theme.en + "）");
           lines.push(result.verse.zh);
@@ -3430,286 +3456,331 @@
         if (line) { ctx.fillText(line, x, yy); yy += lineHeight; }
         return yy;
       }
-      function downloadBibleCard() {
-        if (!bNowResult && !bNextResult) return;
+      /* 今年金句、明年金句各一張名片小卡（90×54mm，1800×1080）。
+         版面分區固定：上方標題區（小耶穌左、標題中、立體十字架右）、
+         經文區（主題詞＋逐字注音／拼音英文／經文＋出處／英文＋出處／勸勉）、
+         底部版權列。金句卡不放寵物／Q萌夥伴，只放 Q萌耶穌與立體十字架。
+         長經文自動縮字換行，零重疊。 */
+      function buildBibleCard(part) {
+        var result = part === "now" ? bNowResult : bNextResult;
+        if (!result) return null;
+        var year = part === "now" ? thisYear : nextYear;
+        var kindLabel = part === "now" ? "今年金句" : "明年金句";
+        var v = result.verse;
         var nickname = getNickname();
-        var mascot = currentMascot();
-        var draw = function (mascotImg) {
-          var W = 1800, H = 1080;
-          var canvas = document.createElement("canvas");
-          canvas.width = W; canvas.height = H;
-          var ctx = canvas.getContext("2d");
-          var roundFont = '"Huninn", "jf-openhuninn", "Zen Maru Gothic", "M PLUS Rounded 1c", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif';
-          var roundBig = '"Huninn", "jf-openhuninn", "Zen Maru Gothic", "M PLUS Rounded 1c", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif';
-          ctx.fillStyle = "#5e1c29";
-          ctx.fillRect(0, 0, W, H);
-          ctx.fillStyle = "#fff8e7";
-          ctx.fillRect(44, 44, W - 88, H - 88);
-          var grad = ctx.createLinearGradient(0, 0, W, 0);
-          grad.addColorStop(0, "rgba(243,226,188,0.55)");
-          grad.addColorStop(0.5, "rgba(255,248,231,0)");
-          grad.addColorStop(1, "rgba(243,226,188,0.55)");
-          ctx.fillStyle = grad;
-          ctx.fillRect(44, 44, W - 88, H - 88);
-          ctx.strokeStyle = "rgba(185,130,46,0.8)";
-          ctx.lineWidth = 3;
-          ctx.strokeRect(68, 68, W - 136, H - 136);
-          if (bNowResult && bNextResult) {
-            var spine = ctx.createLinearGradient(W / 2 - 30, 0, W / 2 + 30, 0);
-            spine.addColorStop(0, "rgba(160,110,60,0)");
-            spine.addColorStop(0.5, "rgba(120,80,40,0.30)");
-            spine.addColorStop(1, "rgba(160,110,60,0)");
-            ctx.fillStyle = spine;
-            ctx.fillRect(W / 2 - 30, 68, 60, H - 136);
-          }
-          ctx.textAlign = "center";
-          ctx.fillStyle = "#b9822e";
-          ctx.font = "700 38px " + roundFont;
-          var cardHead = themeLabel() + "主題・" + ageLabel();
-          var cardHeadW = ctx.measureText(cardHead).width;
-          ctx.fillText(cardHead, W / 2, 140);
-          /* 名片小卡立體金十字架（漸層正面＋厚度側面＋投影＋寶石，與網頁同一款） */
-          function drawCross3D(cx, cy, h) {
-            var w = h * 128 / 178;
-            ctx.save();
-            ctx.translate(cx - w / 2, cy - h / 2);
-            ctx.scale(h / 178, h / 178);
-            function poly(pts, fill) {
-              ctx.beginPath();
-              ctx.moveTo(pts[0][0], pts[0][1]);
-              for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
-              ctx.closePath();
-              ctx.fillStyle = fill;
-              ctx.fill();
-              ctx.strokeStyle = "rgba(94,57,6,0.85)";
-              ctx.lineWidth = 1.6;
-              ctx.lineJoin = "round";
-              ctx.stroke();
-            }
-            var halo = ctx.createRadialGradient(63, 82, 8, 63, 88, 88);
-            halo.addColorStop(0, "rgba(255,214,110,0.85)");
-            halo.addColorStop(0.55, "rgba(240,188,78,0.36)");
-            halo.addColorStop(1, "rgba(240,188,78,0)");
-            ctx.fillStyle = halo;
-            ctx.beginPath(); ctx.ellipse(63, 88, 61, 85, 0, 0, Math.PI * 2); ctx.fill();
-            var sideR = ctx.createLinearGradient(75, 0, 115, 0);
-            sideR.addColorStop(0, "#b57a1c"); sideR.addColorStop(1, "#6e4308");
-            var sideB = ctx.createLinearGradient(0, 66, 0, 168);
-            sideB.addColorStop(0, "#d29a2e"); sideB.addColorStop(1, "#8a5a12");
-            ctx.shadowColor = "rgba(110,66,10,0.50)";
-            ctx.shadowBlur = 16;
-            ctx.shadowOffsetY = 10;
-            poly([[75,8],[85,18],[85,52],[75,42]], sideR);
-            poly([[105,42],[115,52],[115,82],[105,72]], sideR);
-            poly([[75,72],[85,82],[85,168],[75,158]], sideR);
-            ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-            poly([[105,72],[115,82],[85,82],[75,72]], sideB);
-            poly([[75,158],[85,168],[55,168],[45,158]], sideB);
-            poly([[45,72],[15,72],[25,82],[55,82]], sideB);
-            var gold = ctx.createLinearGradient(15, 8, 105, 158);
-            gold.addColorStop(0, "#fff3c4");
-            gold.addColorStop(0.26, "#f9d976");
-            gold.addColorStop(0.54, "#e9a93c");
-            gold.addColorStop(0.79, "#c47f1e");
-            gold.addColorStop(1, "#f2c14e");
-            poly([[45,8],[75,8],[75,42],[105,42],[105,72],[75,72],[75,158],[45,158],[45,72],[15,72],[15,42],[45,42]], gold);
-            var inner = ctx.createLinearGradient(21, 14, 99, 152);
-            inner.addColorStop(0, "#fff8dc");
-            inner.addColorStop(0.48, "#ffe9a8");
-            inner.addColorStop(1, "#f0b93f");
-            poly([[51,14],[69,14],[69,48],[99,48],[99,66],[69,66],[69,152],[51,152],[51,66],[21,66],[21,48],[51,48]], inner);
-            ctx.save();
-            ctx.beginPath();
-            ctx.moveTo(45, 8); ctx.lineTo(75, 8); ctx.lineTo(75, 42); ctx.lineTo(105, 42);
-            ctx.lineTo(105, 72); ctx.lineTo(75, 72); ctx.lineTo(75, 158); ctx.lineTo(45, 158);
-            ctx.lineTo(45, 72); ctx.lineTo(15, 72); ctx.lineTo(15, 42); ctx.lineTo(45, 42);
-            ctx.closePath(); ctx.clip();
-            ctx.fillStyle = "rgba(255,255,255,0.32)";
-            ctx.beginPath();
-            ctx.moveTo(34, 0); ctx.lineTo(60, 0); ctx.lineTo(36, 178); ctx.lineTo(10, 178);
-            ctx.closePath(); ctx.fill();
-            ctx.restore();
-            var gem = ctx.createRadialGradient(57, 53, 1, 60, 57, 9);
-            gem.addColorStop(0, "#ffb3ba");
-            gem.addColorStop(0.45, "#d95545");
-            gem.addColorStop(1, "#8e2434");
-            ctx.fillStyle = gem;
-            ctx.beginPath(); ctx.arc(60, 57, 8.5, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = "#7d1f2d"; ctx.lineWidth = 1.8; ctx.stroke();
-            ctx.fillStyle = "rgba(255,255,255,0.92)";
-            ctx.beginPath(); ctx.arc(56.8, 53.6, 2.7, 0, Math.PI * 2); ctx.fill();
-            ctx.restore();
-          }
-          drawCross3D(W / 2 - cardHeadW / 2 - 82, 132, 110);
-          drawCross3D(W / 2 + cardHeadW / 2 + 82, 132, 110);
-          /* 名片小卡上的簡化版 Q 萌小耶穌（左上角，不遮擋標題與經文） */
-          function drawJesus(cx, cy, w) {
-            var u = w / 200;
-            ctx.save();
-            ctx.translate(cx - w / 2, cy - w * 0.56);
-            ctx.scale(u, u);
-            ctx.lineCap = "round";
-            ctx.strokeStyle = "#e9b44c"; ctx.lineWidth = 7;
-            ctx.beginPath(); ctx.ellipse(100, 30, 44, 12, 0, 0, Math.PI * 2); ctx.stroke();
-            ctx.fillStyle = "#7a4a2b";
-            ctx.beginPath();
-            ctx.moveTo(100, 30);
-            ctx.bezierCurveTo(60, 30, 45, 62, 47, 104);
-            ctx.bezierCurveTo(48, 132, 41, 150, 53, 159);
-            ctx.bezierCurveTo(65, 167, 75, 151, 77, 138);
-            ctx.lineTo(123, 138);
-            ctx.bezierCurveTo(125, 151, 135, 167, 147, 159);
-            ctx.bezierCurveTo(159, 150, 152, 132, 153, 104);
-            ctx.bezierCurveTo(155, 62, 140, 30, 100, 30);
-            ctx.fill();
-            ctx.strokeStyle = "#fffaf0"; ctx.lineWidth = 24;
-            ctx.beginPath(); ctx.moveTo(66, 150); ctx.lineTo(30, 114); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(134, 150); ctx.lineTo(170, 114); ctx.stroke();
-            ctx.fillStyle = "#ffd9b8";
-            ctx.beginPath(); ctx.arc(27, 111, 11.5, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.arc(173, 111, 11.5, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#fffaf0";
-            ctx.beginPath();
-            ctx.moveTo(100, 130);
-            ctx.bezierCurveTo(71, 130, 57, 158, 50, 212);
-            ctx.lineTo(150, 212);
-            ctx.bezierCurveTo(143, 158, 129, 130, 100, 130);
-            ctx.fill();
-            ctx.fillStyle = "rgba(166,58,74,0.92)";
-            ctx.beginPath();
-            ctx.moveTo(76, 138); ctx.lineTo(128, 198); ctx.lineTo(114, 212); ctx.lineTo(62, 154);
-            ctx.closePath(); ctx.fill();
-            ctx.fillStyle = "#ffd9b8";
-            ctx.beginPath(); ctx.arc(100, 86, 41, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#8a5a36";
-            ctx.beginPath(); ctx.ellipse(100, 117, 31, 25, 0, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#ffd9b8";
-            ctx.beginPath(); ctx.ellipse(100, 103, 27, 21, 0, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#7a4a2b";
-            ctx.beginPath();
-            ctx.moveTo(59, 86);
-            ctx.bezierCurveTo(57, 48, 78, 36, 100, 36);
-            ctx.bezierCurveTo(122, 36, 143, 48, 141, 86);
-            ctx.bezierCurveTo(131, 61, 118, 56, 100, 56);
-            ctx.bezierCurveTo(82, 56, 69, 61, 59, 86);
-            ctx.fill();
-            ctx.beginPath(); ctx.ellipse(60, 106, 11, 29, 0, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.ellipse(140, 106, 11, 29, 0, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#4a2f22";
-            ctx.beginPath(); ctx.arc(84, 90, 4.8, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.arc(116, 90, 4.8, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = "#a85a3a"; ctx.lineWidth = 4;
-            ctx.beginPath(); ctx.moveTo(87, 108); ctx.quadraticCurveTo(100, 119, 113, 108); ctx.stroke();
-            ctx.fillStyle = "rgba(246,184,160,0.85)";
-            ctx.beginPath(); ctx.arc(70, 103, 8, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.arc(130, 103, 8, 0, Math.PI * 2); ctx.fill();
-            ctx.restore();
-          }
-          drawJesus(158, 162, 152);
-          ctx.fillStyle = "#43302a";
-          ctx.font = "900 58px " + roundFont;
-          ctx.fillText(nickname ? nickname + "的金句" : "我的金句", W / 2, 216);
+        var W = 1800, H = 1080;
+        var canvas = document.createElement("canvas");
+        canvas.width = W; canvas.height = H;
+        var ctx = canvas.getContext("2d");
+        var roundFont = '"Huninn", "jf-openhuninn", "Zen Maru Gothic", "M PLUS Rounded 1c", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif';
+        ctx.fillStyle = "#5e1c29";
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#fff8e7";
+        ctx.fillRect(44, 44, W - 88, H - 88);
+        var grad = ctx.createLinearGradient(0, 0, W, 0);
+        grad.addColorStop(0, "rgba(243,226,188,0.55)");
+        grad.addColorStop(0.5, "rgba(255,248,231,0)");
+        grad.addColorStop(1, "rgba(243,226,188,0.55)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(44, 44, W - 88, H - 88);
+        ctx.strokeStyle = "rgba(185,130,46,0.8)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(68, 68, W - 136, H - 136);
 
-          function panel(cx, year, kind, result, pw) {
-            var v = result.verse;
-            var y = 292;
-            ctx.fillStyle = "#a85a2a";
-            ctx.font = "700 " + (kind.length > 12 ? 30 : 36) + "px " + roundFont;
-            ctx.fillText(year + " 年・" + kind, cx, y);
-            /* 國小課本式逐字標音：每字右側緊貼該字自己的直式注音 */
-            var wordChars = result.theme.word.split("");
-            var zyParts = result.theme.zhuyin.trim().split(/\s+/);
-            var charSize = 84;
-            var zySize = isElementary() ? 38 : 32;
-            var unitW = charSize + zySize * 1.55;
-            var totalW = unitW * wordChars.length;
-            var startX = cx - totalW / 2;
-            ctx.textBaseline = "middle";
-            wordChars.forEach(function (ch, i) {
-              var unitX = startX + i * unitW;
-              ctx.fillStyle = "#6b2230";
-              ctx.font = "700 " + charSize + "px " + roundBig;
-              ctx.textAlign = "center";
-              ctx.fillText(ch, unitX + charSize / 2, y + 92);
-              if (zyParts[i]) {
-                drawZhuyinCanvas(ctx, zyParts[i], unitX + charSize + zySize * 0.62, y + 92,
-                  zySize, "#a85a2a");
-              }
-            });
-            ctx.textBaseline = "alphabetic";
-            ctx.textAlign = "center";
-            /* 拼音・英文在主題詞正下方，放大加標籤 */
-            ctx.fillStyle = "#6d4c3d";
-            ctx.font = "700 40px " + roundFont;
-            ctx.fillText("拼音 " + result.theme.pinyin + "　・　英文 " + result.theme.en, cx, y + 168);
-            ctx.fillStyle = "#43302a";
-            ctx.font = "700 40px " + roundFont;
-            var afterZh = wrapText(ctx, v.zh, cx, y + 228, pw, 56);
-            ctx.fillStyle = "#8a6a1f";
-            ctx.font = "700 34px " + roundFont;
-            ctx.fillText("——" + v.zhRef + "（中文和合本）", cx, afterZh + 16);
-            ctx.fillStyle = "#6d5a4d";
-            ctx.font = "30px " + roundFont;
-            var afterEn = wrapWords(ctx, v.en, cx, afterZh + 78, pw, 40);
-            ctx.fillStyle = "#9a7a6a";
-            ctx.font = "28px " + roundFont;
-            ctx.fillText("— " + v.enRef + " (KJV)", cx, afterEn + 8);
-            return afterEn + 8;
-          }
-          var hasMascot = !!(mascot && mascotImg);
-          if (bNowResult && bNextResult) {
-            panel(W / 4 + 36, thisYear, themePrefix() + "今年金句", bNowResult, 700);
-            panel(W * 3 / 4 - 36, nextYear, themePrefix() + "明年金句", bNextResult, 700);
-          } else if (bNowResult) {
-            panel(hasMascot ? W / 2 - 260 : W / 2, thisYear, themePrefix() + "今年金句", bNowResult, 1020);
-          } else {
-            panel(hasMascot ? W / 2 - 260 : W / 2, nextYear, themePrefix() + "明年金句", bNextResult, 1020);
-          }
-          if (hasMascot) {
-            var mx, my, ms;
-            if (bNowResult && bNextResult) { mx = W / 2; my = 852; ms = 190; }
-            else { mx = W / 2 + 540; my = 560; ms = 400; }
-            ctx.save();
-            ctx.fillStyle = "rgba(255,253,249,0.94)";
-            ctx.beginPath(); ctx.arc(mx, my, ms / 2 + 14, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = "rgba(185,130,46,0.65)";
-            ctx.lineWidth = 3.5;
-            ctx.setLineDash([11, 9]);
+        function drawCross3D(cx, cy, h) {
+          var w = h * 128 / 178;
+          ctx.save();
+          ctx.translate(cx - w / 2, cy - h / 2);
+          ctx.scale(h / 178, h / 178);
+          function poly(pts, fill) {
+            ctx.beginPath();
+            ctx.moveTo(pts[0][0], pts[0][1]);
+            for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+            ctx.closePath();
+            ctx.fillStyle = fill;
+            ctx.fill();
+            ctx.strokeStyle = "rgba(94,57,6,0.85)";
+            ctx.lineWidth = 1.6;
+            ctx.lineJoin = "round";
             ctx.stroke();
-            ctx.setLineDash([]);
-            ctx.restore();
-            ctx.drawImage(mascotImg, mx - ms / 2, my - ms / 2, ms, ms);
-            ctx.fillStyle = "#6d4c3d";
-            ctx.font = "700 34px " + roundFont;
-            ctx.fillText((nickname ? nickname + "的夥伴・" : "我的夥伴・") + mascot.label,
-              mx, my + ms / 2 + 58);
           }
-          ctx.fillStyle = "#9a7a6a";
-          ctx.font = "400 29px " + roundFont;
-          ctx.fillText("經文：中文和合本／King James Version　｜　" + copyrightText(), W / 2, 1002);
+          var halo = ctx.createRadialGradient(63, 82, 8, 63, 88, 88);
+          halo.addColorStop(0, "rgba(255,214,110,0.85)");
+          halo.addColorStop(0.55, "rgba(240,188,78,0.36)");
+          halo.addColorStop(1, "rgba(240,188,78,0)");
+          ctx.fillStyle = halo;
+          ctx.beginPath(); ctx.ellipse(63, 88, 61, 85, 0, 0, Math.PI * 2); ctx.fill();
+          var sideR = ctx.createLinearGradient(75, 0, 115, 0);
+          sideR.addColorStop(0, "#b57a1c"); sideR.addColorStop(1, "#6e4308");
+          var sideB = ctx.createLinearGradient(0, 66, 0, 168);
+          sideB.addColorStop(0, "#d29a2e"); sideB.addColorStop(1, "#8a5a12");
+          ctx.shadowColor = "rgba(110,66,10,0.50)";
+          ctx.shadowBlur = 16;
+          ctx.shadowOffsetY = 10;
+          poly([[75,8],[85,18],[85,52],[75,42]], sideR);
+          poly([[105,42],[115,52],[115,82],[105,72]], sideR);
+          poly([[75,72],[85,82],[85,168],[75,158]], sideR);
+          ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+          poly([[105,72],[115,82],[85,82],[75,72]], sideB);
+          poly([[75,158],[85,168],[55,168],[45,158]], sideB);
+          poly([[45,72],[15,72],[25,82],[55,82]], sideB);
+          var gold = ctx.createLinearGradient(15, 8, 105, 158);
+          gold.addColorStop(0, "#fff3c4");
+          gold.addColorStop(0.26, "#f9d976");
+          gold.addColorStop(0.54, "#e9a93c");
+          gold.addColorStop(0.79, "#c47f1e");
+          gold.addColorStop(1, "#f2c14e");
+          poly([[45,8],[75,8],[75,42],[105,42],[105,72],[75,72],[75,158],[45,158],[45,72],[15,72],[15,42],[45,42]], gold);
+          var inner = ctx.createLinearGradient(21, 14, 99, 152);
+          inner.addColorStop(0, "#fff8dc");
+          inner.addColorStop(0.48, "#ffe9a8");
+          inner.addColorStop(1, "#f0b93f");
+          poly([[51,14],[69,14],[69,48],[99,48],[99,66],[69,66],[69,152],[51,152],[51,66],[21,66],[21,48],[51,48]], inner);
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(45, 8); ctx.lineTo(75, 8); ctx.lineTo(75, 42); ctx.lineTo(105, 42);
+          ctx.lineTo(105, 72); ctx.lineTo(75, 72); ctx.lineTo(75, 158); ctx.lineTo(45, 158);
+          ctx.lineTo(45, 72); ctx.lineTo(15, 72); ctx.lineTo(15, 42); ctx.lineTo(45, 42);
+          ctx.closePath(); ctx.clip();
+          ctx.fillStyle = "rgba(255,255,255,0.32)";
+          ctx.beginPath();
+          ctx.moveTo(34, 0); ctx.lineTo(60, 0); ctx.lineTo(36, 178); ctx.lineTo(10, 178);
+          ctx.closePath(); ctx.fill();
+          ctx.restore();
+          var gem = ctx.createRadialGradient(57, 53, 1, 60, 57, 9);
+          gem.addColorStop(0, "#ffb3ba");
+          gem.addColorStop(0.45, "#d95545");
+          gem.addColorStop(1, "#8e2434");
+          ctx.fillStyle = gem;
+          ctx.beginPath(); ctx.arc(60, 57, 8.5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#7d1f2d"; ctx.lineWidth = 1.8; ctx.stroke();
+          ctx.fillStyle = "rgba(255,255,255,0.92)";
+          ctx.beginPath(); ctx.arc(56.8, 53.6, 2.7, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+        function drawJesus(cx, cy, w) {
+          var u = w / 200;
+          ctx.save();
+          ctx.translate(cx - w / 2, cy - w * 0.56);
+          ctx.scale(u, u);
+          ctx.lineCap = "round";
+          ctx.strokeStyle = "#e9b44c"; ctx.lineWidth = 7;
+          ctx.beginPath(); ctx.ellipse(100, 30, 44, 12, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = "#7a4a2b";
+          ctx.beginPath();
+          ctx.moveTo(100, 30);
+          ctx.bezierCurveTo(60, 30, 45, 62, 47, 104);
+          ctx.bezierCurveTo(48, 132, 41, 150, 53, 159);
+          ctx.bezierCurveTo(65, 167, 75, 151, 77, 138);
+          ctx.lineTo(123, 138);
+          ctx.bezierCurveTo(125, 151, 135, 167, 147, 159);
+          ctx.bezierCurveTo(159, 150, 152, 132, 153, 104);
+          ctx.bezierCurveTo(155, 62, 140, 30, 100, 30);
+          ctx.fill();
+          ctx.strokeStyle = "#fffaf0"; ctx.lineWidth = 24;
+          ctx.beginPath(); ctx.moveTo(66, 150); ctx.lineTo(30, 114); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(134, 150); ctx.lineTo(170, 114); ctx.stroke();
+          ctx.fillStyle = "#ffd9b8";
+          ctx.beginPath(); ctx.arc(27, 111, 11.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(173, 111, 11.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#fffaf0";
+          ctx.beginPath();
+          ctx.moveTo(100, 130);
+          ctx.bezierCurveTo(71, 130, 57, 158, 50, 212);
+          ctx.lineTo(150, 212);
+          ctx.bezierCurveTo(143, 158, 129, 130, 100, 130);
+          ctx.fill();
+          ctx.fillStyle = "rgba(166,58,74,0.92)";
+          ctx.beginPath();
+          ctx.moveTo(76, 138); ctx.lineTo(128, 198); ctx.lineTo(114, 212); ctx.lineTo(62, 154);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#ffd9b8";
+          ctx.beginPath(); ctx.arc(100, 86, 41, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#8a5a36";
+          ctx.beginPath(); ctx.ellipse(100, 117, 31, 25, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ffd9b8";
+          ctx.beginPath(); ctx.ellipse(100, 103, 27, 21, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#7a4a2b";
+          ctx.beginPath();
+          ctx.moveTo(59, 86);
+          ctx.bezierCurveTo(57, 48, 78, 36, 100, 36);
+          ctx.bezierCurveTo(122, 36, 143, 48, 141, 86);
+          ctx.bezierCurveTo(131, 61, 118, 56, 100, 56);
+          ctx.bezierCurveTo(82, 56, 69, 61, 59, 86);
+          ctx.fill();
+          ctx.beginPath(); ctx.ellipse(60, 106, 11, 29, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(140, 106, 11, 29, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#4a2f22";
+          ctx.beginPath(); ctx.arc(84, 90, 4.8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(116, 90, 4.8, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#a85a3a"; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(87, 108); ctx.quadraticCurveTo(100, 119, 113, 108); ctx.stroke();
+          ctx.fillStyle = "rgba(246,184,160,0.85)";
+          ctx.beginPath(); ctx.arc(70, 103, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(130, 103, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
 
-          var a = document.createElement("a");
-          a.download = "聖經金句名片小卡-" + themeLabel() + "主題-" +
-            (bNowResult ? thisYear + bNowResult.theme.word : "") +
-            (bNowResult && bNextResult ? "-" : "") +
-            (bNextResult ? nextYear + bNextResult.theme.word : "") + ".png";
-          a.href = canvas.toDataURL("image/png");
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          toast("金句名片小卡已下載（90×54mm）");
+        /* 標題區：小耶穌左、標題中、立體十字架右，互不重疊 */
+        var cx = 900;
+        var contentW = 1420;
+        drawJesus(188, 172, 168);
+        drawCross3D(1612, 158, 212);
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillStyle = "#b9822e";
+        var headText = themeLabel() + "主題・" + ageLabel();
+        fitFontSize(ctx, headText, 1080, 36, "700", roundFont, 26);
+        ctx.fillText(headText, cx, 118);
+        ctx.fillStyle = "#43302a";
+        var title = (nickname ? nickname + "的" : "我的") + kindLabel;
+        fitFontSize(ctx, title, 1080, 58, "900", roundFont, 34);
+        ctx.fillText(title, cx, 202);
+        ctx.strokeStyle = "rgba(185,130,46,0.55)";
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([10, 8]);
+        ctx.beginPath();
+        ctx.moveTo(110, 262);
+        ctx.lineTo(1690, 262);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        /* 經文區：先量測全部行高，太長就整體等比縮小，保證塞進固定區域 */
+        var textW = contentW - 70;
+        var noteText = "勸勉｜" + (isElementary() ? v.kid : v.note);
+        function measure(scale) {
+          var m = { scale: scale };
+          m.kindSize = 36 * scale; m.kindLH = 46 * scale;
+          m.wordSize = 92 * scale; m.wordLH = 112 * scale;
+          m.pronSize = 42 * scale; m.pronLH = 56 * scale;
+          m.zhSize = 41 * scale; m.zhLH = 57 * scale;
+          m.refSize = 34 * scale; m.refLH = 48 * scale;
+          m.enSize = 30 * scale; m.enLH = 41 * scale;
+          m.enRefSize = 29 * scale; m.enRefLH = 43 * scale;
+          m.noteSize = 33 * scale; m.noteLH = 47 * scale;
+          m.gap = 10 * scale;
+          ctx.font = "700 " + m.zhSize + "px " + roundFont;
+          m.zhLines = wrapLines(ctx, v.zh, textW, false);
+          ctx.font = m.enSize + "px " + roundFont;
+          m.enLines = wrapLines(ctx, v.en, textW, true);
+          ctx.font = "600 " + m.noteSize + "px " + roundFont;
+          m.noteLines = wrapLines(ctx, noteText, textW - 48, false);
+          m.total = m.kindLH + m.wordLH + m.pronLH +
+            m.zhLines.length * m.zhLH + m.refLH +
+            m.enLines.length * m.enLH + m.enRefLH +
+            m.noteLines.length * m.noteLH + 44 * scale + m.gap * 6;
+          return m;
+        }
+        var layout = measure(1);
+        var scale = 1;
+        while (layout.total > 672 && scale > 0.7) {
+          scale -= 0.03;
+          layout = measure(scale);
+        }
+        var y = 300;
+        ctx.fillStyle = "#a85a2a";
+        var kindText = year + " 年・" + themePrefix() + kindLabel;
+        fitFontSize(ctx, kindText, textW, layout.kindSize, "700", roundFont, 24);
+        y += layout.kindLH;
+        ctx.fillText(kindText, cx, y - 8 * scale);
+        y += layout.gap;
+
+        /* 主題詞逐字標音：每字右側緊貼該字自己的直式注音 */
+        var wordChars = result.theme.word.split("");
+        var zyParts = result.theme.zhuyin.trim().split(/\s+/);
+        var zySize = (isElementary() ? 40 : 34) * scale;
+        var unitW = layout.wordSize + zySize * 1.5;
+        var startX = cx - unitW * wordChars.length / 2;
+        ctx.textBaseline = "middle";
+        wordChars.forEach(function (ch, i) {
+          var unitX = startX + i * unitW;
+          ctx.fillStyle = "#6b2230";
+          ctx.font = "700 " + layout.wordSize + "px " + roundFont;
+          ctx.textAlign = "center";
+          ctx.fillText(ch, unitX + layout.wordSize / 2, y + layout.wordLH / 2);
+          if (zyParts[i]) {
+            drawZhuyinCanvas(ctx, zyParts[i], unitX + layout.wordSize + zySize * 0.6,
+              y + layout.wordLH / 2, zySize, "#a85a2a");
+          }
+        });
+        ctx.textBaseline = "alphabetic";
+        ctx.textAlign = "center";
+        y += layout.wordLH + layout.gap;
+
+        ctx.fillStyle = "#6d4c3d";
+        var pronText = "拼音 " + result.theme.pinyin + "　・　英文 " + result.theme.en;
+        fitFontSize(ctx, pronText, textW, layout.pronSize, "700", roundFont, 26);
+        y += layout.pronLH;
+        ctx.fillText(pronText, cx, y - 12 * scale);
+        y += layout.gap;
+
+        ctx.fillStyle = "#43302a";
+        ctx.font = "700 " + layout.zhSize + "px " + roundFont;
+        y = drawCenteredLines(ctx, layout.zhLines, cx, y + layout.zhLH - 14 * scale, layout.zhLH) + 14 * scale - layout.zhLH + layout.gap;
+        ctx.fillStyle = "#8a6a1f";
+        ctx.font = "700 " + layout.refSize + "px " + roundFont;
+        y += layout.refLH;
+        ctx.fillText("——" + v.zhRef + "（中文和合本）", cx, y - 10 * scale);
+        y += layout.gap;
+
+        ctx.fillStyle = "#6d5a4d";
+        ctx.font = layout.enSize + "px " + roundFont;
+        y = drawCenteredLines(ctx, layout.enLines, cx, y + layout.enLH - 10 * scale, layout.enLH) + 10 * scale - layout.enLH + layout.gap;
+        ctx.fillStyle = "#9a7a6a";
+        ctx.font = layout.enRefSize + "px " + roundFont;
+        y += layout.enRefLH;
+        ctx.fillText("— " + v.enRef + " (KJV)", cx, y - 10 * scale);
+        y += layout.gap;
+
+        /* 勸勉框：獨立區塊，框內文字不與其他行重疊 */
+        var noteBoxH = layout.noteLines.length * layout.noteLH + 40 * scale;
+        ctx.fillStyle = "rgba(255,255,255,0.62)";
+        ctx.strokeStyle = "rgba(185,130,46,0.55)";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([9, 7]);
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(cx - textW / 2, y, textW, noteBoxH, 18);
+        else ctx.rect(cx - textW / 2, y, textW, noteBoxH);
+        ctx.fill();
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#43302a";
+        ctx.font = "600 " + layout.noteSize + "px " + roundFont;
+        drawCenteredLines(ctx, layout.noteLines, cx, y + 20 * scale + layout.noteLH - 12 * scale, layout.noteLH);
+
+        ctx.fillStyle = "#9a7a6a";
+        var footer = "經文：中文和合本／King James Version　｜　" + copyrightText();
+        fitFontSize(ctx, footer, 1500, 28, "400", roundFont, 21);
+        ctx.fillText(footer, W / 2, 1024);
+
+        return {
+          canvas: canvas,
+          filename: "聖經金句名片小卡-" + (part === "now" ? "今年" : "明年") + "-" +
+            year + result.theme.word + "-" + themeLabel() + "主題.png"
         };
+      }
+      function downloadBibleCard(part) {
+        if (!bNowResult && !bNextResult) return;
+        var parts = part === "both" ? ["now", "next"] : [part];
+        parts = parts.filter(function (pt) { return pt === "now" ? bNowResult : bNextResult; });
+        if (!parts.length) return;
         var start = function () {
-          if (!mascot) { draw(null); return; }
-          var img = new Image();
-          img.onload = function () { draw(img); };
-          img.onerror = function () { draw(null); };
-          img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(mascotSVG(mascot));
+          parts.forEach(function (pt, i) {
+            setTimeout(function () {
+              var card = buildBibleCard(pt);
+              if (card) saveCanvasPNG(card.canvas, card.filename);
+            }, i * 500);
+          });
+          toast(parts.length > 1
+            ? "今年與明年兩張金句小卡已下載（90×54mm）"
+            : (parts[0] === "now" ? "今年" : "明年") + "金句小卡已下載（90×54mm）");
         };
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
         else start();
       }
-      el("bDownloadBtn").addEventListener("click", downloadBibleCard);
+      el("bDownloadNowBtn").addEventListener("click", function () { downloadBibleCard("now"); });
+      el("bDownloadNextBtn").addEventListener("click", function () { downloadBibleCard("next"); });
+      el("bDownloadBothBtn").addEventListener("click", function () { downloadBibleCard("both"); });
 
       el("bookJesus").innerHTML = jesusSVG();
       syncBibleProfile();
