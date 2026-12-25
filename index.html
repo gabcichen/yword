@@ -13,9 +13,9 @@
     <meta name="color-scheme" content="light" />
     <meta name="author" content="gabcichen" />
     <meta name="copyright" content="© 2026 gabcichen. All rights reserved." />
-    <meta name="description" content="回答 6 道生活小題，從今年或明年各 100 個不重複、附注音的候選字中，選出屬於你的今年代表字或明年預測字；可填暱稱、年齡層與喜歡的動物或植物，生成 Q 萌名片小卡。" />
+    <meta name="description" content="代表字：回答 6 道生活小題，選出今年代表字或明年預測字。聖經金句：打開中文和合本大聖經，左頁今年金句、右頁明年金句，經文附出處與英文 KJV。可填暱稱、年齡層與 Q 萌夥伴，下載名片小卡。" />
     <link rel="icon" href="data:," />
-    <title>代表字｜今年與明年，你的一字</title>
+    <title>代表字・聖經金句｜今年與明年，你的一字與一節話</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -402,6 +402,120 @@
         .progress-bar, .option, .btn-primary, .btn-secondary, .toast { transition: none; }
       }
 
+
+      /* ---------- 分頁切換 ---------- */
+      .tabs { display: flex; justify-content: center; gap: 10px; padding: 22px 0 4px; flex-wrap: wrap; }
+      .tab-btn {
+        background: rgba(255,253,249,.9); border: 1.5px solid var(--line); color: var(--muted);
+        border-radius: 999px; padding: 11px 34px; font-size: 1.05rem; font-weight: 700;
+        letter-spacing: 0.22em; text-indent: 0.22em; transition: all .15s ease;
+        box-shadow: 0 8px 20px rgba(190,110,70,.10);
+      }
+      .tab-btn:hover { border-color: #e9b44c; transform: translateY(-2px); }
+      .tab-btn[aria-selected="true"] { background: var(--seal); border-color: var(--seal); color: #fff7ea; box-shadow: 0 10px 24px rgba(217,85,69,.32); }
+      .tab-btn.bible-tab[aria-selected="true"] { background: #6b2230; border-color: #6b2230; box-shadow: 0 10px 24px rgba(107,34,48,.35); }
+
+      /* ---------- 聖經金句分頁 ---------- */
+      .bible-hero { text-align: center; padding: 14px 0 8px; }
+      .bible-hero .kicker {
+        display: inline-block; color: #8a6a1f; background: #fffdf9;
+        letter-spacing: 0.42em; text-indent: 0.42em; font-size: 0.82rem; font-weight: 700;
+        border: 1.5px dashed rgba(185,130,46,.65); border-radius: 999px; padding: 5px 18px;
+      }
+      .bible-hero h2 { margin: 20px 0 10px; font-size: clamp(1.9rem, 6vw, 3.1rem); font-weight: 900; letter-spacing: 0.06em; line-height: 1.35; }
+      .bible-hero h2 .accent { color: #6b2230; }
+      .bible-hero .lede { margin: 0 auto; max-width: 660px; color: var(--muted); font-size: 1.02rem; }
+      .book-stage { perspective: 1600px; display: flex; justify-content: center; margin: 40px auto 10px; padding: 0 8px; }
+      .bible-book {
+        position: relative; width: min(380px, 86vw); aspect-ratio: 0.72;
+        background: linear-gradient(150deg, #7d2a3a 0%, #5e1c29 55%, #4a1420 100%);
+        border: none; border-radius: 10px 22px 22px 10px; color: #f6d9a8;
+        box-shadow: 18px 26px 50px rgba(90,30,40,.38), inset 0 0 0 2px rgba(246,217,168,.25);
+        transform-origin: left center; transition: transform 1s cubic-bezier(.3,.7,.3,1), opacity .8s ease;
+        padding: 0; text-align: center; font-family: inherit;
+      }
+      .bible-book:hover { transform: translateY(-4px) rotateY(-4deg); }
+      .bible-book.opening { transform: rotateY(-168deg); opacity: 0; pointer-events: none; }
+      .bible-book::before {
+        content: ""; position: absolute; left: 14px; top: 0; bottom: 0; width: 3px;
+        background: linear-gradient(180deg, transparent, rgba(246,217,168,.55), transparent);
+      }
+      .bible-book::after {
+        content: ""; position: absolute; inset: 20px 20px 20px 32px;
+        border: 2px solid rgba(233,180,76,.75); border-radius: 6px 14px 14px 6px; pointer-events: none;
+        box-shadow: inset 0 0 0 5px rgba(94,28,41,.9), inset 0 0 0 7px rgba(233,180,76,.4);
+      }
+      .book-pages-edge {
+        position: absolute; right: -9px; top: 8px; bottom: 8px; width: 9px; border-radius: 0 6px 6px 0;
+        background: repeating-linear-gradient(180deg, #fff6e0 0 3px, #e8d5ae 3px 5px);
+        box-shadow: 3px 4px 10px rgba(90,30,40,.25);
+      }
+      .book-ribbon {
+        position: absolute; right: 52px; top: -2px; width: 22px; height: 46%;
+        background: linear-gradient(180deg, #d95545, #b03a2c); z-index: 2;
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
+        box-shadow: 2px 3px 8px rgba(0,0,0,.25);
+      }
+      .book-inner { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 36px 30px 36px 44px; }
+      .book-cross { font-size: 2.6rem; line-height: 1; color: #e9b44c; text-shadow: 0 2px 10px rgba(233,180,76,.55); }
+      .book-title { font-family: "LXGW WenKai TC", "Noto Serif TC", serif; font-size: clamp(4.2rem, 16vw, 5.6rem); font-weight: 700; letter-spacing: 0.28em; text-indent: 0.28em; line-height: 1.15; color: #f6d9a8; text-shadow: 0 3px 14px rgba(0,0,0,.4); }
+      .book-sub { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.5em; text-indent: 0.5em; color: #ffe9b8; }
+      .book-en { font-size: 0.8rem; letter-spacing: 0.42em; text-indent: 0.42em; color: rgba(246,217,168,.75); }
+      .book-hint { margin-top: 14px; background: rgba(246,217,168,.16); border: 1.5px dashed rgba(246,217,168,.65); color: #ffe9b8; border-radius: 999px; padding: 5px 20px; font-weight: 700; letter-spacing: 0.16em; font-size: 0.92rem; animation: bob 3.2s ease-in-out infinite; }
+      .bible-spread {
+        display: grid; grid-template-columns: 1fr 1fr; max-width: 920px; margin: 36px auto 0;
+        border-radius: 14px; overflow: hidden; position: relative;
+        box-shadow: 0 26px 54px rgba(90,50,30,.28), 0 0 0 6px #5e1c29, 0 0 0 8px rgba(233,180,76,.55);
+        background: #fff8e7;
+      }
+      .bible-spread::before {
+        content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 44px; transform: translateX(-50%);
+        background: linear-gradient(90deg, transparent, rgba(160,110,60,.20) 38%, rgba(120,80,40,.34) 50%, rgba(160,110,60,.20) 62%, transparent);
+        pointer-events: none; z-index: 2;
+      }
+      .bible-page { padding: 34px clamp(22px, 4vw, 40px) 36px; position: relative; display: flex; flex-direction: column; min-height: 420px; }
+      .bible-page.left { background: linear-gradient(100deg, #fdf3da 0%, #fff8e7 78%, #f3e2bc 100%); }
+      .bible-page.right { background: linear-gradient(260deg, #fdf3da 0%, #fff8e7 78%, #f3e2bc 100%); }
+      .page-year { letter-spacing: 0.3em; font-weight: 700; color: #a85a2a; font-size: 0.92rem; }
+      .page-kind { display: inline-block; background: #6b2230; color: #ffe9b8; border-radius: 8px; padding: 3px 14px; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.2em; text-indent: 0.2em; }
+      .page-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .page-placeholder { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; padding: 26px 6px; }
+      .page-placeholder .ph-cross { font-size: 2.2rem; color: #c9a24b; }
+      .page-placeholder .ph-title { font-family: "LXGW WenKai TC", serif; font-size: 1.9rem; font-weight: 700; letter-spacing: 0.14em; color: #5a3d2e; }
+      .page-placeholder p { margin: 0; color: var(--muted); max-width: 300px; }
+      .btn-bible {
+        background: #6b2230; color: #ffe9b8; border: none; border-radius: 999px;
+        padding: 13px 36px; font-size: 1.02rem; font-weight: 700; letter-spacing: 0.16em; text-indent: 0.16em;
+        box-shadow: 0 10px 24px rgba(107,34,48,.32); transition: transform .15s ease, background .15s ease;
+      }
+      .btn-bible:hover { background: #7d2a3a; transform: translateY(-2px); }
+      .verse-theme { text-align: center; margin: 20px 0 4px; }
+      .verse-theme .vt-word { font-family: "LXGW WenKai TC", serif; font-size: 2rem; font-weight: 700; color: #6b2230; letter-spacing: 0.18em; }
+      .verse-theme .vt-zhuyin { color: #a85a2a; font-weight: 700; letter-spacing: 0.3em; font-size: 0.95rem; }
+      body[data-age="elementary"] .verse-theme .vt-zhuyin { font-size: 1.25rem; }
+      .verse-zh { font-size: 1.22rem; font-weight: 700; line-height: 1.95; color: #43302a; margin: 14px 0 8px; }
+      body[data-age="elementary"] .verse-zh { font-size: 1.38rem; }
+      .verse-ref { color: #8a6a1f; font-weight: 700; letter-spacing: 0.12em; margin: 0 0 14px; }
+      .verse-en { color: #6d5a4d; font-style: italic; line-height: 1.75; margin: 0 0 6px; font-size: 0.98rem; }
+      .verse-en-ref { color: #9a7a6a; font-size: 0.86rem; letter-spacing: 0.08em; margin: 0 0 16px; }
+      .verse-note { margin-top: auto; background: rgba(255,255,255,.62); border: 1px dashed rgba(185,130,46,.55); border-radius: 14px; padding: 13px 17px; font-size: 0.96rem; }
+      .verse-note strong { color: #6b2230; letter-spacing: 0.1em; }
+      .verse-nickname { text-align: center; font-weight: 700; letter-spacing: 0.14em; color: #a85a2a; margin: 10px 0 0; }
+      .page-retake { align-self: center; margin-top: 14px; }
+      .bible-actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+      .bible-note { margin: 36px auto 0; max-width: 720px; text-align: center; color: var(--faint); font-size: 0.9rem; }
+      .bible-mascot { text-align: center; margin: 30px auto 0; }
+      @media (max-width: 720px) {
+        .bible-spread { grid-template-columns: 1fr; }
+        .bible-spread::before { left: 0; right: 0; top: 50%; bottom: auto; width: auto; height: 40px; transform: translateY(-50%);
+          background: linear-gradient(180deg, transparent, rgba(160,110,60,.18) 38%, rgba(120,80,40,.30) 50%, rgba(160,110,60,.18) 62%, transparent); }
+        .bible-page { min-height: 0; }
+        .tab-btn { padding: 10px 24px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bible-book, .book-hint { transition: none; animation: none; }
+      }
+
     </style>
   </head>
   <body>
@@ -481,6 +595,11 @@
       </defs>
     </svg>
     <main class="wrap">
+      <nav class="tabs" role="tablist" aria-label="分頁切換">
+        <button class="tab-btn" id="tabWordBtn" type="button" role="tab" aria-selected="true">代表字</button>
+        <button class="tab-btn bible-tab" id="tabBibleBtn" type="button" role="tab" aria-selected="false">聖經金句</button>
+      </nav>
+      <div id="panelWord" role="tabpanel" aria-label="代表字">
       <!-- Hero -->
       <section class="hero" id="hero">
         <svg class="garland" viewBox="0 0 880 118" aria-hidden="true">
@@ -675,12 +794,110 @@
         </p>
       </section>
 
+      </div>
+
+      <!-- 聖經金句分頁 -->
+      <section id="panelBible" class="is-hidden" role="tabpanel" aria-label="聖經金句">
+        <div class="bible-hero">
+          <span class="kicker">聖經金句</span>
+          <h2>打開聖經，<span class="accent">今年與明年</span>各有一節話</h2>
+          <p class="lede">
+            左頁是今年的金句，陪你回顧這一年；右頁是明年的金句，為來年祝福。
+            經文中文採中文和合本、英文採 King James Version，逐節核對原文，附出處與一句溫暖的白話說明。
+          </p>
+          <div class="book-stage" id="bookStage">
+            <button class="bible-book" id="bibleBookBtn" type="button" aria-label="打開聖經">
+              <span class="book-pages-edge" aria-hidden="true"></span>
+              <span class="book-ribbon" aria-hidden="true"></span>
+              <span class="book-inner">
+                <span class="book-cross" aria-hidden="true">✝</span>
+                <span class="book-title">聖經</span>
+                <span class="book-sub">中文和合本</span>
+                <span class="book-en">HOLY BIBLE</span>
+                <span class="book-hint">點我打開聖經</span>
+              </span>
+            </button>
+          </div>
+          <p class="cta-note" id="bookNote">點一下大聖經，把它打開——左頁今年、右頁明年，點哪一頁就先做哪一邊的 6 題</p>
+          <div class="profile" id="bibleProfile">
+            <div class="profile-row">
+              <div class="profile-field">
+                <label for="bNicknameInput">暱稱 <span class="opt">（選填，會印在金句小卡上）</span></label>
+                <input type="text" id="bNicknameInput" maxlength="12" placeholder="例如：小明" autocomplete="off" />
+              </div>
+              <div class="profile-field">
+                <div class="mascot-field">
+                  <div class="grow">
+                    <label for="bMascotInput">喜歡的動物或植物 <span class="opt">（選填，變成 Q 萌夥伴）</span></label>
+                    <input type="text" id="bMascotInput" maxlength="10" placeholder="例如：熊貓、向日葵" autocomplete="off" />
+                  </div>
+                  <div class="mascot-preview" id="bMascotPreview" aria-hidden="true"><span class="empty">Q萌<br/>夥伴</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="age-row" role="group" aria-label="選擇年齡層">
+              <span class="age-label">年齡層</span>
+              <button class="age-pill b-age-pill" type="button" data-bage="elementary" aria-pressed="false">國小</button>
+              <button class="age-pill b-age-pill" type="button" data-bage="junior" aria-pressed="false">國中</button>
+              <button class="age-pill b-age-pill" type="button" data-bage="senior" aria-pressed="false">高中</button>
+              <button class="age-pill b-age-pill" type="button" data-bage="college" aria-pressed="false">大學</button>
+              <button class="age-pill b-age-pill" type="button" data-bage="adult" aria-pressed="true">成人</button>
+            </div>
+            <p class="profile-note">暱稱、年齡與 Q 萌夥伴和「代表字」分頁共用；國小會把注音與經文放大、說明變簡單。</p>
+          </div>
+
+        </div>
+
+        <figure class="mascot-figure bible-mascot is-hidden" id="bMascotFigure">
+          <div class="mascot-art" id="bMascotArt"></div>
+          <figcaption id="bMascotCaption"></figcaption>
+        </figure>
+
+        <div class="bible-spread is-hidden" id="bibleSpread" aria-live="polite">
+          <article class="bible-page left" id="bNowPage"></article>
+          <article class="bible-page right" id="bNextPage"></article>
+        </div>
+
+        <section class="quiz is-hidden" id="bibleQuiz" style="margin-top:44px">
+          <div class="quiz-card">
+            <div class="quiz-meta">
+              <span class="quiz-section" id="bQuizSection">今年回顧</span>
+              <span class="quiz-count" id="bQuizCount">第 1 / 6 題</span>
+            </div>
+            <div class="progress" role="progressbar" aria-label="作答進度" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="bProgressWrap">
+              <div class="progress-bar" id="bProgressBar"></div>
+            </div>
+            <div id="bQuizBody">
+              <p class="question" id="bQuestionText" aria-live="polite"></p>
+              <div class="options" id="bOptions"></div>
+            </div>
+            <div class="quiz-nav">
+              <button class="btn-ghost" id="bBackBtn" type="button" disabled>← 上一題</button>
+              <span class="quiz-hint" id="bQuizHint">點選答案後自動進入下一題</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="bible-actions is-hidden" id="bibleActions">
+          <button class="btn-bible is-hidden" id="bOtherBtn" type="button">接著測明年金句</button>
+          <button class="btn-secondary" id="bCopyBtn" type="button">複製金句文字</button>
+          <button class="btn-secondary" id="bDownloadBtn" type="button">下載金句名片小卡</button>
+          <button class="btn-secondary" id="bRetakeBtn" type="button">再測一次</button>
+          <button class="btn-secondary" id="bCloseBtn" type="button">合上聖經</button>
+        </div>
+        <p class="bible-note">
+          選句方式：今年與明年各有 30 節金句、兩池互不重複，依你的答案傾向配出最貼近的一節。
+          經文中文為中文和合本（現代標點，繁體）、英文為 King James Version，皆逐節核對原文與出處；
+          白話說明是本站自己的話，與經文原文清楚區隔。金句是陪伴與祝福，不是命運的定論。
+        </p>
+      </section>
+
       <footer>
         <p class="footer-tagline">一字一年 ・ 為自己留下註腳</p>
         <p class="copyright"><span id="copyrightLine">© 2026 gabcichen</span>・版權所有，保留一切權利</p>
         <p class="copyright-note">
           本網站之文字、題目、字庫與版面設計，其著作權與智慧財產權均歸 gabcichen 所有；
-          未經授權，不得重製、轉載、改作或商業使用。你的測驗結果與字卡，歡迎個人分享。
+          未經授權，不得重製、轉載、改作或商業使用。你的測驗結果與字卡，歡迎個人分享。聖經經文為中文和合本與 King James Version（公有領域版本），本站引述並註明出處。
         </p>
       </footer>
     </main>
@@ -1947,6 +2164,641 @@
       });
 
       updateTiles();
+
+      /* ============================================================
+         聖經金句分頁
+         經文核對：中文逐節核對 BibleGateway「中文和合本（現代標點，繁體）」
+         （CUVMPT）原文；英文逐節核對 King James Version 原文
+         （BibleGateway KJV 與 bible-api.com KJV 公有領域文本交叉核對）。
+         中文、英文、出處三者對應同一節；白話說明（note / kid）是本站自己的話，
+         與經文原文清楚區隔。今年 30 節、明年 30 節，兩池互不重複。
+         ============================================================ */
+      var BIBLE_THEMES = {
+        now: [
+          { id: "comfort", name: "安慰陪伴", word: "安慰", zhuyin: "ㄢ ㄨㄟˋ", verses: [
+            { zhRef: "詩篇 23:4", enRef: "Psalms 23:4", zh: "我雖然行過死蔭的幽谷，也不怕遭害，因為你與我同在，你的杖、你的竿都安慰我。", en: "Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me.", note: "今年就算走過最暗的那一段路，你也不是一個人走的——陪伴一直都在。", kid: "今年有難過的時候也沒關係，神一直陪著你，你不用害怕。" },
+            { zhRef: "以賽亞書 41:10", enRef: "Isaiah 41:10", zh: "你不要害怕，因為我與你同在；不要驚惶，因為我是你的神。我必堅固你，我必幫助你，我必用我公義的右手扶持你。", en: "Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.", note: "害怕的時候，先不用急著堅強；有一隻手正扶著你，陪你把今年走完。", kid: "不要害怕，神會牽著你的手，幫助你、扶著你。" },
+            { zhRef: "馬太福音 11:28", enRef: "Matthew 11:28", zh: "凡勞苦擔重擔的人，可以到我這裡來，我就使你們得安息。", en: "Come unto me, all ye that labour and are heavy laden, and I will give you rest.", note: "今年扛了很多吧？這句話邀請你先把重擔放下，好好休息一下。", kid: "你累了嗎？可以先休息，神會讓你安心睡個好覺。" },
+            { zhRef: "詩篇 34:18", enRef: "Psalms 34:18", zh: "耶和華靠近傷心的人，拯救靈性痛悔的人。", en: "The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.", note: "心碎的時候，神不是離你最遠，而是靠你最近。", kid: "你傷心的時候，神就坐在你旁邊陪你。" },
+            { zhRef: "詩篇 147:3", enRef: "Psalms 147:3", zh: "他醫好傷心的人，裹好他們的傷處。", en: "He healeth the broken in heart, and bindeth up their wounds.", note: "今年受的傷，會被一點一點裹好；療癒不用趕，慢慢來就好。", kid: "心裡的傷口會慢慢好起來，神會輕輕幫你包紮。" }
+          ]},
+          { id: "strength", name: "扶持力量", word: "力量", zhuyin: "ㄌㄧˋ ㄌㄧㄤˋ", verses: [
+            { zhRef: "以賽亞書 40:31", enRef: "Isaiah 40:31", zh: "但那等候耶和華的，必重新得力。他們必如鷹展翅上騰，他們奔跑卻不困倦，行走卻不疲乏。", en: "But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.", note: "等候不是空等；今年的等待，正在為你重新充電。", kid: "等一等、休息一下，你會像老鷹一樣又有力氣飛起來。" },
+            { zhRef: "腓立比書 4:13", enRef: "Philippians 4:13", zh: "我靠著那加給我力量的，凡事都能做。", en: "I can do all things through Christ which strengtheneth me.", note: "今年你做到的那些事，背後有一份力量在托著你——明年也會。", kid: "有神給你力量，你可以做到很多事。" },
+            { zhRef: "詩篇 46:10", enRef: "Psalms 46:10", zh: "你們要休息，要知道我是神！我必在外邦中被尊崇，在遍地上也被尊崇。", en: "Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth.", note: "不用一直撐著；停下來休息，也是今年很重要的一課。", kid: "先安靜下來休息一下，神會照顧你。" },
+            { zhRef: "哥林多後書 12:9", enRef: "2 Corinthians 12:9", zh: "他對我說：「我的恩典夠你用的，因為我的能力是在人的軟弱上顯得完全。」所以，我更喜歡誇自己的軟弱，好叫基督的能力覆庇我。", en: "And he said unto me, My grace is sufficient for thee: for my strength is made perfect in weakness. Most gladly therefore will I rather glory in my infirmities, that the power of Christ may rest upon me.", note: "軟弱不是你的缺陷；今年的恩典，剛剛好夠你用。", kid: "你不用很厲害也沒關係，神的愛夠你用。" },
+            { zhRef: "詩篇 28:7", enRef: "Psalms 28:7", zh: "耶和華是我的力量，是我的盾牌，我心裡倚靠他，就得幫助。所以我心中歡樂，我必用詩歌頌讚他。", en: "The LORD is my strength and my shield; my heart trusted in him, and I am helped: therefore my heart greatly rejoiceth; and with my song will I praise him.", note: "回頭看，今年每一次得幫助，都值得在心裡唱一首小小的歌。", kid: "神保護你、幫助你，你可以開心唱歌謝謝祂。" }
+          ]},
+          { id: "hope", name: "盼望等待", word: "盼望", zhuyin: "ㄆㄢˋ ㄨㄤˋ", verses: [
+            { zhRef: "耶利米書 29:11", enRef: "Jeremiah 29:11", zh: "耶和華說：我知道我向你們所懷的意念是賜平安的意念，不是降災禍的意念，要叫你們末後有指望。", en: "For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.", note: "今年看不懂的安排，不代表結局不好；故事還沒寫完，末後有指望。", kid: "神為你想的都是好的事，以後會有好結果。" },
+            { zhRef: "羅馬書 15:13", enRef: "Romans 15:13", zh: "但願使人有盼望的神，因信將諸般的喜樂、平安充滿你們的心，使你們藉著聖靈的能力大有盼望！", en: "Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost.", note: "願今年剩下的日子，你的心被喜樂和平安慢慢填滿。", kid: "神會把開心和平安放進你的心裡。" },
+            { zhRef: "詩篇 42:11", enRef: "Psalms 42:11", zh: "我的心哪，你為何憂悶？為何在我裡面煩躁？應當仰望神，因我還要稱讚他，他是我臉上的光榮，是我的神。", en: "Why art thou cast down, O my soul? and why art thou disquieted within me? hope thou in God: for I shall yet praise him, who is the health of my countenance, and my God.", note: "憂悶的時候，可以輕輕對自己的心說：再等一下，會好起來的。", kid: "心裡悶悶的時候，抬頭看看神，你會再笑出來。" },
+            { zhRef: "耶利米哀歌 3:22-23", enRef: "Lamentations 3:22-23", zh: "我們不致消滅，是出於耶和華諸般的慈愛，是因他的憐憫不至斷絕。每早晨這都是新的，你的誠實極其廣大。", en: "It is of the LORD's mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.", note: "每天早上醒來，慈愛都是新的——今年的你，一天一天被托住了。", kid: "每一天早上，神的愛都是新的，像新的一天一樣。" },
+            { zhRef: "羅馬書 8:28", enRef: "Romans 8:28", zh: "我們曉得萬事都互相效力，叫愛神的人得益處，就是按他旨意被召的人。", en: "And we know that all things work together for good to them that love God, to them who are the called according to his purpose.", note: "今年的好事壞事，都在慢慢拼成一幅對你有益的圖。", kid: "今年發生的事，神會把它們變成對你好的事。" }
+          ]},
+          { id: "gratitude", name: "感恩", word: "感恩", zhuyin: "ㄍㄢˇ ㄣ", verses: [
+            { zhRef: "帖撒羅尼迦前書 5:18", enRef: "1 Thessalonians 5:18", zh: "凡事謝恩，因為這是神在基督耶穌裡向你們所定的旨意。", en: "In every thing give thanks: for this is the will of God in Christ Jesus concerning you.", note: "不是每件事都值得感謝，但每件事裡，總有一小塊值得謝謝。", kid: "每天想一想，有什麼事可以說謝謝呢？" },
+            { zhRef: "詩篇 107:1", enRef: "Psalms 107:1", zh: "「你們要稱謝耶和華，因他本為善，他的慈愛永遠長存！」", en: "O give thanks unto the LORD, for he is good: for his mercy endureth for ever.", note: "今年的慈愛沒有斷過，這一句謝謝，你說得心安理得。", kid: "神一直對你很好，我們一起說謝謝。" },
+            { zhRef: "詩篇 118:24", enRef: "Psalms 118:24", zh: "這是耶和華所定的日子，我們在其中要高興歡喜。", en: "This is the day which the LORD hath made; we will rejoice and be glad in it.", note: "今天就是值得高興的一天——今年的每一天，其實都是禮物。", kid: "今天是神給你的禮物，要開開心心的喔。" },
+            { zhRef: "歌羅西書 3:17", enRef: "Colossians 3:17", zh: "無論做什麼，或說話或行事，都要奉主耶穌的名，藉著他感謝父神。", en: "And whatsoever ye do in word or deed, do all in the name of the Lord Jesus, giving thanks to God and the Father by him.", note: "今年的日常小事，帶著感謝去做，就都變得有意義。", kid: "不管做什麼事，都記得說謝謝。" },
+            { zhRef: "詩篇 100:5", enRef: "Psalms 100:5", zh: "因為耶和華本為善，他的慈愛存到永遠，他的信實直到萬代。", en: "For the LORD is good; his mercy is everlasting; and his truth endureth to all generations.", note: "慈愛存到永遠——今年你領受的，明年還會繼續。", kid: "神的愛永遠不會結束。" }
+          ]},
+          { id: "peace", name: "平安安息", word: "平安", zhuyin: "ㄆㄧㄥˊ ㄢ", verses: [
+            { zhRef: "腓立比書 4:7", enRef: "Philippians 4:7", zh: "神所賜出人意外的平安，必在基督耶穌裡保守你們的心懷意念。", en: "And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.", note: "有一種平安，道理說不清，但今年的你，值得親自感受一次。", kid: "神會給你心裡安安靜靜的平安。" },
+            { zhRef: "以賽亞書 26:3", enRef: "Isaiah 26:3", zh: "堅心倚賴你的，你必保守他十分平安，因為他倚靠你。", en: "Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.", note: "心定下來，平安就來了——今年的紛亂，不用全部扛在心上。", kid: "相信神，你的心就會很平安。" },
+            { zhRef: "詩篇 4:8", enRef: "Psalms 4:8", zh: "我必安然躺下睡覺，因為獨有你耶和華使我安然居住。", en: "I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety.", note: "今晚就安然睡吧；今年的煩惱，明天再說也不遲。", kid: "晚上安心睡覺，神會保護你。" },
+            { zhRef: "約翰福音 14:27", enRef: "John 14:27", zh: "我留下平安給你們，我將我的平安賜給你們。我所賜的不像世人所賜的，你們心裡不要憂愁，也不要膽怯。", en: "Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.", note: "這份平安是留給你的禮物，不是靠表現換來的。", kid: "神把平安送給你，你不用憂愁，也不用害怕。" },
+            { zhRef: "詩篇 55:22", enRef: "Psalms 55:22", zh: "你要把你的重擔卸給耶和華，他必撫養你，他永不叫義人動搖。", en: "Cast thy burden upon the LORD, and he shall sustain thee: he shall never suffer the righteous to be moved.", note: "今年的重擔，可以卸下來了；你不會因此倒下。", kid: "太重的事交給神，祂會幫你拿。" }
+          ]},
+          { id: "renewal", name: "重新開始", word: "更新", zhuyin: "ㄍㄥ ㄒㄧㄣ", verses: [
+            { zhRef: "以賽亞書 43:19", enRef: "Isaiah 43:19", zh: "「看哪，我要做一件新事，如今要發現，你們豈不知道嗎？我必在曠野開道路，在沙漠開江河。", en: "Behold, I will do a new thing; now it shall spring forth; shall ye not know it? I will even make a way in the wilderness, and rivers in the desert.", note: "今年看似沒路的地方，可能正有一條新路在悄悄打開。", kid: "神會做一件新事，沒路的地方也會開出一條路。" },
+            { zhRef: "哥林多後書 5:17", enRef: "2 Corinthians 5:17", zh: "若有人在基督裡，他就是新造的人，舊事已過，都變成新的了。", en: "Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new.", note: "舊事已過——今年的你，可以輕輕放下過去，重新開始。", kid: "舊的事情過去了，你可以有一個新的開始。" },
+            { zhRef: "詩篇 51:10", enRef: "Psalms 51:10", zh: "神啊，求你為我造清潔的心，使我裡面重新有正直的靈。", en: "Create in me a clean heart, O God; and renew a right spirit within me.", note: "想要一顆乾淨、重新開始的心，本身就是很好的禱告。", kid: "請神給你一顆乾淨又勇敢的心。" },
+            { zhRef: "以西結書 36:26", enRef: "Ezekiel 36:26", zh: "『我也要賜給你們一個新心，將新靈放在你們裡面，又從你們的肉體中除掉石心，賜給你們肉心。", en: "A new heart also will I give you, and a new spirit will I put within you: and I will take away the stony heart out of your flesh, and I will give you an heart of flesh.", note: "心變硬是受傷的保護；神願意慢慢把柔軟還給你。", kid: "神會給你一顆新的、柔軟的心。" },
+            { zhRef: "啟示錄 21:5", enRef: "Revelation 21:5", zh: "坐寶座的說：「看哪，我將一切都更新了！」又說：「你要寫上，因這些話是可信的，是真實的。」", en: "And he that sat upon the throne said, Behold, I make all things new. And he said unto me, Write: for these words are true and faithful.", note: "一切都會更新——今年的遺憾，不是故事的結尾。", kid: "神會把一切都變成新的，這是真的喔。" }
+          ]}
+        ],
+        next: [
+          { id: "blessing", name: "祝福應許", word: "祝福", zhuyin: "ㄓㄨˋ ㄈㄨˊ", verses: [
+            { zhRef: "民數記 6:25", enRef: "Numbers 6:25", zh: "願耶和華使他的臉光照你，賜恩給你！", en: "The LORD make his face shine upon thee, and be gracious unto thee:", note: "明年，願你常常感受到被光照著、被恩待著。", kid: "明年，神會對你笑，給你很多恩典。" },
+            { zhRef: "創世記 12:2", enRef: "Genesis 12:2", zh: "我必叫你成為大國，我必賜福給你，叫你的名為大，你也要叫別人得福。", en: "And I will make of thee a great nation, and I will bless thee, and make thy name great; and thou shalt be a blessing:", note: "明年你領受的福，也會流出去，成為別人的祝福。", kid: "明年神祝福你，你也可以去祝福別人。" },
+            { zhRef: "詩篇 20:4", enRef: "Psalms 20:4", zh: "將你心所願的賜給你，成就你的一切籌算。", en: "Grant thee according to thine own heart, and fulfil all thy counsel.", note: "明年心裡的願望和計畫，願一樣一樣被成就。", kid: "明年你心裡的願望，神會幫你完成。" },
+            { zhRef: "申命記 28:6", enRef: "Deuteronomy 28:6", zh: "你出也蒙福，入也蒙福。", en: "Blessed shalt thou be when thou comest in, and blessed shalt thou be when thou goest out.", note: "明年不管出門還是回家，祝福都跟著你。", kid: "明年你出門、回家，都有祝福陪著你。" },
+            { zhRef: "箴言 10:22", enRef: "Proverbs 10:22", zh: "耶和華所賜的福使人富足，並不加上憂慮。", en: "The blessing of the LORD, it maketh rich, and he addeth no sorrow with it.", note: "真正的福不帶憂慮——明年願你富足，也心安。", kid: "神給的福氣，會讓你開心又安心。" }
+          ]},
+          { id: "guidance", name: "引導方向", word: "引導", zhuyin: "ㄧㄣˇ ㄉㄠˇ", verses: [
+            { zhRef: "箴言 3:5-6", enRef: "Proverbs 3:5-6", zh: "你要專心仰賴耶和華，不可倚靠自己的聰明，在你一切所行的事上都要認定他，他必指引你的路。", en: "Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.", note: "明年不用什麼都自己想通；把路交出去，方向會慢慢清楚。", kid: "明年相信神，祂會帶你走對的路。" },
+            { zhRef: "詩篇 32:8", enRef: "Psalms 32:8", zh: "我要教導你，指示你當行的路，我要定睛在你身上勸誡你。", en: "I will instruct thee and teach thee in the way which thou shalt go: I will guide thee with mine eye.", note: "明年的每一步，都有眼睛溫柔地看顧著你。", kid: "明年神會教你走哪條路，一直看顧你。" },
+            { zhRef: "以賽亞書 30:21", enRef: "Isaiah 30:21", zh: "你或向左或向右，你必聽見後邊有聲音說：「這是正路，要行在其間。」", en: "And thine ears shall hear a word behind thee, saying, This is the way, walk ye in it, when ye turn to the right hand, and when ye turn to the left.", note: "站在岔路口時，願你聽見那句輕輕的提醒：這是正路。", kid: "不知道走哪邊時，神會輕輕告訴你。" },
+            { zhRef: "詩篇 119:105", enRef: "Psalms 119:105", zh: "你的話是我腳前的燈，是我路上的光。", en: "Thy word is a lamp unto my feet, and a light unto my path.", note: "明年的路不用一次看全；腳前有燈，一步一步就夠了。", kid: "神的話像小燈，照亮你前面的路。" },
+            { zhRef: "詩篇 37:23", enRef: "Psalms 37:23", zh: "義人的腳步被耶和華立定，他的道路耶和華也喜愛。", en: "The steps of a good man are ordered by the LORD: and he delighteth in his way.", note: "明年你的腳步，會被穩穩地立定，不用慌。", kid: "明年你的每一步，神都幫你站穩。" }
+          ]},
+          { id: "courage", name: "勇氣剛強", word: "勇氣", zhuyin: "ㄩㄥˇ ㄑㄧˋ", verses: [
+            { zhRef: "詩篇 31:24", enRef: "Psalms 31:24", zh: "凡仰望耶和華的人，你們都要壯膽，堅固你們的心！", en: "Be of good courage, and he shall strengthen your heart, all ye that hope in the LORD.", note: "明年，膽子可以再大一點；你的心會被堅固。", kid: "明年要勇敢，神會讓你的心變強壯。" },
+            { zhRef: "詩篇 27:14", enRef: "Psalms 27:14", zh: "要等候耶和華！當壯膽，堅固你的心！我再說，要等候耶和華！", en: "Wait on the LORD: be of good courage, and he shall strengthen thine heart: wait, I say, on the LORD.", note: "等待和勇敢可以同時存在；明年，慢慢等也是一種剛強。", kid: "等一等、勇敢一點，神會陪你。" },
+            { zhRef: "以賽亞書 41:13", enRef: "Isaiah 41:13", zh: "因為我耶和華你的神必攙扶你的右手，對你說：『不要害怕，我必幫助你。』", en: "For I the LORD thy God will hold thy right hand, saying unto thee, Fear not; I will help thee.", note: "明年害怕的時候，記得你的右手正被牽著。", kid: "神牽著你的手說：不要害怕，我會幫助你。" },
+            { zhRef: "詩篇 118:6", enRef: "Psalms 118:6", zh: "有耶和華幫助我，我必不懼怕，人能把我怎麼樣呢？", en: "The LORD is on my side; I will not fear: what can man do unto me?", note: "明年面對難處和眼光，你可以站得穩穩的。", kid: "有神幫助你，你不用怕別人。" },
+            { zhRef: "提摩太後書 1:7", enRef: "2 Timothy 1:7", zh: "因為神賜給我們不是膽怯的心，乃是剛強、仁愛、謹守的心。", en: "For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.", note: "明年給你的心，是剛強、仁愛又清醒的，不是膽怯的。", kid: "神給你的心是勇敢又溫柔的。" }
+          ]},
+          { id: "family", name: "家庭關係", word: "和睦", zhuyin: "ㄏㄜˊ ㄇㄨˋ", verses: [
+            { zhRef: "箴言 22:6", enRef: "Proverbs 22:6", zh: "教養孩童，使他走當行的道，就是到老他也不偏離。", en: "Train up a child in the way he should go: and when he is old, he will not depart from it.", note: "明年在家裡播下的種子，會陪孩子走很遠很遠。", kid: "在家裡學到的好事，會陪你一輩子。" },
+            { zhRef: "歌羅西書 3:14", enRef: "Colossians 3:14", zh: "在這一切之外，要存著愛心，愛心就是聯絡全德的。", en: "And above all these things put on charity, which is the bond of perfectness.", note: "明年把愛心穿在最外面，關係就被溫柔地連起來。", kid: "明年記得用愛心對待家人和朋友。" },
+            { zhRef: "箴言 17:17", enRef: "Proverbs 17:17", zh: "朋友乃時常親愛，弟兄為患難而生。", en: "A friend loveth at all times, and a brother is born for adversity.", note: "明年，願你身邊有時常親愛的朋友，患難時也有人並肩。", kid: "好朋友會一直愛你，困難時陪著你。" },
+            { zhRef: "傳道書 4:9", enRef: "Ecclesiastes 4:9", zh: "兩個人總比一個人好，因為二人勞碌同得美好的果效。", en: "Two are better than one; because they have a good reward for their labour.", note: "明年不用什麼都自己來；有人一起，果效更美好。", kid: "兩個人一起做事，比一個人更好。" },
+            { zhRef: "詩篇 121:8", enRef: "Psalms 121:8", zh: "你出你入，耶和華要保護你，從今時直到永遠。", en: "The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore.", note: "明年你和家人出入平安，從今時直到永遠。", kid: "明年你出門回家，神都保護你。" }
+          ]},
+          { id: "health", name: "健康醫治", word: "健康", zhuyin: "ㄐㄧㄢˋ ㄎㄤ", verses: [
+            { zhRef: "以賽亞書 58:8", enRef: "Isaiah 58:8", zh: "這樣，你的光就必發現如早晨的光，你所得的醫治要速速發明，你的公義必在你前面行，耶和華的榮光必做你的後盾。", en: "Then shall thy light break forth as the morning, and thine health shall spring forth speedily: and thy righteousness shall go before thee; the glory of the LORD shall be thy reward.", note: "明年，願你的健康像早晨的光，一點一點亮起來。", kid: "明年你會越來越健康，像早上的太陽一樣。" },
+            { zhRef: "詩篇 41:3", enRef: "Psalms 41:3", zh: "他病重在榻，耶和華必扶持他；他在病中，你必給他鋪床。", en: "The LORD will strengthen him upon the bed of languishing: thou wilt make all his bed in his sickness.", note: "生病軟弱的時候，也有人細心地為你鋪床、扶持你。", kid: "生病的時候，神會照顧你，讓你好好休息。" },
+            { zhRef: "詩篇 103:3", enRef: "Psalms 103:3", zh: "他赦免你的一切罪孽，醫治你的一切疾病。", en: "Who forgiveth all thine iniquities; who healeth all thy diseases;", note: "明年，身心靈的醫治，願一樣一樣臨到你。", kid: "神會醫治你，讓你身體好、心也好。" },
+            { zhRef: "箴言 17:22", enRef: "Proverbs 17:22", zh: "喜樂的心乃是良藥，憂傷的靈使骨枯乾。", en: "A merry heart doeth good like a medicine: but a broken spirit drieth the bones.", note: "明年多笑一點；喜樂的心，是最溫和的良藥。", kid: "開心的心像藥一樣，讓你更健康。" },
+            { zhRef: "約翰三書 1:2", enRef: "3 John 1:2", zh: "親愛的兄弟啊，我願你凡事興盛，身體健壯，正如你的靈魂興盛一樣。", en: "Beloved, I wish above all things that thou mayest prosper and be in health, even as thy soul prospereth.", note: "明年願你凡事興盛，身體健壯，心裡也興盛。", kid: "明年祝你身體健康，心裡也開心。" }
+          ]},
+          { id: "dream", name: "夢想成就", word: "夢想", zhuyin: "ㄇㄥˋ ㄒㄧㄤˇ", verses: [
+            { zhRef: "詩篇 37:4", enRef: "Psalms 37:4", zh: "又要以耶和華為樂，他就將你心裡所求的賜給你。", en: "Delight thyself also in the LORD; and he shall give thee the desires of thine heart.", note: "明年心裡真正想要的，願在喜樂中被賜給你。", kid: "明年你心裡的願望，神會賜給你。" },
+            { zhRef: "箴言 16:3", enRef: "Proverbs 16:3", zh: "你所做的要交託耶和華，你所謀的就必成立。", en: "Commit thy works unto the LORD, and thy thoughts shall be established.", note: "明年的計畫交託出去，再一步一步做，就會成立。", kid: "明年的計畫交給神，再努力去做。" },
+            { zhRef: "馬太福音 19:26", enRef: "Matthew 19:26", zh: "耶穌看著他們說：「在人這是不能的，在神凡事都能。」", en: "But Jesus beheld them, and said unto them, With men this is impossible; but with God all things are possible.", note: "明年看似不可能的夢想，在神那裡凡事都能。", kid: "人做不到的事，神都做得到。" },
+            { zhRef: "詩篇 90:17", enRef: "Psalms 90:17", zh: "願主我們神的榮美歸於我們身上，願你堅立我們手所做的工——我們手所做的工，願你堅立！", en: "And let the beauty of the LORD our God be upon us: and establish thou the work of our hands upon us; yea, the work of our hands establish thou it.", note: "明年你手所做的工，願被堅立、被看見、被祝福。", kid: "明年你做的事，神會幫你站穩、做好。" },
+            { zhRef: "加拉太書 6:9", enRef: "Galatians 6:9", zh: "我們行善不可喪志，若不灰心，到了時候就要收成。", en: "And let us not be weary in well doing: for in due season we shall reap, if we faint not.", note: "明年不灰心地走下去，收成的時候會到。", kid: "不要放棄，時候到了就會有收穫。" }
+          ]}
+        ]
+      };
+
+      var BIBLE_QUESTIONS = [
+        { section: "今年回顧", text: "回想今年，你的心最常是哪一種感覺？", options: [
+          { t: "很累，事情一件接一件，只想好好休息", cat: "comfort" },
+          { t: "心裡不安，晚上常常想很多、睡不好", cat: "peace" },
+          { t: "有點憂悶，覺得日子看不到變化", cat: "hope" },
+          { t: "雖然忙，但常常覺得被照顧、很感謝", cat: "gratitude" }
+        ]},
+        { section: "今年回顧", text: "今年遇到難處時，你最常怎麼走過來？", options: [
+          { t: "咬著牙撐下去，一步一步把事情做完", cat: "strength" },
+          { t: "有人陪我、聽我說，心就安定下來", cat: "comfort" },
+          { t: "先放下、重新整理，換個方式再開始", cat: "renewal" },
+          { t: "告訴自己再等一下，事情會慢慢變好", cat: "hope" }
+        ]},
+        { section: "今年回顧", text: "今年哪一個畫面，你到現在還記得？", options: [
+          { t: "和家人朋友吃飯聊天，笑得很開心", cat: "gratitude" },
+          { t: "半夜醒來，心裡忽然安靜下來", cat: "peace" },
+          { t: "搬家、換工作或到新環境，重新適應", cat: "renewal" },
+          { t: "完成一件很難的事，終於鬆一口氣", cat: "strength" }
+        ]},
+        { section: "今年回顧", text: "今年最讓你掛心的一件事，比較像哪一種？", options: [
+          { t: "心裡有傷，常常想起某個人或某件事", cat: "comfort" },
+          { t: "等一個結果、一個回覆，等了很久", cat: "hope" },
+          { t: "身體或心都很疲憊，力氣快用完了", cat: "strength" },
+          { t: "想改變生活，卻不知道從哪裡開始", cat: "renewal" }
+        ]},
+        { section: "今年回顧", text: "今年的假日，你最需要的是什麼？", options: [
+          { t: "睡到自然醒，什麼都不想，安安靜靜", cat: "peace" },
+          { t: "陪家人吃飯，謝謝身邊的人", cat: "gratitude" },
+          { t: "出門走走，看看新的風景、新的可能", cat: "renewal" },
+          { t: "有人陪我說說話，不要一個人悶著", cat: "comfort" }
+        ]},
+        { section: "今年回顧", text: "回頭看今年，你最想對自己說哪一句話？", options: [
+          { t: "你已經很努力了，可以休息了", cat: "peace" },
+          { t: "謝謝你沒有放棄，撐過來了", cat: "strength" },
+          { t: "明年會不一樣的，要有盼望", cat: "hope" },
+          { t: "謝謝今年遇到的每一個人", cat: "gratitude" }
+        ]},
+        { section: "明年展望", text: "明年，你最想先為哪件事禱告或許願？", options: [
+          { t: "家人朋友平安健康，常常相聚", cat: "family" },
+          { t: "身體健康、睡得好，有精神過日子", cat: "health" },
+          { t: "找到方向，知道下一步該往哪裡走", cat: "guidance" },
+          { t: "心裡的夢想，能一步一步實現", cat: "dream" }
+        ]},
+        { section: "明年展望", text: "明年遇到新的挑戰，你希望自己怎麼做？", options: [
+          { t: "勇敢一點，不要先害怕", cat: "courage" },
+          { t: "先安靜想想，找對方向再出發", cat: "guidance" },
+          { t: "和家人朋友商量，一起面對", cat: "family" },
+          { t: "把計畫交託出去，安心去做", cat: "dream" }
+        ]},
+        { section: "明年展望", text: "明年你想要的日常畫面，是哪一種？", options: [
+          { t: "出門回家都平安，心裡很踏實", cat: "blessing" },
+          { t: "每天有精神運動、吃飯、睡覺", cat: "health" },
+          { t: "家裡有笑聲，朋友常常來作客", cat: "family" },
+          { t: "一步一步朝目標前進，看見成果", cat: "dream" }
+        ]},
+        { section: "明年展望", text: "明年你最想收到哪一種祝福？", options: [
+          { t: "所做的事順利，心願被成就", cat: "blessing" },
+          { t: "膽子變大，敢做以前不敢做的事", cat: "courage" },
+          { t: "身體的病痛慢慢好起來", cat: "health" },
+          { t: "站在岔路口時，知道該選哪一邊", cat: "guidance" }
+        ]},
+        { section: "明年展望", text: "想在手機桌布放一句話提醒明年的自己，你會選？", options: [
+          { t: "「不要害怕，我必幫助你」", cat: "courage" },
+          { t: "「你出也蒙福，入也蒙福」", cat: "blessing" },
+          { t: "「喜樂的心乃是良藥」", cat: "health" },
+          { t: "「不灰心，到了時候就要收成」", cat: "dream" }
+        ]},
+        { section: "明年展望", text: "明年年底，你最希望手機相簿裡有什麼照片？", options: [
+          { t: "全家人平安一起吃飯的合照", cat: "family" },
+          { t: "站在新地方、走上新路的風景照", cat: "guidance" },
+          { t: "目標達成那天，自己的笑臉", cat: "dream" },
+          { t: "和朋友一起完成一件事的合照", cat: "blessing" }
+        ]}
+      ];
+
+      /* ---------- 分頁切換 ---------- */
+      function switchTab(which) {
+        var isBible = which === "bible";
+        el("tabWordBtn").setAttribute("aria-selected", isBible ? "false" : "true");
+        el("tabBibleBtn").setAttribute("aria-selected", isBible ? "true" : "false");
+        el("panelWord").classList.toggle("is-hidden", isBible);
+        el("panelBible").classList.toggle("is-hidden", !isBible);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      el("tabWordBtn").addEventListener("click", function () { switchTab("word"); });
+      el("tabBibleBtn").addEventListener("click", function () { switchTab("bible"); });
+
+      /* ---------- 聖經分頁：暱稱／夥伴／年齡與代表字分頁共用 ---------- */
+      function syncBibleProfile() {
+        el("bNicknameInput").value = el("nicknameInput").value;
+        el("bMascotInput").value = el("mascotInput").value;
+        var m = currentMascot();
+        el("bMascotPreview").innerHTML = m ? mascotSVG(m) : '<span class="empty">Q萌<br/>夥伴</span>';
+        document.querySelectorAll(".b-age-pill").forEach(function (pill) {
+          pill.setAttribute("aria-pressed", pill.getAttribute("data-bage") === selectedAge ? "true" : "false");
+        });
+        el("bQuizHint").textContent = isElementary()
+          ? "看不懂的字可以請大人念給你聽，點一個最像你的就好"
+          : "點選答案後自動進入下一題";
+        renderBibleMascot();
+      }
+      function renderBibleMascot() {
+        var m = currentMascot();
+        var nickname = getNickname();
+        if (m && (bNowResult || bNextResult)) {
+          el("bMascotArt").innerHTML = mascotSVG(m);
+          el("bMascotCaption").textContent =
+            (nickname ? nickname + "的 Q 萌夥伴・" : "我的 Q 萌夥伴・") + m.label;
+          el("bMascotFigure").classList.remove("is-hidden");
+        } else {
+          el("bMascotFigure").classList.add("is-hidden");
+        }
+      }
+      el("bNicknameInput").addEventListener("input", function () {
+        el("nicknameInput").value = el("bNicknameInput").value;
+        refreshResultMeta();
+        renderBibleSpread();
+      });
+      el("bMascotInput").addEventListener("input", function () {
+        el("mascotInput").value = el("bMascotInput").value;
+        updateMascotPreview();
+        refreshResultMeta();
+        syncBibleProfile();
+      });
+      el("nicknameInput").addEventListener("input", syncBibleProfile);
+      el("mascotInput").addEventListener("input", syncBibleProfile);
+      document.querySelectorAll(".b-age-pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          var age = pill.getAttribute("data-bage");
+          document.querySelectorAll(".age-pill:not(.b-age-pill)").forEach(function (mainPill) {
+            if (mainPill.getAttribute("data-age") === age) mainPill.click();
+          });
+          syncBibleProfile();
+          renderBibleSpread();
+        });
+      });
+      document.querySelectorAll(".age-pill:not(.b-age-pill)").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          syncBibleProfile();
+          renderBibleSpread();
+        });
+      });
+
+      /* ---------- 聖經分頁：狀態與打開聖經 ---------- */
+      var bPart = null;
+      var bCurrent = 0;
+      var bAnswers = new Array(BIBLE_QUESTIONS.length).fill(-1);
+      var bAdvancing = false;
+      var bNowResult = null;
+      var bNextResult = null;
+      var bibleOpened = false;
+
+      function openBible() {
+        if (bibleOpened) return;
+        bibleOpened = true;
+        var book = el("bibleBookBtn");
+        book.classList.add("opening");
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        setTimeout(function () {
+          el("bookStage").classList.add("is-hidden");
+          el("bookNote").classList.add("is-hidden");
+          el("bibleSpread").classList.remove("is-hidden");
+          renderBibleSpread();
+          scrollToId("bibleSpread");
+        }, reduce ? 60 : 950);
+      }
+      el("bibleBookBtn").addEventListener("click", openBible);
+      el("bCloseBtn").addEventListener("click", function () {
+        bibleOpened = false;
+        el("bibleSpread").classList.add("is-hidden");
+        el("bibleActions").classList.add("is-hidden");
+        el("bibleQuiz").classList.add("is-hidden");
+        el("bookStage").classList.remove("is-hidden");
+        el("bookNote").classList.remove("is-hidden");
+        el("bibleBookBtn").classList.remove("opening");
+        renderBibleMascot();
+        scrollToId("bookStage");
+      });
+
+      function biblePageHTML(part, result) {
+        var isNow = part === "now";
+        var year = isNow ? thisYear : nextYear;
+        var kind = isNow ? "今年的金句" : "明年的金句";
+        var head = '<div class="page-head"><span class="page-year">' + year + ' 年</span>' +
+          '<span class="page-kind">' + kind + "</span></div>";
+        if (!result) {
+          return head +
+            '<div class="page-placeholder">' +
+            '<span class="ph-cross" aria-hidden="true">✝</span>' +
+            '<span class="ph-title">' + kind + "</span>" +
+            "<p>" + (isNow
+              ? "回答 6 道回顧今年的小題，為今年領受一節安慰與盼望的話。"
+              : "回答 6 道展望明年的小題，為明年領受一節祝福與引導的話。") + "</p>" +
+            '<button class="btn-bible" type="button" data-bstart="' + part + '">點我開始・6 題</button>' +
+            "</div>";
+        }
+        var nickname = getNickname();
+        var v = result.verse;
+        return head +
+          (nickname ? '<p class="verse-nickname">' + nickname.replace(/[<>&"]/g, "") + "的" + kind + "</p>" : "") +
+          '<div class="verse-theme"><span class="vt-word">' + result.theme.word + "</span> " +
+          '<span class="vt-zhuyin">' + result.theme.zhuyin + "</span></div>" +
+          '<p class="verse-zh">' + v.zh + "</p>" +
+          '<p class="verse-ref">——' + v.zhRef + "（中文和合本）</p>" +
+          '<p class="verse-en">' + v.en + "</p>" +
+          '<p class="verse-en-ref">— ' + v.enRef + " (King James Version)</p>" +
+          '<div class="verse-note"><strong>給你的話｜</strong>' +
+          (isElementary() ? v.kid : v.note) + "</div>" +
+          '<button class="btn-ghost page-retake" type="button" data-bstart="' + part + '">這一邊再測一次</button>';
+      }
+      function renderBibleSpread() {
+        if (!el("bibleSpread")) return;
+        el("bNowPage").innerHTML = biblePageHTML("now", bNowResult);
+        el("bNextPage").innerHTML = biblePageHTML("next", bNextResult);
+        document.querySelectorAll("[data-bstart]").forEach(function (btn) {
+          btn.addEventListener("click", function () { startBiblePart(btn.getAttribute("data-bstart")); });
+        });
+        var any = !!(bNowResult || bNextResult);
+        el("bibleActions").classList.toggle("is-hidden", !any || !bibleOpened);
+        var other = el("bOtherBtn");
+        if (bNowResult && bNextResult) {
+          other.classList.add("is-hidden");
+        } else {
+          other.classList.remove("is-hidden");
+          other.textContent = bNowResult ? "接著測明年金句" : "接著測今年金句";
+        }
+        renderBibleMascot();
+      }
+
+      function bLocalIndex() { return bCurrent - (bPart === "now" ? 0 : 6); }
+      function renderBibleQuestion() {
+        var q = BIBLE_QUESTIONS[bCurrent];
+        var local = bLocalIndex();
+        el("bQuizSection").textContent =
+          (bPart === "now" ? "今年回顧・" + thisYear : "明年展望・" + nextYear);
+        el("bQuizCount").textContent = "第 " + (local + 1) + " / 6 題";
+        el("bProgressBar").style.width = (local / 6 * 100) + "%";
+        el("bProgressWrap").setAttribute("aria-valuenow", String(local));
+        el("bQuestionText").textContent = q.text;
+        var otherDone = bPart === "now" ? !!bNextResult : !!bNowResult;
+        el("bBackBtn").disabled = local === 0 && !otherDone && !bNowResult && !bNextResult;
+        el("bBackBtn").textContent = local === 0 ? "← 回聖經" : "← 上一題";
+        var box = el("bOptions");
+        box.innerHTML = "";
+        q.options.forEach(function (opt, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option" + (bAnswers[bCurrent] === idx ? " selected" : "");
+          btn.setAttribute("aria-pressed", bAnswers[bCurrent] === idx ? "true" : "false");
+          var mark = document.createElement("span");
+          mark.className = "mark";
+          mark.textContent = MARKS[idx];
+          var label = document.createElement("span");
+          label.textContent = opt.t;
+          btn.appendChild(mark);
+          btn.appendChild(label);
+          btn.addEventListener("click", function () { chooseBible(idx); });
+          box.appendChild(btn);
+        });
+        var body = el("bQuizBody");
+        body.classList.remove("fade-swap");
+        void body.offsetWidth;
+        body.classList.add("fade-swap");
+      }
+      function chooseBible(idx) {
+        if (bAdvancing) return;
+        bAnswers[bCurrent] = idx;
+        var buttons = el("bOptions").children;
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].classList.toggle("selected", i === idx);
+          buttons[i].setAttribute("aria-pressed", i === idx ? "true" : "false");
+        }
+        bAdvancing = true;
+        setTimeout(function () {
+          bAdvancing = false;
+          if (bLocalIndex() < 5) {
+            bCurrent++;
+            renderBibleQuestion();
+          } else {
+            el("bProgressBar").style.width = "100%";
+            el("bProgressWrap").setAttribute("aria-valuenow", "6");
+            if (bPart === "now") bNowResult = computeBibleSection("now");
+            else bNextResult = computeBibleSection("next");
+            showBibleResult();
+          }
+        }, 320);
+      }
+      function computeBibleSection(part) {
+        var themes = BIBLE_THEMES[part];
+        var start = part === "now" ? 0 : 6;
+        var scores = {}, lastSeen = {}, flavor = 0;
+        themes.forEach(function (t) { scores[t.id] = 0; lastSeen[t.id] = -1; });
+        for (var i = start; i < start + 6; i++) {
+          var optIdx = bAnswers[i];
+          var opt = BIBLE_QUESTIONS[i].options[optIdx];
+          scores[opt.cat] += (i === start) ? 3 : 2;
+          lastSeen[opt.cat] = i;
+          flavor += (i * 5 + optIdx * 7 + opt.cat.length) % 10;
+        }
+        var ranked = themes.slice().sort(function (a, b) {
+          if (scores[b.id] !== scores[a.id]) return scores[b.id] - scores[a.id];
+          return lastSeen[b.id] - lastSeen[a.id];
+        });
+        var top = ranked[0];
+        var verse = top.verses[(flavor + scores[top.id]) % top.verses.length];
+        return { theme: top, second: ranked[1], scores: scores, verse: verse };
+      }
+      function startBiblePart(part) {
+        bPart = part;
+        var start = part === "now" ? 0 : 6;
+        for (var i = start; i < start + 6; i++) bAnswers[i] = -1;
+        if (part === "now") bNowResult = null; else bNextResult = null;
+        bCurrent = start;
+        el("bibleQuiz").classList.remove("is-hidden");
+        renderBibleSpread();
+        renderBibleQuestion();
+        scrollToId("bibleQuiz");
+      }
+      function showBibleResult() {
+        el("bibleQuiz").classList.add("is-hidden");
+        renderBibleSpread();
+        scrollToId("bibleSpread");
+        toast(bNowResult && bNextResult ? "今年與明年的金句都在聖經裡了" : "金句揭曉了");
+      }
+      el("bOtherBtn").addEventListener("click", function () {
+        startBiblePart(bNowResult ? "next" : "now");
+      });
+      el("bBackBtn").addEventListener("click", function () {
+        if (bAdvancing || !bPart) return;
+        if (bLocalIndex() > 0) {
+          bCurrent--;
+          renderBibleQuestion();
+        } else {
+          el("bibleQuiz").classList.add("is-hidden");
+          renderBibleSpread();
+          scrollToId("bibleSpread");
+        }
+      });
+      el("bRetakeBtn").addEventListener("click", function () {
+        if (bNowResult && bNextResult) {
+          bAnswers = new Array(BIBLE_QUESTIONS.length).fill(-1);
+          bNowResult = null;
+          bNextResult = null;
+          bPart = null;
+          renderBibleSpread();
+          scrollToId("bibleSpread");
+        } else {
+          startBiblePart(bNowResult ? "now" : "next");
+        }
+      });
+
+      function biblePlainText() {
+        if (!bNowResult && !bNextResult) return "";
+        var nickname = getNickname();
+        var mascot = currentMascot();
+        var lines = ["【" + (nickname ? nickname + "的聖經金句" : "我的聖經金句") + "】"];
+        if (mascot) lines.push("Q 萌夥伴：" + mascot.label);
+        function addPart(result, year, kind) {
+          lines.push(year + " 年" + kind + "（" + result.theme.word + " " + result.theme.zhuyin + "）");
+          lines.push(result.verse.zh);
+          lines.push("——" + result.verse.zhRef + "（中文和合本）");
+          lines.push(result.verse.en);
+          lines.push("— " + result.verse.enRef + " (King James Version)");
+          lines.push(isElementary() ? result.verse.kid : result.verse.note);
+        }
+        if (bNowResult) addPart(bNowResult, thisYear, "今年金句");
+        if (bNowResult && bNextResult) lines.push("");
+        if (bNextResult) addPart(bNextResult, nextYear, "明年金句");
+        lines.push("");
+        lines.push("—「代表字・聖經金句」" + copyrightText());
+        return lines.join("\n");
+      }
+      el("bCopyBtn").addEventListener("click", function () {
+        var text = biblePlainText();
+        if (!text) return;
+        function done() { toast("已複製，可以貼給朋友看"); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); }
+          catch (e) { toast("複製失敗，請手動選取文字"); }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+
+      /* 聖經金句名片小卡（90×54mm 橫式，1800×1080） */
+      function wrapWords(ctx, text, x, y, maxWidth, lineHeight) {
+        var words = text.split(" ");
+        var line = "", yy = y;
+        words.forEach(function (word) {
+          var test = line ? line + " " + word : word;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            ctx.fillText(line, x, yy);
+            line = word;
+            yy += lineHeight;
+          } else {
+            line = test;
+          }
+        });
+        if (line) { ctx.fillText(line, x, yy); yy += lineHeight; }
+        return yy;
+      }
+      function downloadBibleCard() {
+        if (!bNowResult && !bNextResult) return;
+        var nickname = getNickname();
+        var mascot = currentMascot();
+        var draw = function (mascotImg) {
+          var W = 1800, H = 1080;
+          var canvas = document.createElement("canvas");
+          canvas.width = W; canvas.height = H;
+          var ctx = canvas.getContext("2d");
+          var serif = '"Noto Serif TC", serif';
+          var kai = '"LXGW WenKai TC", "Noto Serif TC", serif';
+          ctx.fillStyle = "#5e1c29";
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = "#fff8e7";
+          ctx.fillRect(44, 44, W - 88, H - 88);
+          var grad = ctx.createLinearGradient(0, 0, W, 0);
+          grad.addColorStop(0, "rgba(243,226,188,0.55)");
+          grad.addColorStop(0.5, "rgba(255,248,231,0)");
+          grad.addColorStop(1, "rgba(243,226,188,0.55)");
+          ctx.fillStyle = grad;
+          ctx.fillRect(44, 44, W - 88, H - 88);
+          ctx.strokeStyle = "rgba(185,130,46,0.8)";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(68, 68, W - 136, H - 136);
+          if (bNowResult && bNextResult) {
+            var spine = ctx.createLinearGradient(W / 2 - 30, 0, W / 2 + 30, 0);
+            spine.addColorStop(0, "rgba(160,110,60,0)");
+            spine.addColorStop(0.5, "rgba(120,80,40,0.30)");
+            spine.addColorStop(1, "rgba(160,110,60,0)");
+            ctx.fillStyle = spine;
+            ctx.fillRect(W / 2 - 30, 68, 60, H - 136);
+          }
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#b9822e";
+          ctx.font = "700 38px " + serif;
+          ctx.fillText("✝　聖 經 金 句　✝", W / 2, 140);
+          ctx.fillStyle = "#43302a";
+          ctx.font = "900 58px " + serif;
+          ctx.fillText(nickname ? nickname + "的金句" : "我的金句", W / 2, 216);
+
+          function panel(cx, year, kind, result, pw) {
+            var v = result.verse;
+            var y = 292;
+            ctx.fillStyle = "#a85a2a";
+            ctx.font = "700 36px " + serif;
+            ctx.fillText(year + " 年・" + kind, cx, y);
+            ctx.fillStyle = "#6b2230";
+            ctx.font = "700 64px " + kai;
+            ctx.fillText(result.theme.word, cx, y + 84);
+            ctx.fillStyle = "#a85a2a";
+            ctx.font = "700 32px " + serif;
+            ctx.fillText(result.theme.zhuyin, cx, y + 132);
+            ctx.fillStyle = "#43302a";
+            ctx.font = "700 40px " + serif;
+            var afterZh = wrapText(ctx, v.zh, cx, y + 196, pw, 56);
+            ctx.fillStyle = "#8a6a1f";
+            ctx.font = "700 34px " + serif;
+            ctx.fillText("——" + v.zhRef + "（中文和合本）", cx, afterZh + 16);
+            ctx.fillStyle = "#6d5a4d";
+            ctx.font = "italic 30px Georgia, serif";
+            var afterEn = wrapWords(ctx, v.en, cx, afterZh + 78, pw, 40);
+            ctx.fillStyle = "#9a7a6a";
+            ctx.font = "28px Georgia, serif";
+            ctx.fillText("— " + v.enRef + " (KJV)", cx, afterEn + 8);
+            return afterEn + 8;
+          }
+          var hasMascot = !!(mascot && mascotImg);
+          if (bNowResult && bNextResult) {
+            panel(W / 4 + 36, thisYear, "今年金句", bNowResult, 700);
+            panel(W * 3 / 4 - 36, nextYear, "明年金句", bNextResult, 700);
+          } else if (bNowResult) {
+            panel(hasMascot ? W / 2 - 260 : W / 2, thisYear, "今年金句", bNowResult, 1020);
+          } else {
+            panel(hasMascot ? W / 2 - 260 : W / 2, nextYear, "明年金句", bNextResult, 1020);
+          }
+          if (hasMascot) {
+            var mx, my, ms;
+            if (bNowResult && bNextResult) { mx = W / 2; my = 852; ms = 190; }
+            else { mx = W / 2 + 540; my = 560; ms = 400; }
+            ctx.save();
+            ctx.fillStyle = "rgba(255,253,249,0.94)";
+            ctx.beginPath(); ctx.arc(mx, my, ms / 2 + 14, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "rgba(185,130,46,0.65)";
+            ctx.lineWidth = 3.5;
+            ctx.setLineDash([11, 9]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.restore();
+            ctx.drawImage(mascotImg, mx - ms / 2, my - ms / 2, ms, ms);
+            ctx.fillStyle = "#6d4c3d";
+            ctx.font = "700 34px " + serif;
+            ctx.fillText((nickname ? nickname + "的夥伴・" : "我的夥伴・") + mascot.label,
+              mx, my + ms / 2 + 58);
+          }
+          ctx.fillStyle = "#9a7a6a";
+          ctx.font = "400 29px " + serif;
+          ctx.fillText("經文：中文和合本／King James Version　｜　" + copyrightText(), W / 2, 1002);
+
+          var a = document.createElement("a");
+          a.download = "聖經金句名片小卡-" +
+            (bNowResult ? thisYear + bNowResult.theme.word : "") +
+            (bNowResult && bNextResult ? "-" : "") +
+            (bNextResult ? nextYear + bNextResult.theme.word : "") + ".png";
+          a.href = canvas.toDataURL("image/png");
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          toast("金句名片小卡已下載（90×54mm）");
+        };
+        var start = function () {
+          if (!mascot) { draw(null); return; }
+          var img = new Image();
+          img.onload = function () { draw(img); };
+          img.onerror = function () { draw(null); };
+          img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(mascotSVG(mascot));
+        };
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+        else start();
+      }
+      el("bDownloadBtn").addEventListener("click", downloadBibleCard);
+
+      syncBibleProfile();
+      renderBibleSpread();
+
     </script>
   </body>
 </html>
