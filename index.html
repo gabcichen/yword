@@ -13,7 +13,7 @@
     <meta name="color-scheme" content="light" />
     <meta name="author" content="gabcichen" />
     <meta name="copyright" content="© 2026 gabcichen. All rights reserved." />
-    <meta name="description" content="回答 6 道生活小題，從今年或明年各 100 個不重複的候選字中，選出屬於你的今年代表字或明年預測字。" />
+    <meta name="description" content="回答 6 道生活小題，從今年或明年各 100 個不重複、附注音的候選字中，選出屬於你的今年代表字或明年預測字；可填暱稱、年齡層與喜歡的動物或植物，生成 Q 萌名片小卡。" />
     <link rel="icon" href="data:," />
     <title>代表字｜今年與明年，你的一字</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -310,6 +310,75 @@
       .copyright { margin-top: 14px; color: var(--muted); font-weight: 700; letter-spacing: 0.08em; }
       .copyright-note { margin-top: 6px; font-size: 0.82rem; line-height: 1.7; }
 
+      /* ---------- 暱稱・年齡・Q萌夥伴 ---------- */
+      .profile {
+        max-width: 640px; margin: 30px auto 0; background: rgba(255,253,249,.88);
+        border: 1.5px dashed rgba(185,130,46,.55); border-radius: 22px;
+        padding: 18px 20px 16px; text-align: left;
+        box-shadow: 0 12px 28px rgba(190,110,70,.12);
+      }
+      .profile-row { display: flex; gap: 14px; flex-wrap: wrap; }
+      .profile-field { flex: 1 1 200px; min-width: 0; }
+      .profile-field label { display: block; font-weight: 700; letter-spacing: 0.12em; font-size: 0.92rem; margin-bottom: 6px; color: #6d4c3d; }
+      .profile-field label .opt { color: var(--faint); font-weight: 400; letter-spacing: 0; font-size: 0.85rem; }
+      .profile input[type="text"] {
+        width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
+        background: #fff8f1; border: 1.5px solid var(--line); border-radius: 14px;
+        padding: 10px 14px; min-height: 44px;
+      }
+      .profile input[type="text"]:focus-visible { outline: 3px solid rgba(217,85,69,.45); outline-offset: 2px; border-color: #e9b44c; }
+      .mascot-field { display: flex; gap: 12px; align-items: flex-end; }
+      .mascot-field .grow { flex: 1; min-width: 0; }
+      .mascot-preview {
+        flex: 0 0 auto; width: 64px; height: 64px; border-radius: 50%;
+        background: #fff1de; border: 1.5px dashed rgba(185,130,46,.6);
+        display: grid; place-items: center; overflow: hidden;
+      }
+      .mascot-preview svg { width: 58px; height: 58px; display: block; }
+      .mascot-preview .empty { font-size: 0.72rem; color: var(--faint); text-align: center; line-height: 1.4; padding: 4px; }
+      .age-row { margin-top: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .age-row .age-label { font-weight: 700; letter-spacing: 0.12em; font-size: 0.92rem; color: #6d4c3d; margin-right: 2px; }
+      .age-pill {
+        background: #fff8f1; border: 1.5px solid var(--line); color: var(--muted);
+        border-radius: 999px; padding: 7px 18px; font-size: 0.95rem; font-weight: 700;
+        letter-spacing: 0.1em; min-height: 40px; transition: border-color .15s ease, background .15s ease, color .15s ease;
+      }
+      .age-pill:hover { border-color: #e9b44c; }
+      .age-pill[aria-pressed="true"] { background: #fde7dd; border-color: var(--seal); color: #b03a2c; }
+      .profile-note { margin: 10px 0 0; color: var(--faint); font-size: 0.84rem; }
+
+      /* ---------- 注音（直式，標在大字右側） ---------- */
+      .big-char { display: flex; align-items: center; justify-content: center; }
+      .zhuyin {
+        display: inline-flex; flex-direction: column; align-items: center;
+        font-family: "Noto Serif TC", serif; font-weight: 700;
+        font-size: 1.35rem; line-height: 1.12; color: #a85a2a;
+        margin-left: 0.35rem; letter-spacing: 0;
+      }
+      .zhuyin .zy { position: relative; display: block; }
+      .zhuyin .tone {
+        position: absolute; right: -0.95em; top: 50%; transform: translateY(-58%);
+        font-size: 0.72em; color: var(--seal); font-weight: 900;
+      }
+      body[data-age="elementary"] .zhuyin { font-size: 1.7rem; color: #b03a2c; }
+      body[data-age="elementary"] .option { font-size: 1.12rem; }
+      body[data-age="elementary"] .question { font-size: clamp(1.45rem, 4.5vw, 1.8rem); }
+      body[data-age="elementary"] .result-card .feedback { font-size: 1.08rem; }
+      .nickname-line { text-align: center; font-weight: 700; letter-spacing: 0.14em; color: #a85a2a; margin: 12px 0 0; font-size: 1.02rem; }
+      .next-card .nickname-line { color: var(--mint-ink); }
+      .mascot-figure { text-align: center; margin: 0 auto 26px; }
+      .mascot-figure .mascot-art {
+        width: 148px; height: 148px; margin: 0 auto; border-radius: 50%;
+        background: radial-gradient(circle at 50% 38%, #fffdf9 0%, #ffeeda 72%, #fde7dd 100%);
+        border: 2px dashed rgba(185,130,46,.55);
+        display: grid; place-items: center;
+        box-shadow: 0 16px 34px rgba(190,110,70,.18);
+        animation: companionBob 3.4s ease-in-out infinite;
+      }
+      .mascot-figure .mascot-art svg { width: 132px; height: 132px; display: block; }
+      .mascot-figure figcaption { margin-top: 10px; font-weight: 700; letter-spacing: 0.12em; color: #6d4c3d; }
+      @media (prefers-reduced-motion: reduce) { .mascot-figure .mascot-art { animation: none; } }
+
       @media (max-width: 720px) {
         .principle-grid { grid-template-columns: 1fr; }
         .options { grid-template-columns: 1fr; }
@@ -437,6 +506,32 @@
           每年年底，日本選「今年の漢字」、臺灣選「年度代表字」、英語世界選 Word of the Year——
           用一個字，為一整年下註腳。現在，換你為自己選字：回顧今年，再為明年許一個方向。
         </p>
+        <div class="profile" id="profile">
+          <div class="profile-row">
+            <div class="profile-field">
+              <label for="nicknameInput">暱稱 <span class="opt">（選填，會印在字卡上）</span></label>
+              <input type="text" id="nicknameInput" maxlength="12" placeholder="例如：小明" autocomplete="off" />
+            </div>
+            <div class="profile-field">
+              <div class="mascot-field">
+                <div class="grow">
+                  <label for="mascotInput">喜歡的動物或植物 <span class="opt">（選填，變成 Q 萌夥伴）</span></label>
+                  <input type="text" id="mascotInput" maxlength="10" placeholder="例如：熊貓、向日葵" autocomplete="off" />
+                </div>
+                <div class="mascot-preview" id="mascotPreview" aria-hidden="true"><span class="empty">Q萌<br/>夥伴</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="age-row" role="group" aria-label="選擇年齡層">
+            <span class="age-label">年齡層</span>
+            <button class="age-pill" type="button" data-age="elementary" aria-pressed="false">國小</button>
+            <button class="age-pill" type="button" data-age="junior" aria-pressed="false">國中</button>
+            <button class="age-pill" type="button" data-age="senior" aria-pressed="false">高中</button>
+            <button class="age-pill" type="button" data-age="college" aria-pressed="false">大學</button>
+            <button class="age-pill" type="button" data-age="adult" aria-pressed="true">成人</button>
+          </div>
+          <p class="profile-note">國小會把注音放大、文字變簡單；暱稱與夥伴只用在這張字卡上。</p>
+        </div>
         <div class="tiles">
           <button class="tile" id="tileNowBtn" type="button" aria-label="開始測今年代表字">
             <svg class="tile-art left" aria-hidden="true"><use href="#art-coin"/></svg>
@@ -473,19 +568,19 @@
             <svg class="p-art" aria-hidden="true"><use href="#art-lantern"/></svg>
             <div class="num">壹</div>
             <h3>回顧真實經歷</h3>
-            <p>代表字不是憑空想像，而是從這一年的事件與感受中提煉出來。參考臺灣、日本等地的年度代表字，今年的字庫包含離、缺、忙、憂等真實甚至沉重的字——今年的 6 題陪你回顧這一年，為今年的那個字打底。</p>
+            <p>代表字不是憑空想像，而是從這一年的事件與感受中提煉出來。參考臺灣、日本等地的年度代表字，今年的字庫包含分開、疲累、混亂、憂愁等真實甚至沉重的感受——今年的 6 題陪你回顧這一年，為今年的那個字打底。</p>
           </div>
           <div class="principle">
             <svg class="p-art" aria-hidden="true"><use href="#art-cat"/></svg>
             <div class="num">貳</div>
             <h3>凝聚共同感受</h3>
-            <p>好字能一字傳神，說出許多人共同的心情。你的選擇會被歸納成幾種傾向，再從今年 100 個候選字中，挑出最能代表你的那一個；就算抽到沉重的字，解釋也會以鼓勵與安慰為主，陪你好好回望這一年。</p>
+            <p>好字能一字傳神，說出許多人共同的心情。你的選擇會被歸納成幾種傾向，再從今年 100 個候選字中，挑出最能代表你的那一個——字會比選項裡的說法冷門一點，揭曉時附注音與白話字義，認識一個新字；就算抽到沉重的字，解釋也會以鼓勵與安慰為主，陪你好好回望這一年。</p>
           </div>
           <div class="principle">
             <svg class="p-art" aria-hidden="true"><use href="#art-tangerine"/></svg>
             <div class="num">參</div>
             <h3>指向未來期許</h3>
-            <p>選字不只回顧，也寄託願望。明年的 6 題展望來年，從另一組 100 個不重複、溫馨而充滿希望的字中，為你預測明年的方向與祝福；兩個部分都做完，兩個字會並排在同一個畫面揭曉。</p>
+            <p>選字不只回顧，也寄託願望。明年的 6 題展望來年，從另一組 100 個不重複、溫馨而充滿希望的字中，為你預測明年的方向與祝福；兩個部分都做完，兩個字會並排在同一個畫面揭曉，還能下載成名片大小的小卡。</p>
           </div>
         </div>
       </section>
@@ -506,7 +601,7 @@
           </div>
           <div class="quiz-nav">
             <button class="btn-ghost" id="backBtn" type="button" disabled>← 上一題</button>
-            <span class="quiz-hint">點選答案後自動進入下一題</span>
+            <span class="quiz-hint" id="quizHint">點選答案後自動進入下一題</span>
           </div>
         </div>
       </section>
@@ -517,6 +612,10 @@
         <div class="title-art" aria-hidden="true"><svg><use href="#art-lantern"/></svg><svg><use href="#art-plum"/></svg><svg><use href="#art-lantern-mint"/></svg></div>
         <h2 class="section-title" id="resultTitle">今年與明年，你的兩個字</h2>
         <p class="sub" id="resultSub"></p>
+        <figure class="mascot-figure is-hidden" id="mascotFigure">
+          <div class="mascot-art" id="mascotArt"></div>
+          <figcaption id="mascotCaption"></figcaption>
+        </figure>
         <div class="result-grid" id="resultGrid">
           <article class="result-card" id="nowCard">
             <svg class="card-art left" aria-hidden="true"><use href="#art-tangerine"/></svg>
@@ -529,8 +628,9 @@
               <span class="companion c-tr anim-spin" style="--pop-delay:.45s" aria-hidden="true"><svg><use href="#art-plum"/></svg></span>
               <span class="companion c-bl anim-flip" style="--pop-delay:.6s" aria-hidden="true"><svg><use href="#art-coin"/></svg></span>
               <span class="companion c-br anim-bob" style="--pop-delay:.75s" aria-hidden="true"><svg><use href="#art-sparkle"/></svg></span>
-              <div class="big-char reveal" id="nowChar"></div>
+              <div class="big-char reveal" id="nowBig"><span id="nowChar"></span><span class="zhuyin" id="nowZhuyin"></span></div>
             </div>
+            <p class="nickname-line is-hidden" id="nowNickname"></p>
             <p class="gloss" id="nowGloss"></p>
             <div class="trait-line" id="nowTraits"></div>
             <p class="feedback" id="nowFeedback"></p>
@@ -548,8 +648,9 @@
               <span class="companion c-tr anim-bob" style="--pop-delay:.8s" aria-hidden="true"><svg><use href="#art-sparkle"/></svg></span>
               <span class="companion c-bl anim-bob" style="--pop-delay:.95s" aria-hidden="true"><svg><use href="#art-cloud"/></svg></span>
               <span class="companion c-br anim-hop" style="--pop-delay:1.1s" aria-hidden="true"><svg><use href="#art-ingot"/></svg></span>
-              <div class="big-char reveal reveal-delay" id="nextChar"></div>
+              <div class="big-char reveal reveal-delay" id="nextBig"><span id="nextChar"></span><span class="zhuyin" id="nextZhuyin"></span></div>
             </div>
+            <p class="nickname-line is-hidden" id="nextNickname"></p>
             <p class="gloss" id="nextGloss"></p>
             <div class="trait-line" id="nextTraits"></div>
             <p class="feedback" id="nextFeedback"></p>
@@ -560,13 +661,15 @@
         <div class="result-actions">
           <button class="btn-primary" id="otherBtn" type="button">接著測明年預測字</button>
           <button class="btn-secondary" id="copyBtn" type="button">複製結果文字</button>
-          <button class="btn-secondary" id="downloadBtn" type="button">下載字卡圖片</button>
+          <button class="btn-secondary" id="downloadBtn" type="button">下載名片小卡</button>
           <button class="btn-secondary" id="retakeBtn" type="button">再測一次</button>
         </div>
         <p class="method-note">
           選字方式：今年與明年各有 100 個候選字，兩組互不重複，
-          所以兩個字保證不同。今年的字參考各地年度代表字的真實光譜，
-          可能帶一點沉重，但解釋一律以鼓勵與安慰為主；明年的字則全是溫馨與祝福。
+          所以兩個字保證不同。代表字用的是同義但較冷門的字，
+          不會從選項直接猜到；揭曉時附注音與白話字義，認識一個新字。
+          今年的字參考各地年度代表字的真實光譜，可能帶一點沉重，
+          但解釋一律以鼓勵與安慰為主；明年的字則全是溫馨與祝福。
           明年預測字是依你的期許配出的方向與祝福，不是命運的定論——
           明年真正的代表字，由你親手寫下。
         </p>
@@ -587,108 +690,126 @@
     <script>
       /* ============================================================
          字庫：10 種傾向 × 每種 10 字 = 今年 100 字、明年 100 字，兩組互不重複。
-         設計參考全世界年度代表字的真實選字風格：臺灣曾選憂、缺、亂、茫、翻、轉、盼，
-         日本今年の漢字曾選戦、災、絆、安、金、税、暑——字要能概括一年的真實經歷與感受，
-         有份量、有時代感，正面、中性、沉重都可以；理、劃、規、律、籌、算等生硬字
-         也有它的用處，保留在「安頓規劃」傾向裡；日常物品名詞（衣、湯、飯、茶）不用。
-         今年字庫是真實光譜，包含離、別、散、失、落、缺、疲、倦、忙、亂、茫、憂、悶、
-         沉、重、痛、傷、淚、熬、撐、忍、等、盼、變、轉、翻、跌、撞、磨、試、錯等字，
-         但每一字的字義說明與回饋一律以鼓勵與安慰為主：負面字被溫柔地重新詮釋
-         （例如「離」是學會放手、把位置留給新的相遇），不責備、不嚇人，讓人覺得被理解。
-         明年字庫只放溫馨、希望、祝福的字（暖、晴、安、和、樂、福、喜、光、春、望、惜、
-         伴、守、夢、綻、晨、歸、燈、緣、聚、馨、順、圓、豐、吉、祥、燦、翔、躍、開、
-         迎、新、寧、柔、甜、笑、歌、彩、華、盛、潤、澤、源、曙、星、月、海、風、花等），
-         不放負面字。每字附一句字義說明（gloss），回饋文字依傾向撰寫。
+         每字格式 [字, 注音, 字義說明]，注音依該字在此處的字義選讀音（破音字已校正）。
+         選字原則（參考全世界年度代表字的真實風格，但避免能從選項直接猜到）：
+         用同義或近義、但較冷門、較有文氣的字，例如分開→訣／睽、憂愁→悒／愁、
+         疲累→憊／倦、忙碌→碌／冗、混亂→紊／紛、茫然→惘／渺、溫暖→煦／暄、
+         晴朗→朗／霽、平安→晏／妥、快樂→悅／怡、福氣→祐／祉、光芒→暉／曜。
+         冷門但仍可讀，配注音與白話字義後能懂，有代表字的份量；不用生僻怪字，
+         也不用日常物品名詞。題目選項文字不出現答案字，避免一對應就猜到。
+         今年是真實光譜，包含訣、憊、紊、惘、悒、鬱、愴、慟、煎、挫等沉重字，
+         但字義與回饋一律以鼓勵與安慰為主，溫柔地重新詮釋，不責備、不嚇人。
+         明年只放溫馨、希望、祝福的字，不放負面字。
          ============================================================ */
       var CATEGORIES = [
         {
           id: "resilience", name: "安穩有力",
-          now: [["撐","把最難的日子一天天撐過去，你已經做到了"],["熬","熬過漫長的等待，慢慢等到天亮"],["忍","忍住眼淚與委屈，不是軟弱，是溫柔的堅強"],["韌","柔軟卻不斷，越磨越有力量"],["疲","累了就停下來休息，疲憊證明你認真活過"],["倦","倦了不是放棄，是身體提醒你該被照顧"],["重","肩上的重量很真實，你值得有人一起分擔"],["磨","被生活磨過的地方，正在變得光亮"],["練","一次次練習，把不熟練變成底氣"],["跌","跌倒了也沒關係，站起來的你更清楚方向"]],
-          next: [["勇","帶著一點害怕，依然向前"],["勁","把力氣用在真正喜歡的事上"],["立","站穩自己的位置，不隨波逐流"],["昂","抬起頭，迎接新的日子"],["健","身體與心情一起強健起來"],["進","一步一步，走向想要的地方"],["起","從今天起，重新出發"],["迎","張開雙手，迎接明年"],["敢","敢試一次從未做過的事"],["登","登上更高的地方，看更遠的風景"]],
+          now: [["挺","ㄊㄧㄥˇ","挺直腰桿、撐住不倒"],["憊","ㄅㄟˋ","疲憊到沒力氣，需要好好休息"],["倦","ㄐㄩㄢˋ","身心都倦了，想停下來喘口氣"],["韌","ㄖㄣˋ","柔軟卻不容易斷，越磨越有力量"],["煎","ㄐㄧㄢ","在難受裡慢慢煎熬，日子一點一點過去"],["礪","ㄌㄧˋ","像磨刀石，把自己磨得更利、更亮"],["挫","ㄘㄨㄛˋ","遇到挫折、跌了一跤"],["扛","ㄎㄤˊ","把重擔扛在肩上，一步一步走"],["淬","ㄘㄨㄟˋ","經過淬鍊，變得更堅強"],["仆","ㄆㄨˊ","跌倒了，但還會再站起來"]],
+          next: [["昂","ㄤˊ","抬起頭、精神抖擻"],["勁","ㄐㄧㄣˋ","有力氣、有幹勁"],["毅","ㄧˋ","有毅力，不輕易放棄"],["健","ㄐㄧㄢˋ","身體健康、強壯"],["奮","ㄈㄣˋ","振作起來，努力向前"],["登","ㄉㄥ","登上高處，看更遠的風景"],["捷","ㄐㄧㄝˊ","手腳靈活，好消息來到"],["壯","ㄓㄨㄤˋ","強壯有力，充滿能量"],["馳","ㄔˊ","奔馳向前，跑向想去的地方"],["騰","ㄊㄥˊ","騰空而起、飛躍上升"]],
           nowText: "今年的你未必過得輕鬆，卻一天一天把日子接住了。「{ch}」說的正是{g}——那些咬牙走過的晚上、沒說出口的累，都算數。你比自己想的更有力氣，也請記得，休息不是退步，是讓力氣回來。",
+          kidNow: "今年的你很努力，也很勇敢。「{ch}」是{g}。累了就休息，你已經做得很好了。",
           nowAction: "謝謝今年這麼努力的你，找一天好好休息，不用證明什麼。",
           nextText: "明年的「{ch}」，邀請你{g}。不用變成另一個人，把今年練出來的力氣，慢慢用在自己喜歡的方向上就好。",
+          kidNext: "明年的「{ch}」，希望你{g}。每天動一動、睡飽飽，就會越來越有力氣。",
           nextAction: "每週留一個時段散步或運動，先把身體的電量充回來。"
         },
         {
           id: "warmth", name: "溫暖",
-          now: [["離","學會放手，把位置留給新的相遇"],["別","好好道別，是為了帶著祝福往前走"],["念","把重要的人放在心上惦記"],["陪","靜靜陪在重要的人身邊"],["等","等待不是空白，是為相聚留的伏筆"],["盼","心裡有盼望，日子就有光"],["牽","牽起彼此的手，一起向前"],["慰","在低潮時給人一句安慰，也別忘了安慰自己"],["愛","把愛放在心裡，也說出口"],["情","重情重義，把人放在心上"]],
-          next: [["暖","把溫度帶給身邊的人"],["惜","珍惜相處的每一刻"],["守","守住承諾，也守住重要的人"],["柔","以柔軟回應世界的堅硬"],["和","讓關係回到和諧舒服的樣子"],["容","容得下不同的人與想法"],["誠","真誠說出心裡的話"],["親","和喜歡的人更親近"],["馨","讓生活留有淡淡的馨香"],["善","以善意待人，也善待自己"]],
+          now: [["訣","ㄐㄩㄝˊ","訣別——好好說再見，把祝福留下"],["睽","ㄎㄨㄟˊ","睽違已久，分開很久、好久不見"],["惦","ㄉㄧㄢˋ","惦記著某個人，把他放在心上"],["候","ㄏㄡˋ","守候等待，為相聚留一個位置"],["冀","ㄐㄧˋ","心裡盼望著，日子就有光"],["佇","ㄓㄨˋ","佇立等待，站在原地等一個人"],["絆","ㄅㄢˋ","彼此牽掛的羈絆，連結著人心"],["慰","ㄨㄟˋ","在低潮時安慰別人，也別忘了安慰自己"],["憐","ㄌㄧㄢˊ","憐惜心疼某個人，捨不得他受苦"],["眷","ㄐㄩㄢˋ","眷戀著捨不得離開的人事物"]],
+          next: [["煦","ㄒㄩˋ","像溫暖的陽光一樣，照顧身邊的人"],["暄","ㄒㄩㄢ","主動寒暄問候，讓人感到溫暖"],["睦","ㄇㄨˋ","和身邊的人和睦相處"],["諧","ㄒㄧㄝˊ","與人相處和諧、合得來"],["婉","ㄨㄢˇ","溫婉柔和地對待自己與他人"],["珍","ㄓㄣ","珍惜身邊的人事物，把他們當寶貝"],["侶","ㄌㄩˇ","找到一起走的夥伴，互相陪伴"],["隨","ㄙㄨㄟˊ","陪著重要的人一起走"],["馥","ㄈㄨˋ","讓生活充滿芬芳與溫馨"],["慈","ㄘˊ","慈愛溫柔地疼愛自己與他人"]],
           nowText: "今年的你，把很多心力放在人身上。「{ch}」是{g}。有些相聚、有些道別，都是因為你在乎——被你惦記的人，其實都感受得到。請把同樣的溫柔，也留一份給自己。",
+          kidNow: "今年的你很關心身邊的人。「{ch}」是{g}。想念誰，就告訴他，你的心很溫暖。",
           nowAction: "想一想今年誰陪過你，傳一句謝謝給他，也謝謝自己。",
           nextText: "明年的「{ch}」提醒你{g}。善意不用很大聲，一句問候、一次主動聯絡，就能讓關係慢慢升溫。",
+          kidNext: "明年的「{ch}」，希望你{g}。多說謝謝、多關心朋友，大家都會很開心。",
           nextAction: "每個月主動聯絡一位許久沒說話、但你惦記的人。"
         },
         {
           id: "breakthrough", name: "轉變迎新",
-          now: [["變","變化來了，你也在變得更寬廣"],["轉","轉個彎，也許就是新的風景"],["翻","翻過這一頁，故事繼續寫下去"],["亂","亂成一團的時候，先照顧好自己就好"],["茫","茫然不是迷路，是正在找自己的方向"],["缺","缺口不是失敗，是光照進來的地方"],["撞","撞上牆才知道，另一條路在哪裡"],["試","試過才知道，不試永遠只是想像"],["錯","錯了也沒關係，它教會你下次怎麼走"],["改","願意改變，本身就是勇氣"]],
-          next: [["新","迎接全新的開始"],["開","打開一扇新的門"],["飛","讓夢想離地起飛"],["躍","勇敢躍向更高的地方"],["升","一步步向上提升"],["展","把想做的事慢慢展開"],["綻","像花一樣，在對的季節綻放"],["翔","自在翱翔，看見更寬廣的天空"],["曙","曙光初現，黑夜終將過去"],["華","活出屬於自己的光華"]],
+          now: [["遷","ㄑㄧㄢ","遷移到新的地方，展開新的階段"],["易","ㄧˋ","變易——換一個樣子，重新開始"],["旋","ㄒㄩㄢˊ","旋轉了一個彎，看見新的風景"],["迴","ㄏㄨㄟˊ","迴轉繞了一圈，回到新的起點"],["紊","ㄨㄣˋ","紊亂成一團，先照顧好自己就好"],["紛","ㄈㄣ","許多事紛紛一起來，忙得不可開交"],["惘","ㄨㄤˇ","惘然茫然，不知道方向在哪裡"],["渺","ㄇㄧㄠˇ","渺茫看不清遠方，卻還在往前走"],["訛","ㄜˊ","出了訛誤差錯，學會下次怎麼走"],["謬","ㄇㄧㄡˋ","弄錯了謬誤，也是一種學習"]],
+          next: [["啟","ㄑㄧˇ","開啟新的開始"],["展","ㄓㄢˇ","展開夢想、施展才華"],["翱","ㄠˊ","在天空翱翔"],["踴","ㄩㄥˇ","踴躍向前、跳向更高處"],["曦","ㄒㄧ","晨曦初現、充滿希望"],["韶","ㄕㄠˊ","韶光美好、春意盎然"],["旭","ㄒㄩˋ","旭日東升、朝氣蓬勃"],["旦","ㄉㄢˋ","清晨天亮、重新開始"],["芳","ㄈㄤ","芳香美好、花開滿園"],["曜","ㄧㄠˋ","光芒照耀、閃閃發亮"]],
           nowText: "今年的變化沒有少過你。「{ch}」說的是{g}——你不是被推著走，你是在一次次調整裡，長出了新的自己。辛苦了，這些轉折都會成為明年的底氣。",
+          kidNow: "今年有很多改變，你都勇敢面對了。「{ch}」是{g}。你比以前更厲害了。",
           nowAction: "回顧今年跨過的一個難關，把它寫下來，提醒自己做得到。",
           nextText: "明年的「{ch}」，是{g}的一年。機會往往留給先伸手的人，你今年累積的勇氣，正好派上用場。",
+          kidNext: "明年的「{ch}」，是{g}的一年。勇敢試試看新鮮事，你會發現很多好玩的東西。",
           nextAction: "選一件一直想試的事，在明年第一季就排進日曆。"
         },
         {
           id: "calm", name: "安心",
-          now: [["憂","心裡的憂愁被看見，就能慢慢被安放"],["悶","悶的時候，給自己一點空氣和時間"],["沉","沉下來不是沉下去，是把心安放好"],["空","空下來的位置，留給新的好事"],["靜","在吵鬧裡守住一片安靜"],["息","好好休息，喘一口氣"],["緩","放慢腳步，不被催趕"],["淡","淡然看待得失，自在從容"],["澄","讓思緒沉澱，變得清澈"],["恬","恬淡知足，不爭不搶"]],
-          next: [["安","讓心慢慢安定下來"],["寧","心裡安寧，日子就順了"],["晴","心情放晴，陽光普照"],["怡","怡然自得地過日子"],["舒","把身心舒展開來"],["泰","泰然面對人生的起伏"],["清","把生活過得清爽明白"],["朗","心境開朗明亮"],["淨","保持心裡的乾淨純粹"],["適","找到最適合自己的節奏"]],
+          now: [["悒","ㄧˋ","憂悒悶悶不樂，心裡需要被安慰"],["愁","ㄔㄡˊ","憂愁掛心，煩惱一件接一件"],["鬱","ㄩˋ","鬱悶沉重，心情像烏雲罩著"],["滯","ㄓˋ","停滯卡住，好像走不動了"],["愴","ㄔㄨㄤˋ","悲愴難過，心裡很痛"],["慟","ㄊㄨㄥˋ","悲慟傷心，眼淚停不下來"],["寂","ㄐㄧˋ","寂靜安靜，在吵鬧裡守住一片靜"],["寥","ㄌㄧㄠˊ","寂寥空空靜靜的，需要一點陪伴"],["澹","ㄉㄢˋ","澹泊淡然，不爭不搶"],["澄","ㄔㄥˊ","澄清沉澱，讓思緒變得清澈"]],
+          next: [["晏","ㄧㄢˋ","安穩平靜地過日子"],["妥","ㄊㄨㄛˇ","把事情安排妥當，安心放心"],["謐","ㄇㄧˋ","享受安安靜靜的時光"],["恬","ㄊㄧㄢˊ","恬靜舒服地過每一天"],["怡","ㄧˊ","怡然自得，心情愉快"],["舒","ㄕㄨ","把身心舒展開來，舒服自在"],["泰","ㄊㄞˋ","泰然面對起伏，安穩自在"],["朗","ㄌㄤˇ","心境開朗明亮"],["霽","ㄐㄧˋ","雨停天晴，心情放晴"],["悠","ㄧㄡ","悠閒慢慢地過日子"]],
           nowText: "今年的你，心裡有過不少起伏。「{ch}」是{g}。願意停下來感受、照顧自己的你，已經在慢慢好起來了——這不是退縮，是知道什麼值得放在心上。",
+          kidNow: "今年的你，心裡有時候會悶悶的。「{ch}」是{g}。難過的時候說出來，會舒服很多。",
           nowAction: "為今年留一個安靜的夜晚，什麼都不做，只是好好待著。",
           nextText: "明年的「{ch}」，邀請你{g}。慢，不是落後；當心安靜下來，方向反而看得更清楚。",
+          kidNext: "明年的「{ch}」，希望你{g}。睡飽、吃好，心情就會亮亮的。",
           nextAction: "每天留十分鐘不滑手機的時間，散步、喝茶或只是發呆。"
         },
         {
           id: "connection", name: "相伴",
-          now: [["散","散了的緣分，也曾溫暖過你"],["失","失去讓你更懂珍惜還在身邊的人"],["落","落下不是結束，是為下一次盛開蓄力"],["遇","遇見對的人，是難得的幸運"],["橋","成為人與人之間的橋樑"],["護","守護重要的人與事"],["同","同心同行，風雨無懼"],["依","彼此依靠，互相扶持"],["連","心與心緊緊相連"],["逢","相逢是緣，珍惜每一次見面"]],
-          next: [["聚","與重要的人相聚一堂"],["緣","珍惜難得的緣分"],["伴","有人陪著一起走"],["歸","漂泊之後，回到心安的地方"],["燈","為晚歸的人留一盞燈"],["友","交到真心相待的朋友"],["合","與人合作，彼此成全"],["共","與人共享成果與喜悅"],["約","約好一起見面，不再只是說說"],["見","想見的人，就去見他"]],
+          now: [["佚","ㄧˋ","佚失遺失了重要的東西或人"],["墜","ㄓㄨㄟˋ","墜落掉下來，卻還會再爬起"],["逢","ㄈㄥˊ","相逢遇見，是難得的緣分"],["邂","ㄒㄧㄝˋ","邂逅偶然遇見對的人"],["梁","ㄌㄧㄤˊ","如橋梁連接兩邊的人心"],["蔭","ㄧㄣˋ","被庇蔭保護照顧著"],["偕","ㄒㄧㄝˊ","偕同一起走，風雨無懼"],["倚","ㄧˇ","倚靠彼此，互相扶持"],["攜","ㄒㄧㄟˊ","攜手牽手，一起向前走"],["契","ㄑㄧˋ","心意契合，結下深深的約定"]],
+          next: [["匯","ㄏㄨㄟˋ","大家匯聚在一起"],["凝","ㄋㄧㄥˊ","凝聚力量、團結一心"],["返","ㄈㄢˇ","回到心安的地方"],["棲","ㄑㄧ","找到可以棲息休息的地方"],["燭","ㄓㄨˊ","燭光溫暖、有人等你回家"],["炬","ㄐㄩˋ","火炬照亮前路"],["締","ㄉㄧˋ","結下好緣分"],["晤","ㄨˋ","與想見的人見面相聚"],["諾","ㄋㄨㄛˋ","約好就會做到、信守承諾"],["盟","ㄇㄥˊ","與夥伴約好一起努力"]],
           nowText: "回頭看今年，最珍貴的往往不是完成了什麼，而是和誰一起走過、又和誰好好道別。「{ch}」說的是{g}——謝謝那些陪你的人，也謝謝願意打開心的你。",
+          kidNow: "今年最珍貴的，是陪你一起玩、一起長大的人。「{ch}」是{g}。要好好謝謝他們喔。",
           nowAction: "翻一翻今年的照片，挑一張和重要的人的合照存好。",
           nextText: "明年的「{ch}」，是{g}的一年。一個人走得快，一群人走得遠；明年，適合把身邊的人聚起來，好好相聚。",
+          kidNext: "明年的「{ch}」，是{g}的一年。和朋友一起玩、一起努力，會更開心。",
           nextAction: "主動約一次聚會，或加入一個你有興趣的團體。"
         },
         {
           id: "explore", name: "好奇",
-          now: [["尋","尋找心中的答案"],["行","用雙腳走出見識"],["遊","在旅途中打開眼界"],["聽","傾聽不同的聲音"],["學","持續學習，充實自己"],["知","保持好奇，喜歡求知"],["悟","在經歷中領悟道理"],["山","心如山一樣沉穩遼遠"],["路","走自己的路，看自己的風景"],["問","敢問，就離答案更近一步"]],
-          next: [["望","望向更遠的地方"],["星","像星星一樣，在夜裡發光"],["月","如月一樣溫柔明亮"],["海","心像海一樣寬廣包容"],["風","乘風而行，去想去的地方"],["訪","拜訪想見的人與地方"],["遠","走向更遠的目標"],["深","把一件事慢慢鑽研透徹"],["廣","眼界寬廣，世界更大"],["慧","以智慧看清方向"]],
+          now: [["覓","ㄇㄧˋ","尋覓找尋心中的答案"],["跋","ㄅㄚˊ","跋涉走很遠的路，見識世界"],["覽","ㄌㄢˇ","遊覽到處看看，打開眼界"],["聆","ㄌㄧㄥˊ","聆聽不同的聲音，仔細聽"],["研","ㄧㄢˊ","研究慢慢弄懂，充實自己"],["悟","ㄨˋ","領悟想通了道理"],["嶺","ㄌㄧㄥˇ","翻過山嶺，看見更遠的風景"],["途","ㄊㄨˊ","走在路途上，看自己的風景"],["詢","ㄒㄩㄣˊ","詢問問清楚，離答案更近"],["窺","ㄎㄨㄟ","窺見一點新的世界，充滿好奇"]],
+          next: [["矚","ㄓㄨˇ","望向遠方，看見更大的世界"],["辰","ㄔㄣˊ","像星辰一樣，在夜裡發光"],["斗","ㄉㄡˇ","像北斗星一樣，找到自己的方向"],["瀾","ㄌㄢˊ","心像海浪一樣，有起伏也有力量"],["汐","ㄒㄧˋ","像潮汐一樣，順著節奏來去"],["嵐","ㄌㄢˊ","走進山嵐，看見不一樣的風景"],["颯","ㄙㄚˋ","颯爽地迎著風向前走"],["訪","ㄈㄤˇ","拜訪想見的人與地方"],["遙","ㄧㄠˊ","走向更遠的地方"],["邃","ㄙㄨㄟˋ","把一件事鑽研得更深更透"]],
           nowText: "今年的你，沒有停在原地。「{ch}」是{g}，每一次好奇、每一次嘗試，都在悄悄擴大你的世界。這份好奇心，是很珍貴的禮物。",
+          kidNow: "今年的你很好奇，學到了很多新東西。「{ch}」是{g}。繼續問問題，你會越來越聰明。",
           nowAction: "記下今年最有收穫的一次嘗試，它會是明年的起點。",
           nextText: "明年的「{ch}」，邀請你{g}。世界比想像中大，你的好奇心會帶你去對的地方。",
+          kidNext: "明年的「{ch}」，希望你{g}。世界很大，等你去發現好玩的事。",
           nextAction: "每季安排一次小旅行，或讀一本完全不同領域的書。"
         },
         {
           id: "order", name: "安頓規劃",
-          now: [["理","把混亂一點一點理出頭緒"],["劃","為自己劃出界線與方向"],["規","有規律的日子，給心安穩的節奏"],["律","自律不是束縛，是對自己的溫柔約定"],["籌","為未來籌備，是給自己的安全感"],["算","精打細算，把資源用在重要的事上"],["忙","忙碌裡也別忘了，你值得停下來喝口水"],["趕","趕路的你已經很努力了，記得喘口氣"],["追","追趕目標的同時，也別弄丟自己"],["定","心定下來，方向就清楚了"]],
-          next: [["順","順順地過日子，事事順心"],["圓","讓心願慢慢圓滿"],["豐","迎來豐盛的收穫"],["吉","吉祥如意，好事將近"],["祥","祥和安穩，歲月靜好"],["盛","興盛繁榮，越來越好"],["潤","日子被溫潤地滋養"],["澤","如水澤一樣滋養萬物"],["源","找到力量的源頭，源源不絕"],["築","一磚一瓦，築起想要的生活"]],
+          now: [["緒","ㄒㄩˋ","理出頭緒，把亂掉的事一條條分清"],["綱","ㄍㄤ","抓住綱領最重要的部分"],["籌","ㄔㄡˊ","籌備事先準備，給自己安全感"],["謀","ㄇㄡˊ","謀劃想辦法，把事情安排好"],["矩","ㄐㄩˇ","守規矩有秩序，讓日子安穩"],["轍","ㄔㄜˋ","走出自己的軌道，一步一步來"],["碌","ㄌㄨˋ","忙碌事情很多，別忘了休息"],["冗","ㄖㄨㄥˇ","事情冗雜又多又亂，需要整理"],["逐","ㄓㄨˊ","追逐目標，別弄丟自己"],["赴","ㄈㄨˋ","匆匆趕赴，已經很努力了"]],
+          next: [["遂","ㄙㄨㄟˋ","順遂如意、事情順利達成"],["暢","ㄔㄤˋ","順暢通達、沒有阻礙"],["盈","ㄧㄥˊ","豐盈滿滿、心願圓滿"],["阜","ㄈㄨˋ","物產豐盛、生活富足"],["饒","ㄖㄠˊ","豐饒富足、收穫滿滿"],["瑞","ㄖㄨㄟˋ","瑞氣吉祥、好兆頭連連"],["祥","ㄒㄧㄤˊ","吉祥平安、歲月靜好"],["滋","ㄗ","被溫柔滋養、慢慢長好"],["泉","ㄑㄩㄢˊ","如泉水源源不絕、充滿力量"],["築","ㄓㄨˊ","一磚一瓦築起想要的生活"]],
           nowText: "今年的你，把生活一點一點安頓成喜歡的樣子。「{ch}」說的是{g}——那些被你理好、排好、撐住的日常，讓日子有了安穩的形狀。忙碌的你，值得被好好肯定。",
+          kidNow: "今年的你把事情安排得很好。「{ch}」是{g}。你做事很有條理，很棒。",
           nowAction: "謝謝今年把日子過得井井有條的你，今晚早點休息。",
           nextText: "明年的「{ch}」，是{g}的一年。當根基打穩、準備充足，好運來敲門時，你接得住。",
+          kidNext: "明年的「{ch}」，是{g}的一年。把書包和房間整理好，日子會順順的。",
           nextAction: "每週日花十五分鐘，排好下一週最重要的三件事。"
         },
         {
           id: "joy", name: "喜悅",
-          now: [["幸","幸運地被眷顧"],["慶","有值得慶祝的時刻"],["欣","欣然接受生活的一切"],["香","生活有香氣，心裡有滋味"],["歡","歡歡喜喜，把日子過熱鬧"],["興","興致勃勃投入熱愛"],["暢","暢快地做自己"],["美","看見生活裡的小美好"],["隆","興隆昌盛，好運連連"],["蜜","日子甜蜜如蜜"]],
-          next: [["喜","迎來值得欣喜的消息"],["樂","快快樂樂過日子"],["福","福氣悄悄來到身邊"],["春","春意盎然，生機勃勃"],["光","成為照亮自己與他人的光"],["晨","每個早晨，都是新的開始"],["燦","燦爛如陽光，耀眼奪目"],["彩","生活色彩繽紛"],["甜","嚐到努力後的甜美"],["笑","笑聲陪你走過日常"]],
+          now: [["禧","ㄒㄧˇ","福禧吉祥，有值得慶祝的喜事"],["賀","ㄏㄜˋ","祝賀慶祝好事發生"],["欣","ㄒㄧㄣ","欣喜開心，欣然接受生活"],["芬","ㄈㄣ","芬芳香香的，生活有滋味"],["酣","ㄏㄢ","酣暢盡興，開心地投入"],["揚","ㄧㄤˊ","神采飛揚，開心有精神"],["愜","ㄑㄧㄝˋ","愜意舒服，心裡很滿意"],["妍","ㄧㄢˊ","美好妍麗，看見生活的小美好"],["隆","ㄌㄨㄥˊ","興隆昌盛，越來越好"],["甘","ㄍㄢ","甘甜甜甜的，嚐到努力的滋味"]],
+          next: [["悅","ㄩㄝˋ","開心喜悅地過日子"],["祐","ㄧㄡˋ","被好好守護與保佑"],["祉","ㄓˇ","迎來幸福安好的生活"],["暉","ㄏㄨㄟ","成為溫暖的光，照亮自己與他人"],["莞","ㄨㄢˇ","常常莞爾一笑"],["粲","ㄘㄢˋ","笑得燦爛開懷"],["絢","ㄒㄩㄢˋ","讓生活色彩絢爛"],["斑","ㄅㄢ","看見色彩斑斕的美好"],["萃","ㄘㄨㄟˋ","把最好的部分聚在一起發光"],["熾","ㄔˋ","熱情熾熱地投入喜歡的事"]],
           nowText: "今年的你，心裡留下了不少光。「{ch}」是{g}，這些快樂不是理所當然，是你用心生活換來的。願這份喜悅，陪你走得更遠。",
+          kidNow: "今年的你有很多開心的時刻。「{ch}」是{g}。把快樂記在心裡，明年也會很開心。",
           nowAction: "把今年最開心的一件事告訴一個人，讓快樂再發生一次。",
           nextText: "明年的「{ch}」，邀請你{g}。快樂不需要等大事發生，從今天起，就練習把小確幸收進口袋。",
+          kidNext: "明年的「{ch}」，希望你{g}。每天找一件開心的小事，你會笑得更多。",
           nextAction: "準備一本「好事本」，每週記下一件讓你開心的小事。"
         },
         {
           id: "release", name: "放下",
-          now: [["放","放下心中的執著"],["捨","捨得放手，騰出空間"],["解","把心裡的結慢慢解開"],["還","把時間還給自己"],["輕","輕裝上陣，不背負太多"],["漫","漫步在喜歡的風景裡"],["隨","隨心而行，順其自然"],["傷","受過的傷正在慢慢結痂，變成力量"],["淚","流過的淚，都是心在好好感受的證明"],["痛","痛過之後，你更懂得疼惜自己"]],
-          next: [["花","不急著綻放，開在自己的季節"],["栖","找到心可以棲息的地方"],["泊","漂泊之後，終於靠岸"],["港","成為自己與別人的避風港"],["塔","在霧裡也看得見方向"],["飄","像雲一樣輕輕飄，不被綁住"],["游","悠遊自在，順著心走"],["闊","心變寬闊，容得下起伏"],["岸","走過風浪，抵達彼岸"],["透","想通了，心就透亮"]],
+          now: [["捨","ㄕㄜˇ","捨得放手，騰出空間"],["釋","ㄕˋ","釋懷把心裡的結慢慢放開"],["卸","ㄒㄧㄝˋ","卸下重擔，輕鬆一點"],["逸","ㄧˋ","安逸輕鬆，給自己喘口氣"],["徜","ㄔㄤˊ","徜徉慢慢走、慢慢看風景"],["任","ㄖㄣˋ","任由順其自然，不強求"],["創","ㄔㄨㄤ","創傷受過的傷，正在慢慢結痂"],["泣","ㄑㄧˋ","哭泣流淚，心在好好感受"],["楚","ㄔㄨˇ","痛楚心裡的痛，痛過更懂疼惜自己"],["忘","ㄨㄤˋ","慢慢忘記放下過去，向前看"]],
+          next: [["蕊","ㄖㄨㄟˇ","如花蕊在自己的季節綻放"],["泊","ㄅㄛˊ","停泊靠岸、好好休息"],["港","ㄍㄤˇ","找到避風的港灣"],["塔","ㄊㄚˇ","如燈塔指引方向"],["飄","ㄆㄧㄠ","輕輕飄浮、不被綁住"],["游","ㄧㄡˊ","悠遊自在、順著心走"],["闊","ㄎㄨㄛˋ","心變寬闊、容得下起伏"],["岸","ㄢˋ","走過風浪、抵達彼岸"],["透","ㄊㄡˋ","想通了、心就透亮"],["巢","ㄔㄠˊ","築一個溫暖的巢、安心回家"]],
           nowText: "今年的你，練習了放手，也走過一些不容易的時刻。「{ch}」說的是{g}，這需要很大的勇氣。放下不是失去，而是把手空出來，迎接更適合你的東西。",
+          kidNow: "今年的你學會了放下不開心的事。「{ch}」是{g}。你很勇敢，心會越來越輕鬆。",
           nowAction: "對今年放下的那件事，輕輕說一聲謝謝，然後向前看。",
           nextText: "明年的「{ch}」，是{g}的一年。你已經卸下不少重量，明年，就輕輕地、自由地往前走吧。",
+          kidNext: "明年的「{ch}」，是{g}的一年。輕輕鬆鬆往前走，好事會慢慢來。",
           nextAction: "每個月清理一個角落——房間、手機，或心裡的一件小事。"
         },
         {
           id: "create", name: "創造",
-          now: [["耕","默默耕耘，不問收穫"],["種","種下一顆希望的種子"],["造","親手打造想要的生活"],["織","把日子織成美好的圖案"],["寫","寫下屬於你的故事"],["畫","為生活添上色彩"],["養","培養耐心與實力"],["芽","新芽冒出，充滿生機"],["果","結出努力的果實"],["苗","小苗慢慢長大，未來可期"]],
-          next: [["夢","勇敢追逐心中的夢"],["歌","唱出心中的歌"],["創","創造屬於你的作品"],["作","動手做出想做的事"],["舞","舞出自己的節奏"],["璨","璀璨耀眼，綻放光芒"],["瑩","晶瑩溫潤，自有光華"],["玉","溫潤如玉，內斂而珍貴"],["珠","如珍珠一樣，磨礪而生輝"],["詠","吟詠生活，詩意盎然"]],
+          now: [["耕","ㄍㄥ","默默耕耘，不問收穫"],["播","ㄅㄛˋ","播種種下希望的種子"],["鑄","ㄓㄨˋ","鑄造打造想要的生活"],["織","ㄓ","編織把日子織成美好的圖案"],["撰","ㄓㄨㄢˋ","撰寫寫下屬於你的故事"],["繪","ㄏㄨㄟˋ","描繪為生活添上色彩"],["培","ㄆㄟˊ","培養耐心與實力，慢慢養成"],["芽","ㄧㄚˊ","新芽冒出，充滿生機"],["穫","ㄏㄨㄛˋ","收穫努力的果實"],["苗","ㄇㄧㄠˊ","幼苗慢慢長大，未來可期"]],
+          next: [["寐","ㄇㄟˋ","把夢裡想的事，慢慢做成真的"],["幻","ㄏㄨㄢˋ","保有夢幻的想像力"],["詠","ㄩㄥˇ","吟詠生活，唱出心中的歌"],["吟","ㄧㄣˊ","輕輕吟唱，享受創作"],["匠","ㄐㄧㄤˋ","像工匠一樣用心做出好東西"],["翩","ㄆㄧㄢ","翩翩起舞，跳出自己的節奏"],["璨","ㄘㄢˋ","璀璨閃耀，綻放光芒"],["瑩","ㄧㄥˊ","晶瑩溫潤，自有光華"],["璞","ㄆㄨˊ","如璞玉慢慢雕琢，越來越珍貴"],["琢","ㄓㄨㄛˊ","慢慢雕琢自己，磨出光芒"]],
           nowText: "今年的你，把心力投進了長期的事。「{ch}」是{g}，成果或許還沒完全顯現，但根已經扎下去了。時間會站在認真的人這邊。",
+          kidNow: "今年的你很認真做自己喜歡的事。「{ch}」是{g}。慢慢來，你會越來越厲害。",
           nowAction: "看看今年累積的進度，哪怕只有一點點，都值得肯定。",
           nextText: "明年的「{ch}」，邀請你{g}。靈感常常在動手之後才出現，先開始，就對了。",
+          kidNext: "明年的「{ch}」，希望你{g}。想做什麼，先動手做第一步就對了。",
           nextAction: "把想做的事拆成最小的一步，本週就完成第一步。"
         }
       ];
@@ -697,13 +818,290 @@
       (function validatePool() {
         var nowSet = {}, nextSet = {}, nowCount = 0, nextCount = 0, dup = [];
         CATEGORIES.forEach(function (c) {
-          c.now.forEach(function (e) { nowCount++; if (nowSet[e[0]] || nextSet[e[0]]) dup.push(e[0]); nowSet[e[0]] = 1; });
-          c.next.forEach(function (e) { nextCount++; if (nowSet[e[0]] || nextSet[e[0]]) dup.push(e[0]); nextSet[e[0]] = 1; });
+          c.now.forEach(function (e) { nowCount++; if (nowSet[e[0]] || nextSet[e[0]] || !e[1] || !e[2]) dup.push(e[0]); nowSet[e[0]] = 1; });
+          c.next.forEach(function (e) { nextCount++; if (nowSet[e[0]] || nextSet[e[0]] || !e[1] || !e[2]) dup.push(e[0]); nextSet[e[0]] = 1; });
         });
         if (nowCount !== 100 || nextCount !== 100 || dup.length) {
           console.warn("字庫檢查未通過", nowCount, nextCount, dup);
         }
       })();
+
+      /* ============================================================
+         Q 萌夥伴：輸入動物或植物名稱，程式繪製 Q 版插圖（SVG）。
+         內建常見動物與植物造型庫，依關鍵字比對；不在庫中時生成
+         通用 Q 萌小生物並標示使用者輸入的名稱，不出錯、不空白。
+         ============================================================ */
+      var MASCOT_TYPES = [
+        { kind: "bird", label: "貓頭鷹", keys: ["貓頭鷹"] },
+        { kind: "generic", label: "松鼠", keys: ["松鼠"] },
+        { kind: "panda", label: "熊貓", keys: ["熊貓", "貓熊", "panda"] },
+        { kind: "cat", label: "貓咪", keys: ["貓", "喵", "cat"] },
+        { kind: "dog", label: "狗狗", keys: ["狗", "犬", "柴犬", "柯基", "dog"] },
+        { kind: "rabbit", label: "兔子", keys: ["兔", "rabbit", "bunny"] },
+        { kind: "bear", label: "小熊", keys: ["熊", "bear"] },
+        { kind: "penguin", label: "企鵝", keys: ["企鵝", "penguin"] },
+        { kind: "turtle", label: "烏龜", keys: ["烏龜", "龜", "turtle"] },
+        { kind: "frog", label: "青蛙", keys: ["青蛙", "蛙", "frog"] },
+        { kind: "pig", label: "小豬", keys: ["豬", "pig"] },
+        { kind: "sheep", label: "綿羊", keys: ["綿羊", "羊駝", "羊", "sheep", "alpaca"] },
+        { kind: "cow", label: "乳牛", keys: ["牛", "cow"] },
+        { kind: "horse", label: "小馬", keys: ["馬", "horse", "pony"] },
+        { kind: "deer", label: "小鹿", keys: ["鹿", "deer"] },
+        { kind: "fox", label: "狐狸", keys: ["狐", "fox"] },
+        { kind: "tiger", label: "老虎", keys: ["老虎", "虎", "tiger"] },
+        { kind: "lion", label: "獅子", keys: ["獅", "lion"] },
+        { kind: "elephant", label: "大象", keys: ["大象", "象", "elephant"] },
+        { kind: "monkey", label: "猴子", keys: ["猴", "monkey"] },
+        { kind: "chicken", label: "小雞", keys: ["雞", "chicken", "chick"] },
+        { kind: "duck", label: "鴨子", keys: ["鴨", "duck"] },
+        { kind: "butterfly", label: "蝴蝶", keys: ["蝴蝶", "蝶", "butterfly"] },
+        { kind: "bee", label: "蜜蜂", keys: ["蜜蜂", "蜂", "bee"] },
+        { kind: "fish", label: "小魚", keys: ["魚", "fish", "金魚", "鯨", "海豚", "鯊"] },
+        { kind: "bird", label: "小鳥", keys: ["鳥", "bird", "麻雀", "鸚鵡", "貓頭鷹", "鷹", "燕"] },
+        { kind: "sunflower", label: "向日葵", keys: ["向日葵", "太陽花", "sunflower"] },
+        { kind: "sakura", label: "櫻花", keys: ["櫻", "sakura"] },
+        { kind: "rose", label: "玫瑰", keys: ["玫瑰", "rose"] },
+        { kind: "tulip", label: "鬱金香", keys: ["鬱金香", "tulip"] },
+        { kind: "lotus", label: "荷花", keys: ["荷", "蓮", "lotus"] },
+        { kind: "plum", label: "梅花", keys: ["梅", "plum"] },
+        { kind: "orchid", label: "蘭花", keys: ["蘭", "orchid"] },
+        { kind: "cactus", label: "仙人掌", keys: ["仙人掌", "cactus"] },
+        { kind: "succulent", label: "多肉", keys: ["多肉", "succulent"] },
+        { kind: "bamboo", label: "竹子", keys: ["竹", "bamboo"] },
+        { kind: "pine", label: "松樹", keys: ["松", "pine"] },
+        { kind: "maple", label: "楓葉", keys: ["楓", "maple"] },
+        { kind: "strawberry", label: "草莓", keys: ["草莓", "strawberry"] },
+        { kind: "apple", label: "蘋果", keys: ["蘋果", "apple"] },
+        { kind: "tangerine", label: "橘子", keys: ["橘", "橙", "柑", "tangerine", "orange"] }
+      ];
+      var MASCOT_ACCENTS = ["#f28b74", "#f6a8b8", "#e9b44c", "#9fd3bc", "#a8c8ec", "#c9a8e8"];
+      function mascotHash(str) {
+        var h = 0;
+        for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 997;
+        return h;
+      }
+      function matchMascot(raw) {
+        var name = (raw || "").trim();
+        if (!name) return null;
+        var lower = name.toLowerCase();
+        for (var i = 0; i < MASCOT_TYPES.length; i++) {
+          var t = MASCOT_TYPES[i];
+          for (var j = 0; j < t.keys.length; j++) {
+            if (lower.indexOf(t.keys[j].toLowerCase()) !== -1) {
+              return { kind: t.kind, label: t.label, input: name };
+            }
+          }
+        }
+        return { kind: "generic", label: name, input: name };
+      }
+      function mascotFace(cx, cy, gap, ink) {
+        ink = ink || "#5a3d2e";
+        return '<circle cx="' + (cx - gap) + '" cy="' + cy + '" r="5" fill="' + ink + '"/>' +
+          '<circle cx="' + (cx + gap) + '" cy="' + cy + '" r="5" fill="' + ink + '"/>' +
+          '<circle cx="' + (cx - gap + 1.8) + '" cy="' + (cy - 1.8) + '" r="1.7" fill="#fff"/>' +
+          '<circle cx="' + (cx + gap + 1.8) + '" cy="' + (cy - 1.8) + '" r="1.7" fill="#fff"/>' +
+          '<path d="M' + (cx - 7) + ' ' + (cy + 9) + ' q7 7 14 0" fill="none" stroke="' + ink + '" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<circle cx="' + (cx - gap - 16) + '" cy="' + (cy + 10) + '" r="7.5" fill="#fbd9cc" opacity=".9"/>' +
+          '<circle cx="' + (cx + gap + 16) + '" cy="' + (cy + 10) + '" r="7.5" fill="#fbd9cc" opacity=".9"/>';
+      }
+      function mascotBow(x, y, color) {
+        return '<g transform="translate(' + x + ' ' + y + ') rotate(-14)">' +
+          '<path d="M0 0 L-17 -10 q-5 10 0 20 Z" fill="' + color + '"/>' +
+          '<path d="M0 0 L17 -10 q5 10 0 20 Z" fill="' + color + '"/>' +
+          '<circle r="5.5" fill="#fff3e4" stroke="' + color + '" stroke-width="2.5"/></g>';
+      }
+      function mascotSVG(m) {
+        if (!m) return "";
+        var accent = MASCOT_ACCENTS[mascotHash(m.input) % MASCOT_ACCENTS.length];
+        var body = "";
+        var k = m.kind;
+        function ell(cx, cy, rx, ry, fill, extra) {
+          return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="' + fill + '"' + (extra || "") + '/>';
+        }
+        function circ(cx, cy, r, fill, extra) {
+          return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + fill + '"' + (extra || "") + '/>';
+        }
+        if (k === "cat" || k === "fox" || k === "tiger") {
+          var fur = k === "cat" ? "#f7c08a" : (k === "fox" ? "#f59a4e" : "#f6b04e");
+          body = '<path d="M48 62 L38 22 L76 42 Z" fill="' + fur + '"/><path d="M152 62 L162 22 L124 42 Z" fill="' + fur + '"/>' +
+            '<path d="M52 54 L47 34 L66 45 Z" fill="#fbd9cc"/><path d="M148 54 L153 34 L134 45 Z" fill="#fbd9cc"/>' +
+            ell(100, 112, 64, 58, fur);
+          if (k === "fox") body += ell(100, 132, 40, 34, "#fff8f1");
+          if (k === "tiger") body += '<path d="M84 58 v14 M100 55 v16 M116 58 v14 M44 96 h16 M44 116 h15 M156 96 h-16 M156 116 h-15" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/>' + ell(100, 134, 34, 28, "#fff8f1");
+          if (k === "cat") body += '<path d="M30 112 h24 M33 126 l22 -5 M170 112 h-24 M167 126 l-22 -5" stroke="#c98d5a" stroke-width="3" stroke-linecap="round"/>' + ell(100, 136, 30, 24, "#fff3e4");
+          body += mascotFace(100, 108, 24) + mascotBow(146, 52, accent);
+        } else if (k === "dog") {
+          body = ell(42, 96, 20, 38, "#a9744f") + ell(158, 96, 20, 38, "#a9744f") + ell(100, 112, 62, 58, "#e8b98a") +
+            ell(100, 130, 34, 26, "#fff3e4") + ell(100, 120, 11, 8, "#5a3d2e") + mascotFace(100, 100, 26) + mascotBow(140, 54, accent);
+        } else if (k === "rabbit") {
+          body = ell(74, 42, 15, 38, "#fff8f1") + ell(126, 42, 15, 38, "#fff8f1") +
+            ell(74, 46, 7, 26, "#f6a8b8") + ell(126, 46, 7, 26, "#f6a8b8") +
+            ell(100, 122, 60, 52, "#fff8f1") + '<path d="M94 128 h12 v10 h-12 Z" fill="#fff" stroke="#e0b48f" stroke-width="2"/>' +
+            mascotFace(100, 114, 24) + mascotBow(148, 84, accent);
+        } else if (k === "bear" || k === "panda") {
+          var ear = k === "panda" ? "#4a3a34" : "#a9744f", fur2 = k === "panda" ? "#fffdf9" : "#c98d5a";
+          body = circ(52, 62, 22, ear) + circ(148, 62, 22, ear) + circ(52, 62, 10, "#fbd9cc") + circ(148, 62, 10, "#fbd9cc") +
+            ell(100, 114, 64, 58, fur2) + ell(100, 134, 32, 24, k === "panda" ? "#fff3e4" : "#f3ddc2") + ell(100, 124, 10, 7, "#5a3d2e");
+          if (k === "panda") body += ell(76, 106, 15, 19, "#4a3a34") + ell(124, 106, 15, 19, "#4a3a34") +
+            circ(76, 104, 5, "#fff") + circ(124, 104, 5, "#fff") +
+            '<path d="M93 140 q7 6 14 0" fill="none" stroke="#5a3d2e" stroke-width="3.4" stroke-linecap="round"/>' +
+            circ(58, 124, 7.5, "#fbd9cc") + circ(142, 124, 7.5, "#fbd9cc");
+          else body += mascotFace(100, 106, 26);
+          body += mascotBow(148, 56, accent);
+        } else if (k === "penguin") {
+          body = ell(100, 110, 58, 66, "#5a6b7d") + ell(100, 126, 40, 48, "#fffdf9") +
+            ell(40, 118, 14, 30, "#4a5a6a") + ell(160, 118, 14, 30, "#4a5a6a") +
+            '<path d="M88 104 h24 l-12 13 Z" fill="#f59a4e"/>' + ell(78, 180, 16, 7, "#f59a4e") + ell(122, 180, 16, 7, "#f59a4e") +
+            mascotFace(100, 88, 22) + mascotBow(142, 52, accent);
+        } else if (k === "bird" || k === "chicken" || k === "duck") {
+          var bf = k === "duck" ? "#ffd97a" : (k === "chicken" ? "#fff8f1" : "#a8c8ec");
+          body = ell(100, 118, 60, 54, bf) + ell(48, 124, 18, 30, k === "duck" ? "#f6c453" : (k === "chicken" ? "#f3ddc2" : "#7aa8d8")) +
+            ell(152, 124, 18, 30, k === "duck" ? "#f6c453" : (k === "chicken" ? "#f3ddc2" : "#7aa8d8"));
+          if (k === "chicken") body += circ(84, 56, 13, "#e86a58") + circ(102, 48, 15, "#e86a58") + circ(118, 58, 12, "#e86a58") +
+            '<path d="M88 112 h24 l-12 14 Z" fill="#f59a4e"/>';
+          else if (k === "duck") body += ell(100, 118, 22, 13, "#f59a4e");
+          else body += '<path d="M100 58 q4 -20 22 -22 q-4 16 -14 24" fill="#7aa8d8"/><path d="M88 110 h24 l-12 13 Z" fill="#f59a4e"/>';
+          body += mascotFace(100, 96, 26) + mascotBow(146, 70, accent);
+        } else if (k === "fish") {
+          body = '<path d="M150 104 L188 72 q6 32 0 64 Z" fill="#f28b74"/>' + ell(94, 104, 66, 52, "#f6a8b8") +
+            '<path d="M84 58 q22 -18 40 0 q-20 10 -40 0Z" fill="#f28b74"/>' + ell(96, 122, 20, 26, "#f28b74") +
+            circ(168, 46, 9, "#dff0f8") + circ(184, 64, 6, "#dff0f8") + circ(156, 30, 5, "#dff0f8") +
+            mascotFace(78, 98, 20) + mascotBow(52, 58, accent);
+        } else if (k === "turtle") {
+          body = circ(100, 66, 30, "#9fd3bc") + '<path d="M28 152 a72 62 0 0 1 144 0 Z" fill="#5da88a"/>' +
+            '<path d="M62 118 q38 -26 76 0 M52 140 q48 -24 96 0 M100 92 v56" fill="none" stroke="#2f6f5c" stroke-width="4" opacity=".55"/>' +
+            ell(44, 162, 18, 10, "#9fd3bc") + ell(156, 162, 18, 10, "#9fd3bc") + mascotFace(100, 62, 14) + mascotBow(128, 42, accent);
+        } else if (k === "frog") {
+          body = circ(66, 62, 20, "#8fd0a8") + circ(134, 62, 20, "#8fd0a8") + circ(66, 62, 11, "#fff") + circ(134, 62, 11, "#fff") +
+            circ(66, 64, 5.5, "#3d5a44") + circ(134, 64, 5.5, "#3d5a44") + ell(100, 122, 64, 52, "#8fd0a8") + ell(100, 140, 38, 28, "#e6f4e4") +
+            '<path d="M72 118 q28 20 56 0" fill="none" stroke="#3d5a44" stroke-width="4" stroke-linecap="round"/>' +
+            circ(56, 124, 8, "#fbd9cc") + circ(144, 124, 8, "#fbd9cc") + mascotBow(150, 88, accent);
+        } else if (k === "pig") {
+          body = '<path d="M52 66 L44 36 L76 50 Z" fill="#f6a8b8"/><path d="M148 66 L156 36 L124 50 Z" fill="#f6a8b8"/>' +
+            ell(100, 114, 64, 58, "#fbc4d4") + ell(100, 124, 24, 17, "#f6a8b8") +
+            circ(92, 124, 4, "#c96a84") + circ(108, 124, 4, "#c96a84") + mascotFace(100, 98, 28) + mascotBow(148, 58, accent);
+        } else if (k === "sheep") {
+          body = ell(44, 104, 16, 26, "#c9a888") + ell(156, 104, 16, 26, "#c9a888") + ell(100, 118, 52, 50, "#e8cdb0");
+          var wool = "";
+          [[58,72],[84,56],[112,54],[140,68],[150,92],[50,94],[70,80],[100,72],[130,82]].forEach(function (pt) { wool += circ(pt[0], pt[1], 21, "#fffdf9"); });
+          body += wool + mascotFace(100, 122, 22) + mascotBow(150, 104, accent);
+        } else if (k === "cow") {
+          body = '<path d="M52 58 q-22 -16 -30 4 q16 12 34 6Z" fill="#f3ddc2"/><path d="M148 58 q22 -16 30 4 q-16 12 -34 6Z" fill="#f3ddc2"/>' +
+            ell(42, 92, 18, 14, "#fbc4d4") + ell(158, 92, 18, 14, "#fbc4d4") + ell(100, 114, 62, 58, "#fffdf9") +
+            ell(62, 84, 20, 15, "#8a6a55") + ell(140, 128, 18, 22, "#8a6a55") + ell(100, 138, 36, 25, "#fbc4d4") +
+            circ(88, 138, 4.5, "#c96a84") + circ(112, 138, 4.5, "#c96a84") + mascotFace(100, 104, 26) + mascotBow(146, 60, accent);
+        } else if (k === "horse" || k === "deer") {
+          var hf = k === "horse" ? "#d9a06b" : "#e0aa72";
+          if (k === "deer") body = '<path d="M64 58 q-16 -30 -34 -34 M58 44 q-16 -4 -24 -18 M136 58 q16 -30 34 -34 M142 44 q16 -4 24 -18" fill="none" stroke="#a9744f" stroke-width="7" stroke-linecap="round"/>';
+          else body = '<path d="M100 34 q34 6 30 52 l-14 6 q2 -34 -16 -44 q-18 10 -16 44 l-14 -6 q-4 -46 30 -52Z" fill="#8a5a3b"/>';
+          body += '<path d="M54 70 L46 40 L76 54 Z" fill="' + hf + '"/><path d="M146 70 L154 40 L124 54 Z" fill="' + hf + '"/>' +
+            ell(100, 118, 58, 56, hf) + ell(100, 142, 32, 26, "#f7e3c8") + circ(90, 140, 4, "#a9744f") + circ(110, 140, 4, "#a9744f");
+          if (k === "deer") body += circ(60, 96, 6, "#fff3e4") + circ(142, 104, 5, "#fff3e4") + circ(70, 130, 5, "#fff3e4");
+          body += mascotFace(100, 108, 25) + mascotBow(148, 72, accent);
+        } else if (k === "lion") {
+          var mane = "";
+          for (var i = 0; i < 12; i++) {
+            var ang = i / 12 * Math.PI * 2;
+            mane += circ(100 + Math.cos(ang) * 58, 108 + Math.sin(ang) * 56, 24, i % 2 ? "#e8974e" : "#f2a95c");
+          }
+          body = mane + ell(100, 110, 56, 52, "#f7cf9a") + ell(100, 130, 30, 22, "#fff3e4") + ell(100, 120, 10, 7, "#c96a5a") +
+            mascotFace(100, 102, 24) + mascotBow(152, 52, accent);
+        } else if (k === "elephant") {
+          body = ell(38, 108, 26, 40, "#b9c6d8") + ell(162, 108, 26, 40, "#b9c6d8") + ell(38, 108, 15, 28, "#fbc4d4") + ell(162, 108, 15, 28, "#fbc4d4") +
+            ell(100, 108, 60, 58, "#c9d6e8") + '<path d="M92 122 q-4 34 10 44 q14 8 20 -6 l-12 -8 q-8 6 -8 -8 l2 -22Z" fill="#b9c6d8"/>' +
+            mascotFace(100, 96, 28) + mascotBow(146, 54, accent);
+        } else if (k === "monkey") {
+          body = circ(42, 100, 20, "#c98d5a") + circ(158, 100, 20, "#c98d5a") + circ(42, 100, 10, "#f3ddc2") + circ(158, 100, 10, "#f3ddc2") +
+            ell(100, 112, 60, 56, "#c98d5a") + ell(100, 104, 44, 36, "#f7e3c8") + ell(100, 138, 34, 24, "#f7e3c8") +
+            mascotFace(100, 102, 22) + mascotBow(146, 58, accent);
+        } else if (k === "butterfly") {
+          body = ell(58, 78, 40, 30, "#f6a8b8") + ell(142, 78, 40, 30, "#a8c8ec") + ell(62, 128, 34, 26, "#c9a8e8") + ell(138, 128, 34, 26, "#9fd3bc") +
+            circ(58, 78, 10, "#fff3e4") + circ(142, 78, 10, "#fff3e4") + ell(100, 112, 17, 46, "#8a6a9e") +
+            '<path d="M94 70 q-14 -24 -30 -28 M106 70 q14 -24 30 -28" fill="none" stroke="#8a6a9e" stroke-width="4" stroke-linecap="round"/>' +
+            circ(62, 42, 6, "#f6a8b8") + circ(138, 42, 6, "#a8c8ec") + mascotFace(100, 96, 9, "#fff8f1");
+        } else if (k === "bee") {
+          body = ell(66, 62, 30, 17, "#dff0f8") + ell(134, 62, 30, 17, "#dff0f8") + ell(100, 118, 58, 52, "#ffd97a") +
+            '<path d="M62 92 q38 16 76 0 l0 20 q-38 16 -76 0Z" fill="#6b5a44"/><path d="M56 132 q44 18 88 0 l-4 18 q-40 14 -80 0Z" fill="#6b5a44"/>' +
+            '<path d="M92 68 q-6 -18 -20 -24 M108 68 q6 -18 20 -24" fill="none" stroke="#6b5a44" stroke-width="4" stroke-linecap="round"/>' +
+            circ(70, 44, 6, "#f6a8b8") + circ(130, 44, 6, "#f6a8b8") + mascotFace(100, 104, 24);
+        } else if (k === "sunflower" || k === "sakura" || k === "plum") {
+          var petal = k === "sunflower" ? "#f6c453" : (k === "sakura" ? "#f9c4d4" : "#f6a8b8");
+          var petals = "", np = k === "sunflower" ? 12 : 5;
+          for (var pi = 0; pi < np; pi++) {
+            var pa = pi / np * Math.PI * 2 - Math.PI / 2;
+            var px = 100 + Math.cos(pa) * (k === "sunflower" ? 52 : 42);
+            var py = 96 + Math.sin(pa) * (k === "sunflower" ? 52 : 42);
+            petals += ell(px, py, k === "sunflower" ? 17 : 27, k === "sunflower" ? 26 : 27, petal,
+              ' transform="rotate(' + (pa * 180 / Math.PI + 90) + ' ' + px + ' ' + py + ')"');
+          }
+          body = '<path d="M100 140 v42" stroke="#5da88a" stroke-width="8" stroke-linecap="round"/>' +
+            '<path d="M100 164 q-30 -4 -38 -26 q28 -2 38 26Z" fill="#8fd0a8"/><path d="M100 172 q30 -4 38 -26 q-28 -2 -38 26Z" fill="#5da88a"/>' +
+            petals + circ(100, 96, k === "sunflower" ? 38 : 34, k === "sunflower" ? "#a9744f" : "#fff3e4") +
+            mascotFace(100, 92, 17, k === "sunflower" ? "#fff8f1" : "#5a3d2e");
+        } else if (k === "rose" || k === "tulip" || k === "orchid" || k === "lotus") {
+          body = '<path d="M100 132 v50" stroke="#5da88a" stroke-width="8" stroke-linecap="round"/>' +
+            '<path d="M100 160 q-32 -2 -42 -26 q30 -4 42 26Z" fill="#8fd0a8"/><path d="M100 170 q32 -2 42 -26 q-30 -4 -42 26Z" fill="#5da88a"/>';
+          if (k === "rose") body += circ(100, 88, 46, "#e86a7a") + circ(78, 70, 24, "#f28b9a") + circ(122, 70, 24, "#f28b9a") +
+            '<path d="M78 88 a22 22 0 1 1 22 22 a14 14 0 1 0 -14 -14" fill="none" stroke="#c94a5e" stroke-width="5" stroke-linecap="round"/>';
+          else if (k === "tulip") body += '<path d="M58 52 q6 62 42 72 q36 -10 42 -72 l-22 18 q-8 -22 -20 -26 q-12 4 -20 26Z" fill="#f28b9a"/>' +
+            '<path d="M80 70 q4 34 20 44 q16 -10 20 -44" fill="none" stroke="#e86a7a" stroke-width="5"/>';
+          else if (k === "orchid") body += ell(64, 74, 28, 20, "#c9a8e8") + ell(136, 74, 28, 20, "#c9a8e8") + ell(100, 54, 24, 28, "#dcc4f2") +
+            ell(76, 112, 24, 18, "#b98fd8") + ell(124, 112, 24, 18, "#b98fd8") + circ(100, 92, 17, "#f6a8b8");
+          else body += '<path d="M100 44 q26 34 0 66 q-26 -32 0 -66Z" fill="#f9c4d4"/>' +
+            '<path d="M52 70 q38 12 44 44 q-36 -6 -44 -44Z" fill="#f6a8b8"/><path d="M148 70 q-38 12 -44 44 q36 -6 44 -44Z" fill="#f6a8b8"/>' +
+            '<path d="M34 104 q40 -6 62 16 q-34 14 -62 -16Z" fill="#8fd0a8"/><path d="M166 104 q-40 -6 -62 16 q34 14 62 -16Z" fill="#8fd0a8"/>';
+          body += mascotFace(100, 88, 17);
+        } else if (k === "cactus" || k === "succulent") {
+          if (k === "cactus") {
+            body = '<path d="M76 178 v-84 a24 24 0 0 1 48 0 v84Z" fill="#7fc79a"/>' +
+              '<path d="M76 128 h-16 a14 14 0 0 1 -14 -14 v-18" fill="none" stroke="#7fc79a" stroke-width="22" stroke-linecap="round"/>' +
+              '<path d="M124 140 h16 a14 14 0 0 0 14 -14 v-18" fill="none" stroke="#7fc79a" stroke-width="22" stroke-linecap="round"/>' +
+              circ(100, 60, 13, "#f6a8b8") + circ(100, 60, 6, "#ffd97a") + mascotFace(100, 112, 17);
+          } else {
+            var leaves = "";
+            [[100,66,0],[70,84,-36],[130,84,36],[56,112,-62],[144,112,62],[82,104,-18],[118,104,18]].forEach(function (lf) {
+              leaves += '<path d="M100 138 q-20 -44 0 -72 q20 28 0 72Z" fill="#8fd0bc" transform="rotate(' + lf[2] + ' 100 138)"/>';
+            });
+            body = leaves + mascotFace(100, 112, 15);
+          }
+          body += '<path d="M58 146 h84 l-9 40 h-66Z" fill="#e8976b"/><rect x="52" y="138" width="96" height="15" rx="7" fill="#d97f52"/>';
+        } else if (k === "bamboo" || k === "pine") {
+          if (k === "bamboo") {
+            body = '<rect x="58" y="48" width="30" height="132" rx="14" fill="#8fd0a8"/><rect x="112" y="70" width="26" height="110" rx="12" fill="#5da88a"/>' +
+              '<path d="M58 92 h30 M58 134 h30 M112 112 h26 M112 150 h26" stroke="#2f6f5c" stroke-width="4"/>' +
+              '<path d="M73 52 q-34 -26 -52 -8 q26 22 52 8Z" fill="#5da88a"/><path d="M125 74 q34 -26 52 -8 q-26 22 -52 8Z" fill="#8fd0a8"/>' +
+              mascotFace(73, 112, 11);
+          } else {
+            body = '<rect x="90" y="150" width="20" height="34" rx="6" fill="#a9744f"/>' +
+              '<path d="M100 26 L146 92 H54Z" fill="#5da88a"/><path d="M100 62 L158 132 H42Z" fill="#4a9a76"/><path d="M100 98 L166 164 H34Z" fill="#3d8a66"/>' +
+              circ(76, 118, 6, "#f6a8b8") + circ(126, 132, 6, "#ffd97a") + circ(100, 84, 6, "#f28b74") + mascotFace(100, 128, 16, "#fff8f1");
+          }
+        } else if (k === "maple") {
+          body = '<path d="M100 22 L114 58 L148 36 L138 74 L176 70 L146 96 L178 116 L140 118 L152 154 L118 132 L106 172 L100 140 L94 172 L82 132 L48 154 L60 118 L22 116 L54 96 L24 70 L62 74 L52 36 L86 58Z" fill="#f28b5e"/>' +
+            '<path d="M100 140 v42" stroke="#a9744f" stroke-width="7" stroke-linecap="round"/>' + mascotFace(100, 102, 20, "#7a3b22");
+        } else if (k === "strawberry" || k === "apple" || k === "tangerine") {
+          if (k === "strawberry") {
+            body = '<path d="M100 178 q-58 -42 -58 -88 q0 -34 58 -34 q58 0 58 34 q0 46 -58 88Z" fill="#e86a7a"/>';
+            [[70,92],[100,84],[130,92],[82,122],[118,122],[100,146]].forEach(function (pt) { body += ell(pt[0], pt[1], 4, 6, "#ffd97a"); });
+            body += '<path d="M100 58 q-8 -24 -34 -28 q10 22 28 28 q-26 -8 -44 6 q22 12 50 2 q28 10 50 -2 q-18 -14 -44 -6 q18 -6 28 -28 q-26 4 -34 28Z" fill="#5da88a"/>';
+          } else {
+            var fc = k === "apple" ? "#e86a58" : "#f59a4e";
+            body = circ(78, 116, 48, fc) + circ(122, 116, 48, fc) + ell(100, 128, 58, 50, fc) +
+              '<path d="M100 72 q2 -24 16 -34" fill="none" stroke="#a9744f" stroke-width="7" stroke-linecap="round"/>' +
+              '<path d="M104 52 q30 -22 48 -6 q-16 24 -48 6Z" fill="#5da88a"/>' + circ(66, 98, 12, "#ffffff" ) ;
+            body = body.replace('fill="#ffffff"', 'fill="#ffffff" opacity=".45"');
+          }
+          body += mascotFace(100, 116, 24) + mascotBow(150, 74, accent);
+        } else {
+          /* 通用 Q 萌小生物：圓滾滾 + 小芽，配色依名稱變化 */
+          body = '<path d="M100 52 q-4 -26 -30 -32 q6 26 30 32Z" fill="#8fd0a8"/><path d="M100 52 q4 -26 30 -32 q-6 26 -30 32Z" fill="#5da88a"/>' +
+            ell(100, 120, 62, 56, accent) + ell(100, 140, 38, 30, "#fff8f1") +
+            ell(40, 126, 14, 24, accent) + ell(160, 126, 14, 24, accent) +
+            mascotFace(100, 108, 25) + mascotBow(148, 72, "#f6a8b8");
+        }
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Q萌' +
+          m.label.replace(/[<>&"]/g, "") + '">' + body + '</svg>';
+      }
 
       /* ============================================================
          題目分成兩個部分：今年 6 題回顧、明年 6 題展望，選哪一個就做哪一個。
@@ -738,7 +1136,7 @@
           { t: "在家補眠、追劇，什麼都不想做", cat: "calm" },
           { t: "約朋友吃飯、出門走走，熱熱鬧鬧", cat: "joy" },
           { t: "買菜煮飯、整理家裡，把週末過好", cat: "order" },
-          { t: "去上課、看展覽，或到處逛逛看看", cat: "explore" }
+          { t: "去上課、逛美術館，或到處走走看看", cat: "explore" }
         ]},
         { section: "今年回顧", text: "回頭看今年，你學到最實用的一件事是？", options: [
           { t: "有人陪著，再難的事也比較好過", cat: "connection" },
@@ -754,7 +1152,7 @@
         ]},
         { section: "明年展望", text: "明年你想把週末，優先留給什麼？", options: [
           { t: "做自己的作品、寫東西，或動手做點什麼", cat: "create" },
-          { t: "去旅行、看展覽，認識沒見過的事物", cat: "explore" },
+          { t: "去旅行、逛美術館，認識沒見過的事物", cat: "explore" },
           { t: "陪家人朋友，好好吃飯、聊天", cat: "warmth" },
           { t: "整理房間、買菜煮飯，過規律的生活", cat: "order" }
         ]},
@@ -811,6 +1209,85 @@
       el("tileYearNow").textContent = thisYear + " 年";
       el("tileYearNext").textContent = nextYear + " 年";
       el("copyrightLine").textContent = copyrightText();
+
+      /* 暱稱・年齡層・Q萌夥伴：只在頁面本機使用，不蒐集、不傳送 */
+      var selectedAge = "adult";
+      document.body.setAttribute("data-age", selectedAge);
+      function getNickname() {
+        return el("nicknameInput").value.trim().slice(0, 12);
+      }
+      function currentMascot() {
+        return matchMascot(el("mascotInput").value);
+      }
+      function isElementary() { return selectedAge === "elementary"; }
+      function updateMascotPreview() {
+        var m = currentMascot();
+        el("mascotPreview").innerHTML = m
+          ? mascotSVG(m)
+          : '<span class="empty">Q萌<br/>夥伴</span>';
+      }
+      function updateQuizHint() {
+        el("quizHint").textContent = isElementary()
+          ? "看不懂的字可以請大人念給你聽，點一個最像你的就好"
+          : "點選答案後自動進入下一題";
+      }
+      function refreshResultMeta() {
+        if (!nowResult && !nextResult) return;
+        var nickname = getNickname();
+        var mascot = currentMascot();
+        if (mascot) {
+          el("mascotArt").innerHTML = mascotSVG(mascot);
+          el("mascotCaption").textContent =
+            (nickname ? nickname + "的 Q 萌夥伴・" : "我的 Q 萌夥伴・") + mascot.label;
+          el("mascotFigure").classList.remove("is-hidden");
+        } else {
+          el("mascotFigure").classList.add("is-hidden");
+        }
+        el("nowNickname").textContent = nickname ? nickname + "的今年代表字" : "";
+        el("nowNickname").classList.toggle("is-hidden", !nickname || !nowResult);
+        el("nextNickname").textContent = nickname ? nickname + "的明年預測字" : "";
+        el("nextNickname").classList.toggle("is-hidden", !nickname || !nextResult);
+      }
+      el("mascotInput").addEventListener("input", function () {
+        updateMascotPreview();
+        refreshResultMeta();
+      });
+      el("nicknameInput").addEventListener("input", refreshResultMeta);
+      document.querySelectorAll(".age-pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          selectedAge = pill.getAttribute("data-age");
+          document.body.setAttribute("data-age", selectedAge);
+          document.querySelectorAll(".age-pill").forEach(function (other) {
+            other.setAttribute("aria-pressed", other === pill ? "true" : "false");
+          });
+          updateQuizHint();
+          if (nowResult) el("nowFeedback").textContent = feedbackText(nowResult, "now");
+          if (nextResult) el("nextFeedback").textContent = feedbackText(nextResult, "next");
+        });
+      });
+      updateMascotPreview();
+      updateQuizHint();
+
+      /* 直式注音：符號直排在大字右側，聲調標在最後一個符號右上方 */
+      function zhuyinHTML(zhuyin) {
+        var symbols = zhuyin.split("");
+        var tone = "";
+        if (symbols.length && "ˊˇˋ˙".indexOf(symbols[symbols.length - 1]) !== -1) {
+          tone = symbols.pop();
+        }
+        return symbols.map(function (sym, i) {
+          var toneHtml = (tone && i === symbols.length - 1)
+            ? '<span class="tone">' + tone + "</span>" : "";
+          return '<span class="zy">' + sym + toneHtml + "</span>";
+        }).join("");
+      }
+      function feedbackText(result, part) {
+        var cat = result.category;
+        var tpl = part === "now"
+          ? (isElementary() ? cat.kidNow : cat.nowText)
+          : (isElementary() ? cat.kidNext : cat.nextText);
+        return fill(tpl, result.char, result.gloss);
+      }
 
       function catById(id) {
         for (var i = 0; i < CATEGORIES.length; i++) {
@@ -910,7 +1387,8 @@
           third: ranked[2],
           scores: scores,
           char: entry[0],
-          gloss: entry[1]
+          zhuyin: entry[1],
+          gloss: entry[2]
         };
       }
 
@@ -1020,10 +1498,15 @@
       }
 
       function clearRevealedText() {
-        ["resultSub", "nowYearLabel", "nowChar", "nowGloss", "nowFeedback", "nowSecond", "nowAction",
-         "nextYearLabel", "nextChar", "nextGloss", "nextFeedback", "nextSecond", "nextAction"].forEach(function (id) {
+        ["resultSub", "nowYearLabel", "nowChar", "nowGloss", "nowFeedback", "nowSecond", "nowAction", "nowNickname",
+         "nextYearLabel", "nextChar", "nextGloss", "nextFeedback", "nextSecond", "nextAction", "nextNickname",
+         "mascotCaption"].forEach(function (id) {
           el(id).textContent = "";
         });
+        ["nowZhuyin", "nextZhuyin", "mascotArt"].forEach(function (id) {
+          el(id).innerHTML = "";
+        });
+        el("mascotFigure").classList.add("is-hidden");
         ["nowTraits", "nextTraits"].forEach(function (id) {
           el(id).innerHTML = "";
         });
@@ -1033,20 +1516,33 @@
       function showResult() {
         var now = nowResult, next = nextResult;
         lastResult = { now: now, next: next };
+        var nickname = getNickname();
+        var mascot = currentMascot();
+        if (mascot) {
+          el("mascotArt").innerHTML = mascotSVG(mascot);
+          el("mascotCaption").textContent =
+            (nickname ? nickname + "的 Q 萌夥伴・" : "我的 Q 萌夥伴・") + mascot.label;
+          el("mascotFigure").classList.remove("is-hidden");
+        } else {
+          el("mascotFigure").classList.add("is-hidden");
+        }
 
         if (now && next) {
           el("resultTitle").textContent = "今年與明年，你的兩個字";
           el("resultSub").textContent =
-            thisYear + " 年的你由「" + now.char + "」作結，" +
-            nextYear + " 年則由「" + next.char + "」領路。";
+            (nickname ? nickname + "，" : "") +
+            thisYear + " 年的你由「" + now.char + "」（" + now.zhuyin + "）作結，" +
+            nextYear + " 年則由「" + next.char + "」（" + next.zhuyin + "）領路。";
         } else if (now) {
           el("resultTitle").textContent = "今年，你的一字";
           el("resultSub").textContent =
-            thisYear + " 年的你，由「" + now.char + "」作結。想看看明年嗎？接著測明年預測字吧。";
+            (nickname ? nickname + "，" : "") +
+            thisYear + " 年的你，由「" + now.char + "」（" + now.zhuyin + "）作結。想看看明年嗎？接著測明年預測字吧。";
         } else {
           el("resultTitle").textContent = "明年，你的一字";
           el("resultSub").textContent =
-            nextYear + " 年，由「" + next.char + "」為你領路。想回顧今年嗎？接著測今年代表字吧。";
+            (nickname ? nickname + "，" : "") +
+            nextYear + " 年，由「" + next.char + "」（" + next.zhuyin + "）為你領路。想回顧今年嗎？接著測今年代表字吧。";
         }
 
         el("nowCard").classList.toggle("is-hidden", !now);
@@ -1056,9 +1552,13 @@
         if (now) {
           el("nowYearLabel").textContent = thisYear + " 年";
           el("nowChar").textContent = now.char;
-          el("nowGloss").textContent = "「" + now.char + "」——" + now.gloss;
+          el("nowZhuyin").innerHTML = zhuyinHTML(now.zhuyin);
+          el("nowZhuyin").setAttribute("aria-label", "注音 " + now.zhuyin);
+          el("nowNickname").textContent = nickname ? nickname + "的今年代表字" : "";
+          el("nowNickname").classList.toggle("is-hidden", !nickname);
+          el("nowGloss").textContent = "「" + now.char + "」（" + now.zhuyin + "）——" + now.gloss;
           el("nowTraits").innerHTML = traitChips(now);
-          el("nowFeedback").textContent = fill(now.category.nowText, now.char, now.gloss);
+          el("nowFeedback").textContent = feedbackText(now, "now");
           el("nowSecond").textContent = now.scores[now.second.id] > 0
             ? "同時，你的答案也透著「" + now.second.name + "」的氣息，讓今年的你多了一層層次。"
             : "";
@@ -1067,9 +1567,13 @@
         if (next) {
           el("nextYearLabel").textContent = nextYear + " 年";
           el("nextChar").textContent = next.char;
-          el("nextGloss").textContent = "「" + next.char + "」——" + next.gloss;
+          el("nextZhuyin").innerHTML = zhuyinHTML(next.zhuyin);
+          el("nextZhuyin").setAttribute("aria-label", "注音 " + next.zhuyin);
+          el("nextNickname").textContent = nickname ? nickname + "的明年預測字" : "";
+          el("nextNickname").classList.toggle("is-hidden", !nickname);
+          el("nextGloss").textContent = "「" + next.char + "」（" + next.zhuyin + "）——" + next.gloss;
           el("nextTraits").innerHTML = traitChips(next);
-          el("nextFeedback").textContent = fill(next.category.nextText, next.char, next.gloss);
+          el("nextFeedback").textContent = feedbackText(next, "next");
           el("nextSecond").textContent = next.scores[next.second.id] > 0
             ? "而「" + next.second.name + "」會是明年陪著你的另一股力量，值得一起放在心上。"
             : "";
@@ -1088,8 +1592,8 @@
         hideAllStages();
         el("result").classList.add("show");
         var revealIds = [];
-        if (now) revealIds.push("nowChar");
-        if (next) revealIds.push("nextChar");
+        if (now) revealIds.push("nowBig");
+        if (next) revealIds.push("nextBig");
         restartReveal(revealIds);
         launchCelebration();
         scrollToId("result");
@@ -1098,15 +1602,18 @@
       function resultPlainText() {
         if (!lastResult || (!lastResult.now && !lastResult.next)) return "";
         var now = lastResult.now, next = lastResult.next;
-        var lines = ["【我的代表字】"];
+        var nickname = getNickname();
+        var mascot = currentMascot();
+        var lines = ["【" + (nickname ? nickname + "的代表字" : "我的代表字") + "】"];
+        if (mascot) lines.push("Q 萌夥伴：" + mascot.label);
         if (now) {
-          lines.push(thisYear + " 年代表字：「" + now.char + "」——" + now.gloss);
-          lines.push(fill(now.category.nowText, now.char, now.gloss));
+          lines.push(thisYear + " 年代表字：「" + now.char + "」（" + now.zhuyin + "）——" + now.gloss);
+          lines.push(feedbackText(now, "now"));
         }
         if (now && next) lines.push("");
         if (next) {
-          lines.push(nextYear + " 年預測字：「" + next.char + "」——" + next.gloss);
-          lines.push(fill(next.category.nextText, next.char, next.gloss));
+          lines.push(nextYear + " 年預測字：「" + next.char + "」（" + next.zhuyin + "）——" + next.gloss);
+          lines.push(feedbackText(next, "next"));
           lines.push("明年小行動：" + next.category.nextAction);
         }
         lines.push("");
@@ -1145,7 +1652,7 @@
         }
       }
 
-      /* 下載字卡圖片（Canvas 繪製，1080×1350） */
+      /* 下載名片小卡（90×54mm 橫式，1800×1080 高解析度，方便列印與分享） */
       function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
         var chars = text.split("");
         var line = "", yy = y;
@@ -1163,11 +1670,104 @@
         return yy;
       }
 
+      function drawZhuyinCanvas(ctx, zhuyin, x, cy, size, color) {
+        var tone = "";
+        var symbols = zhuyin.split("");
+        if (symbols.length && "ˊˇˋ˙".indexOf(symbols[symbols.length - 1]) !== -1) {
+          tone = symbols.pop();
+        }
+        ctx.save();
+        ctx.fillStyle = color;
+        ctx.font = "700 " + size + "px \"Noto Serif TC\", serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        var lh = size * 1.12;
+        var startY = cy - (symbols.length - 1) * lh / 2;
+        symbols.forEach(function (sym, i) {
+          ctx.fillText(sym, x, startY + i * lh);
+        });
+        if (tone) {
+          ctx.fillStyle = "#d95545";
+          ctx.font = "900 " + Math.round(size * 0.78) + "px \"Noto Serif TC\", serif";
+          ctx.fillText(tone, x + size * 0.82, startY + (symbols.length - 1) * lh - size * 0.28);
+        }
+        ctx.restore();
+      }
+
+      function drawCardDeco(ctx, W, H) {
+        var dotColors = ["rgba(217,85,69,0.30)", "rgba(233,180,76,0.45)", "rgba(95,168,138,0.35)", "rgba(246,168,184,0.5)"];
+        for (var di = 0; di < 70; di++) {
+          ctx.fillStyle = dotColors[di % dotColors.length];
+          ctx.beginPath();
+          ctx.arc((di * 271) % W, (di * 389) % H, 5 + (di % 3) * 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        /* 梅花 */
+        function plum(cx, cy, r, color) {
+          ctx.fillStyle = color;
+          for (var i = 0; i < 5; i++) {
+            var a = i / 5 * Math.PI * 2 - Math.PI / 2;
+            ctx.beginPath();
+            ctx.arc(cx + Math.cos(a) * r * 0.72, cy + Math.sin(a) * r * 0.72, r * 0.62, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = "#f6c453";
+          ctx.beginPath(); ctx.arc(cx, cy, r * 0.3, 0, Math.PI * 2); ctx.fill();
+        }
+        plum(110, 104, 42, "#f6a8b8");
+        plum(W - 104, H - 100, 36, "#f9c4d4");
+        plum(W - 180, 92, 26, "#f6a8b8");
+        /* 燈籠 */
+        function lantern(cx, cy, s, color, dark) {
+          ctx.strokeStyle = "#b9822e"; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(cx, cy - s * 1.25); ctx.lineTo(cx, cy - s * 0.85); ctx.stroke();
+          ctx.fillStyle = "#e9b44c";
+          ctx.fillRect(cx - s * 0.34, cy - s * 0.88, s * 0.68, s * 0.2);
+          ctx.fillRect(cx - s * 0.34, cy + s * 0.68, s * 0.68, s * 0.2);
+          ctx.fillStyle = color;
+          ctx.beginPath(); ctx.ellipse(cx, cy, s * 0.78, s * 0.66, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = dark; ctx.lineWidth = 3;
+          [-0.42, 0, 0.42].forEach(function (f) {
+            ctx.beginPath();
+            ctx.ellipse(cx + f * s, cy, s * 0.3, s * 0.64, 0, -Math.PI / 2, Math.PI / 2, f < 0);
+            ctx.stroke();
+          });
+          ctx.fillStyle = "#5a3d2e";
+          ctx.beginPath(); ctx.arc(cx - s * 0.24, cy - s * 0.08, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(cx + s * 0.24, cy - s * 0.08, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#5a3d2e"; ctx.lineWidth = 4; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.arc(cx, cy + s * 0.08, s * 0.22, 0.25, Math.PI - 0.25); ctx.stroke();
+          ctx.strokeStyle = dark; ctx.lineWidth = 4;
+          [-0.2, 0, 0.2].forEach(function (f) {
+            ctx.beginPath(); ctx.moveTo(cx + f * s, cy + s * 0.88); ctx.lineTo(cx + f * s, cy + s * 1.18); ctx.stroke();
+          });
+        }
+        lantern(W - 112, 150, 62, "#f28b74", "#d95545");
+        lantern(104, H - 140, 50, "#9fd3bc", "#2f6f5c");
+        /* 元寶 */
+        function ingot(cx, cy, s) {
+          ctx.fillStyle = "#f6c453"; ctx.strokeStyle = "#d99a2b"; ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(cx - s, cy);
+          ctx.quadraticCurveTo(cx - s * 0.9, cy + s * 0.75, cx - s * 0.35, cy + s * 0.75);
+          ctx.lineTo(cx + s * 0.35, cy + s * 0.75);
+          ctx.quadraticCurveTo(cx + s * 0.9, cy + s * 0.75, cx + s, cy);
+          ctx.quadraticCurveTo(cx, cy + s * 0.45, cx - s, cy);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#ffd97a";
+          ctx.beginPath(); ctx.ellipse(cx, cy - s * 0.12, s * 0.52, s * 0.4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+        ingot(210, H - 108, 52);
+        ingot(W - 226, 112, 42);
+      }
+
       function downloadCard() {
         if (!lastResult || (!lastResult.now && !lastResult.next)) return;
         var now = lastResult.now, next = lastResult.next;
-        var draw = function () {
-          var W = 1080, H = 1350;
+        var nickname = getNickname();
+        var mascot = currentMascot();
+        var draw = function (mascotImg) {
+          var W = 1800, H = 1080;
           var canvas = document.createElement("canvas");
           canvas.width = W; canvas.height = H;
           var ctx = canvas.getContext("2d");
@@ -1176,96 +1776,141 @@
 
           ctx.fillStyle = "#fff4e8";
           ctx.fillRect(0, 0, W, H);
-          var dotColors = ["rgba(217,85,69,0.35)", "rgba(233,180,76,0.5)", "rgba(95,168,138,0.4)", "rgba(246,168,184,0.55)"];
-          for (var di = 0; di < 90; di++) {
-            ctx.fillStyle = dotColors[di % dotColors.length];
-            ctx.beginPath();
-            ctx.arc((di * 173) % W, (di * 269) % H, 5 + (di % 3) * 2, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.strokeStyle = "rgba(185,130,46,0.65)";
-          ctx.lineWidth = 3;
-          ctx.strokeRect(42, 42, W - 84, H - 84);
+          var grad = ctx.createLinearGradient(0, 0, W, H);
+          grad.addColorStop(0, "rgba(255,233,214,0.9)");
+          grad.addColorStop(0.55, "rgba(255,248,241,0.25)");
+          grad.addColorStop(1, "rgba(233,244,236,0.9)");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, H);
+          drawCardDeco(ctx, W, H);
+          ctx.strokeStyle = "rgba(185,130,46,0.7)";
+          ctx.lineWidth = 4;
+          ctx.strokeRect(36, 36, W - 72, H - 72);
+          ctx.strokeStyle = "rgba(185,130,46,0.4)";
+          ctx.lineWidth = 2.5;
+          ctx.setLineDash([12, 10]);
+          ctx.strokeRect(58, 58, W - 116, H - 116);
+          ctx.setLineDash([]);
 
           ctx.textAlign = "center";
+          ctx.textBaseline = "alphabetic";
           ctx.fillStyle = "#b9822e";
-          ctx.font = "600 34px " + serif;
-          ctx.fillText("年 度 代 表 字", W / 2, 138);
-
+          ctx.font = "700 40px " + serif;
+          ctx.fillText("年 度 代 表 字", W / 2, 128);
           ctx.fillStyle = "#4a3228";
-          ctx.font = "900 54px " + serif;
-          ctx.fillText("我的一字", W / 2, 212);
+          ctx.font = "900 64px " + serif;
+          ctx.fillText(nickname ? nickname + "的一字" : "我的一字", W / 2, 208);
 
-          function panel(cx, year, kind, ch, gloss) {
-            var pw = 420, ph = 560, x = cx - pw / 2, y = 280;
-            ctx.fillStyle = "#fffdf9";
+          function panel(cx, cy, pw, ph, year, kind, result, accent) {
+            var x = cx - pw / 2, y = cy - ph / 2;
+            ctx.fillStyle = "rgba(255,253,249,0.96)";
             ctx.beginPath();
-            if (ctx.roundRect) ctx.roundRect(x, y, pw, ph, 26); else ctx.rect(x, y, pw, ph);
+            if (ctx.roundRect) ctx.roundRect(x, y, pw, ph, 34); else ctx.rect(x, y, pw, ph);
             ctx.fill();
             ctx.strokeStyle = "rgba(185,130,46,0.45)";
-            ctx.lineWidth = 2;
-            ctx.strokeRect(x + 16, y + 16, pw - 32, ph - 32);
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.strokeStyle = "rgba(185,130,46,0.35)";
+            ctx.setLineDash([9, 8]);
+            ctx.strokeRect(x + 18, y + 18, pw - 36, ph - 36);
+            ctx.setLineDash([]);
 
             ctx.fillStyle = "#8a6757";
-            ctx.font = "700 32px " + serif;
-            ctx.fillText(year + " 年・" + kind, cx, y + 78);
+            ctx.font = "700 38px " + serif;
+            ctx.fillText(year + " 年・" + kind, cx, y + 76);
 
+            var charSize = ph > 520 ? 330 : 290;
             ctx.fillStyle = "#5a3d2e";
-            ctx.font = "700 300px " + kai;
-            ctx.fillText(ch, cx, y + 400);
+            ctx.font = "700 " + charSize + "px " + kai;
+            ctx.textBaseline = "middle";
+            ctx.fillText(result.char, cx - 34, cy - 36);
+            ctx.textBaseline = "alphabetic";
+            drawZhuyinCanvas(ctx, result.zhuyin, cx + charSize * 0.62, cy - 36, 54, "#a85a2a");
 
+            ctx.fillStyle = accent;
+            ctx.font = "700 40px " + serif;
+            ctx.fillText("「" + result.char + "」（" + result.zhuyin + "）", cx, y + ph - 128);
             ctx.fillStyle = "#6d4c3d";
-            ctx.font = "600 33px " + serif;
-            wrapText(ctx, gloss, cx, y + 478, pw - 90, 46);
+            ctx.font = "600 34px " + serif;
+            wrapText(ctx, result.gloss, cx, y + ph - 76, pw - 110, 42);
 
             /* 印章 */
             ctx.save();
-            ctx.translate(x + pw - 66, y + ph - 66);
+            ctx.translate(x + pw - 72, y + ph - 72);
             ctx.rotate(-0.07);
-            ctx.fillStyle = "#d95545";
+            ctx.fillStyle = accent;
             ctx.beginPath();
-            if (ctx.roundRect) ctx.roundRect(-34, -34, 68, 68, 10); else ctx.rect(-34, -34, 68, 68);
+            if (ctx.roundRect) ctx.roundRect(-38, -38, 76, 76, 12); else ctx.rect(-38, -38, 76, 76);
             ctx.fill();
             ctx.fillStyle = "#fff7ea";
-            ctx.font = "700 38px " + serif;
-            ctx.fillText(kind.charAt(0), 0, 14);
+            ctx.font = "700 42px " + serif;
+            ctx.textBaseline = "middle";
+            ctx.fillText(kind.charAt(0), 0, 3);
             ctx.restore();
+            ctx.textBaseline = "alphabetic";
           }
 
+          var hasMascot = !!(mascot && mascotImg);
           if (now && next) {
-            panel(W / 2 - 245, thisYear, "今年代表字", now.char, now.gloss);
-            panel(W / 2 + 245, nextYear, "明年預測字", next.char, next.gloss);
+            panel(W / 2 - 440, 560, 640, 560, thisYear, "今年代表字", now, "#d95545");
+            panel(W / 2 + 440, 560, 640, 560, nextYear, "明年預測字", next, "#2f6f5c");
           } else if (now) {
-            panel(W / 2, thisYear, "今年代表字", now.char, now.gloss);
+            panel(hasMascot ? W / 2 - 300 : W / 2, 560, 760, 580, thisYear, "今年代表字", now, "#d95545");
           } else {
-            panel(W / 2, nextYear, "明年預測字", next.char, next.gloss);
+            panel(hasMascot ? W / 2 - 300 : W / 2, 560, 760, 580, nextYear, "明年預測字", next, "#2f6f5c");
+          }
+
+          if (hasMascot) {
+            var mx, my, ms;
+            if (now && next) { mx = W / 2; my = 540; ms = 280; }
+            else { mx = W / 2 + 480; my = 520; ms = 440; }
+            ctx.save();
+            ctx.fillStyle = "rgba(255,253,249,0.92)";
+            ctx.beginPath(); ctx.arc(mx, my, ms / 2 + 16, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "rgba(185,130,46,0.6)";
+            ctx.lineWidth = 3.5;
+            ctx.setLineDash([11, 9]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.restore();
+            ctx.drawImage(mascotImg, mx - ms / 2, my - ms / 2, ms, ms);
+            ctx.fillStyle = "#6d4c3d";
+            ctx.font = "700 38px " + serif;
+            var caption = (nickname ? nickname + "的夥伴・" : "我的夥伴・") + mascot.label;
+            ctx.fillText(caption, mx, my + ms / 2 + 66);
           }
 
           ctx.fillStyle = "#7d5a4d";
           ctx.font = "400 36px " + serif;
-          var yy = wrapText(ctx, next ? fill(next.category.nextText, next.char, next.gloss) : fill(now.category.nowText, now.char, now.gloss), W / 2, 950, W - 220, 56);
-
+          var blessing = next
+            ? "明年，願你" + next.gloss + "。"
+            : "今年，謝謝這麼努力的你。";
+          ctx.fillText(blessing, W / 2, 934);
           ctx.fillStyle = "#9a7a6a";
           ctx.font = "400 30px " + serif;
-          var footerY = Math.min(yy + 64, H - 150);
-          ctx.fillText("一字一年 ・ 為自己留下註腳", W / 2, footerY);
-          ctx.font = "400 26px " + serif;
-          ctx.fillText(copyrightText(), W / 2, footerY + 44);
+          ctx.fillText("一字一年 ・ 為自己留下註腳　｜　" + copyrightText(), W / 2, 992);
 
           var a = document.createElement("a");
           a.download = (now && next)
-            ? "代表字-" + thisYear + now.char + "-" + nextYear + next.char + ".png"
-            : "代表字-" + (now ? thisYear + now.char : nextYear + next.char) + ".png";
+            ? "代表字名片小卡-" + thisYear + now.char + "-" + nextYear + next.char + ".png"
+            : "代表字名片小卡-" + (now ? thisYear + now.char : nextYear + next.char) + ".png";
           a.href = canvas.toDataURL("image/png");
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          toast("字卡圖片已下載");
+          toast("名片小卡已下載（90×54mm）");
+        };
+        var start = function () {
+          if (!mascot) { draw(null); return; }
+          var img = new Image();
+          img.onload = function () { draw(img); };
+          img.onerror = function () { draw(null); };
+          img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(mascotSVG(mascot));
         };
         if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(draw);
+          document.fonts.ready.then(start);
         } else {
-          draw();
+          start();
         }
       }
 
