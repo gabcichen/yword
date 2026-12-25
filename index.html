@@ -351,20 +351,29 @@
       .theme-pill[aria-pressed="true"] { background: #dff0e8; border-color: var(--mint-ink); color: var(--mint-ink); }
       .profile-note { margin: 10px 0 0; color: var(--faint); font-size: 0.84rem; }
 
-      /* ---------- 注音（直式，標在大字右側） ---------- */
+      /* ---------- 注音（直式，緊貼大字右側，像字典標音）＋拼音・英文字 ---------- */
       .big-char { display: flex; align-items: center; justify-content: center; }
+      .big-char .char-glyph { line-height: 1.18; }
       .zhuyin {
         display: inline-flex; flex-direction: column; align-items: center;
         font-family: var(--font-round); font-weight: 700;
-        font-size: 1.35rem; line-height: 1.12; color: #a85a2a;
-        margin-left: 0.35rem; letter-spacing: 0;
+        font-size: 1.5rem; line-height: 1.12; color: #a85a2a;
+        margin-left: 0.08em; letter-spacing: 0; flex: 0 0 auto;
       }
+      .pron-line {
+        text-align: center; margin: 2px 0 6px; color: #8a6757;
+        font-size: 1.02rem; font-weight: 700; letter-spacing: 0.06em;
+      }
+      .pron-line .pron-pinyin { color: #a85a2a; }
+      .pron-line .pron-en { color: #6d4c3d; }
+      .next-card .pron-line .pron-pinyin { color: var(--mint-ink); }
+      body[data-age="elementary"] .pron-line { font-size: 1.18rem; }
       .zhuyin .zy { position: relative; display: block; }
       .zhuyin .tone {
         position: absolute; right: -0.95em; top: 50%; transform: translateY(-58%);
         font-size: 0.72em; color: var(--seal); font-weight: 900;
       }
-      body[data-age="elementary"] .zhuyin { font-size: 1.7rem; color: #b03a2c; }
+      body[data-age="elementary"] .zhuyin { font-size: 2rem; color: #b03a2c; }
       body[data-age="elementary"] .option { font-size: 1.12rem; }
       body[data-age="elementary"] .question { font-size: clamp(1.45rem, 4.5vw, 1.8rem); }
       body[data-age="elementary"] .result-card .feedback { font-size: 1.08rem; }
@@ -495,9 +504,12 @@
       }
       .btn-bible:hover { background: #7d2a3a; transform: translateY(-2px); }
       .verse-theme { text-align: center; margin: 20px 0 4px; }
+      .verse-theme .vt-main { display: flex; align-items: center; justify-content: center; gap: 0.35em; }
       .verse-theme .vt-word { font-family: var(--font-round); font-size: 2rem; font-weight: 700; color: #6b2230; letter-spacing: 0.18em; }
-      .verse-theme .vt-zhuyin { color: #a85a2a; font-weight: 700; letter-spacing: 0.3em; font-size: 0.95rem; }
-      body[data-age="elementary"] .verse-theme .vt-zhuyin { font-size: 1.25rem; }
+      .verse-theme .vt-zhuyin { color: #a85a2a; font-weight: 700; letter-spacing: 0.18em; font-size: 1rem; text-align: left; line-height: 1.5; }
+      body[data-age="elementary"] .verse-theme .vt-zhuyin { font-size: 1.35rem; color: #b03a2c; }
+      .verse-theme .vt-pron { color: #8a6757; font-weight: 700; letter-spacing: 0.06em; font-size: 0.95rem; margin-top: 2px; }
+      body[data-age="elementary"] .verse-theme .vt-pron { font-size: 1.1rem; }
       .verse-zh { font-size: 1.22rem; font-weight: 700; line-height: 1.95; color: #43302a; margin: 14px 0 8px; }
       body[data-age="elementary"] .verse-zh { font-size: 1.38rem; }
       .verse-ref { color: #8a6a1f; font-weight: 700; letter-spacing: 0.12em; margin: 0 0 14px; }
@@ -709,7 +721,7 @@
             <svg class="p-art" aria-hidden="true"><use href="#art-cat"/></svg>
             <div class="num">貳</div>
             <h3>凝聚共同感受</h3>
-            <p>好字能一字傳神，說出許多人共同的心情。你的選擇會被歸納成幾種傾向，再從今年 100 個候選字中，挑出最能代表你的那一個——字會比選項裡的說法冷門一點，揭曉時附注音與白話字義，認識一個新字；就算抽到沉重的字，解釋也會以鼓勵與安慰為主，陪你好好回望這一年。</p>
+            <p>好字能一字傳神，說出許多人共同的心情。你的選擇會被歸納成幾種傾向，再從今年 100 個候選字中，挑出最能代表你的那一個——字會比選項裡的說法冷門一點，揭曉時注音就標在大字旁邊，還附拼音、英文字與白話字義，認識一個新字；就算抽到沉重的字，解釋也會以鼓勵與安慰為主，陪你好好回望這一年。</p>
           </div>
           <div class="principle">
             <svg class="p-art" aria-hidden="true"><use href="#art-tangerine"/></svg>
@@ -763,8 +775,9 @@
               <span class="companion c-tr anim-spin" style="--pop-delay:.45s" aria-hidden="true"><svg><use href="#art-plum"/></svg></span>
               <span class="companion c-bl anim-flip" style="--pop-delay:.6s" aria-hidden="true"><svg><use href="#art-coin"/></svg></span>
               <span class="companion c-br anim-bob" style="--pop-delay:.75s" aria-hidden="true"><svg><use href="#art-sparkle"/></svg></span>
-              <div class="big-char reveal" id="nowBig"><span id="nowChar"></span><span class="zhuyin" id="nowZhuyin"></span></div>
+              <div class="big-char reveal" id="nowBig"><span class="char-glyph" id="nowChar"></span><span class="zhuyin" id="nowZhuyin"></span></div>
             </div>
+            <p class="pron-line" id="nowPron"></p>
             <p class="nickname-line is-hidden" id="nowNickname"></p>
             <p class="gloss" id="nowGloss"></p>
             <div class="trait-line" id="nowTraits"></div>
@@ -783,8 +796,9 @@
               <span class="companion c-tr anim-bob" style="--pop-delay:.8s" aria-hidden="true"><svg><use href="#art-sparkle"/></svg></span>
               <span class="companion c-bl anim-bob" style="--pop-delay:.95s" aria-hidden="true"><svg><use href="#art-cloud"/></svg></span>
               <span class="companion c-br anim-hop" style="--pop-delay:1.1s" aria-hidden="true"><svg><use href="#art-ingot"/></svg></span>
-              <div class="big-char reveal reveal-delay" id="nextBig"><span id="nextChar"></span><span class="zhuyin" id="nextZhuyin"></span></div>
+              <div class="big-char reveal reveal-delay" id="nextBig"><span class="char-glyph" id="nextChar"></span><span class="zhuyin" id="nextZhuyin"></span></div>
             </div>
+            <p class="pron-line" id="nextPron"></p>
             <p class="nickname-line is-hidden" id="nextNickname"></p>
             <p class="gloss" id="nextGloss"></p>
             <div class="trait-line" id="nextTraits"></div>
@@ -802,7 +816,7 @@
         <p class="method-note">
           選字方式：今年與明年各有 100 個候選字，每個字都標有需求主題，選了主題就優先從對應字群挑選；兩組互不重複，
           所以兩個字保證不同。代表字用的是同義但較冷門的字，
-          不會從選項直接猜到；揭曉時附注音與白話字義，認識一個新字。
+          不會從選項直接猜到；揭曉時注音直式標在大字右側，並附羅馬拼音、英文字與白話字義，認識一個新字。
           今年的字參考各地年度代表字的真實光譜，可能帶一點沉重，
           但解釋一律以鼓勵與安慰為主；明年的字則全是溫馨與祝福。
           明年預測字是依你的期許配出的方向與祝福，不是命運的定論——
@@ -819,7 +833,7 @@
           <h2>打開聖經，<span class="accent">今年與明年</span>各有一節話</h2>
           <p class="lede">
             左頁是今年的金句，陪你回顧這一年；右頁是明年的金句，為來年祝福。
-            經文中文採中文和合本、英文採 King James Version，逐節核對原文，附出處與一句溫暖的白話說明。
+            經文中文採中文和合本、英文採 King James Version，逐節核對原文，附出處與一句帶著恩典與盼望的勸勉。
           </p>
           <div class="book-stage" id="bookStage">
             <button class="bible-book" id="bibleBookBtn" type="button" aria-label="打開聖經">
@@ -915,7 +929,7 @@
         <p class="bible-note">
           選句方式：今年與明年各有 30 節金句、兩池互不重複，每節都標有需求主題，依主題與你的答案傾向配出最貼近的一節。
           經文中文為中文和合本（現代標點，繁體）、英文為 King James Version，皆逐節核對原文與出處；
-          白話說明是本站自己的話，與經文原文清楚區隔。金句是陪伴與祝福，不是命運的定論。
+          勸勉是本站自己的牧養話語，與經文原文清楚區隔。金句是陪伴與祝福，不是命運的定論。
         </p>
       </section>
 
@@ -948,8 +962,8 @@
       var CATEGORIES = [
         {
           id: "resilience", name: "安穩有力",
-          now: [["挺","ㄊㄧㄥˇ","挺直腰桿、撐住不倒"],["憊","ㄅㄟˋ","疲憊到沒力氣，需要好好休息"],["倦","ㄐㄩㄢˋ","身心都倦了，想停下來喘口氣"],["韌","ㄖㄣˋ","柔軟卻不容易斷，越磨越有力量"],["煎","ㄐㄧㄢ","在難受裡慢慢煎熬，日子一點一點過去"],["礪","ㄌㄧˋ","像磨刀石，把自己磨得更利、更亮"],["挫","ㄘㄨㄛˋ","遇到挫折、跌了一跤"],["扛","ㄎㄤˊ","把重擔扛在肩上，一步一步走"],["淬","ㄘㄨㄟˋ","經過淬鍊，變得更堅強"],["仆","ㄆㄨˊ","跌倒了，但還會再站起來"]],
-          next: [["昂","ㄤˊ","抬起頭、精神抖擻"],["勁","ㄐㄧㄣˋ","有力氣、有幹勁"],["毅","ㄧˋ","有毅力，不輕易放棄"],["健","ㄐㄧㄢˋ","身體健康、強壯"],["奮","ㄈㄣˋ","振作起來，努力向前"],["登","ㄉㄥ","登上高處，看更遠的風景"],["捷","ㄐㄧㄝˊ","手腳靈活，好消息來到"],["壯","ㄓㄨㄤˋ","強壯有力，充滿能量"],["馳","ㄔˊ","奔馳向前，跑向想去的地方"],["騰","ㄊㄥˊ","騰空而起、飛躍上升"]],
+          now: [["挺","ㄊㄧㄥˇ","挺直腰桿、撐住不倒","tǐng","steadfast"],["憊","ㄅㄟˋ","疲憊到沒力氣，需要好好休息","bèi","weary"],["倦","ㄐㄩㄢˋ","身心都倦了，想停下來喘口氣","juàn","tired"],["韌","ㄖㄣˋ","柔軟卻不容易斷，越磨越有力量","rèn","resilient"],["煎","ㄐㄧㄢ","在難受裡慢慢煎熬，日子一點一點過去","jiān","enduring"],["礪","ㄌㄧˋ","像磨刀石，把自己磨得更利、更亮","lì","sharpening"],["挫","ㄘㄨㄛˋ","遇到挫折、跌了一跤","cuò","setback"],["扛","ㄎㄤˊ","把重擔扛在肩上，一步一步走","káng","shouldering"],["淬","ㄘㄨㄟˋ","經過淬鍊，變得更堅強","cuì","tempered"],["仆","ㄆㄨˊ","跌倒了，但還會再站起來","pú","fallen, rising again"]],
+          next: [["昂","ㄤˊ","抬起頭、精神抖擻","áng","uplifted"],["勁","ㄐㄧㄣˋ","有力氣、有幹勁","jìn","vigor"],["毅","ㄧˋ","有毅力，不輕易放棄","yì","perseverance"],["健","ㄐㄧㄢˋ","身體健康、強壯","jiàn","healthy"],["奮","ㄈㄣˋ","振作起來，努力向前","fèn","striving"],["登","ㄉㄥ","登上高處，看更遠的風景","dēng","ascending"],["捷","ㄐㄧㄝˊ","手腳靈活，好消息來到","jié","swift"],["壯","ㄓㄨㄤˋ","強壯有力，充滿能量","zhuàng","strong"],["馳","ㄔˊ","奔馳向前，跑向想去的地方","chí","galloping"],["騰","ㄊㄥˊ","騰空而起、飛躍上升","téng","soaring"]],
           nowText: "今年的你未必過得輕鬆，卻一天一天把日子接住了。「{ch}」說的正是{g}——那些咬牙走過的晚上、沒說出口的累，都算數。你比自己想的更有力氣，也請記得，休息不是退步，是讓力氣回來。",
           kidNow: "今年的你很努力，也很勇敢。「{ch}」是{g}。累了就休息，你已經做得很好了。",
           nowAction: "謝謝今年這麼努力的你，找一天好好休息，不用證明什麼。",
@@ -959,8 +973,8 @@
         },
         {
           id: "warmth", name: "溫暖",
-          now: [["訣","ㄐㄩㄝˊ","訣別——好好說再見，把祝福留下"],["睽","ㄎㄨㄟˊ","睽違已久，分開很久、好久不見"],["惦","ㄉㄧㄢˋ","惦記著某個人，把他放在心上"],["候","ㄏㄡˋ","守候等待，為相聚留一個位置"],["冀","ㄐㄧˋ","心裡盼望著，日子就有光"],["佇","ㄓㄨˋ","佇立等待，站在原地等一個人"],["絆","ㄅㄢˋ","彼此牽掛的羈絆，連結著人心"],["慰","ㄨㄟˋ","在低潮時安慰別人，也別忘了安慰自己"],["憐","ㄌㄧㄢˊ","憐惜心疼某個人，捨不得他受苦"],["眷","ㄐㄩㄢˋ","眷戀著捨不得離開的人事物"]],
-          next: [["煦","ㄒㄩˋ","像溫暖的陽光一樣，照顧身邊的人"],["暄","ㄒㄩㄢ","主動寒暄問候，讓人感到溫暖"],["睦","ㄇㄨˋ","和身邊的人和睦相處"],["諧","ㄒㄧㄝˊ","與人相處和諧、合得來"],["婉","ㄨㄢˇ","溫婉柔和地對待自己與他人"],["珍","ㄓㄣ","珍惜身邊的人事物，把他們當寶貝"],["侶","ㄌㄩˇ","找到一起走的夥伴，互相陪伴"],["隨","ㄙㄨㄟˊ","陪著重要的人一起走"],["馥","ㄈㄨˋ","讓生活充滿芬芳與溫馨"],["慈","ㄘˊ","慈愛溫柔地疼愛自己與他人"]],
+          now: [["訣","ㄐㄩㄝˊ","訣別——好好說再見，把祝福留下","jué","farewell"],["睽","ㄎㄨㄟˊ","睽違已久，分開很久、好久不見","kuí","long apart"],["惦","ㄉㄧㄢˋ","惦記著某個人，把他放在心上","diàn","remembering"],["候","ㄏㄡˋ","守候等待，為相聚留一個位置","hòu","waiting"],["冀","ㄐㄧˋ","心裡盼望著，日子就有光","jì","hoping"],["佇","ㄓㄨˋ","佇立等待，站在原地等一個人","zhù","waiting"],["絆","ㄅㄢˋ","彼此牽掛的羈絆，連結著人心","bàn","bond"],["慰","ㄨㄟˋ","在低潮時安慰別人，也別忘了安慰自己","wèi","comforting"],["憐","ㄌㄧㄢˊ","憐惜心疼某個人，捨不得他受苦","lián","compassion"],["眷","ㄐㄩㄢˋ","眷戀著捨不得離開的人事物","juàn","attached"]],
+          next: [["煦","ㄒㄩˋ","像溫暖的陽光一樣，照顧身邊的人","xù","warmth"],["暄","ㄒㄩㄢ","主動寒暄問候，讓人感到溫暖","xuān","greeting"],["睦","ㄇㄨˋ","和身邊的人和睦相處","mù","harmony"],["諧","ㄒㄧㄝˊ","與人相處和諧、合得來","xié","harmonious"],["婉","ㄨㄢˇ","溫婉柔和地對待自己與他人","wǎn","gentle"],["珍","ㄓㄣ","珍惜身邊的人事物，把他們當寶貝","zhēn","treasure"],["侶","ㄌㄩˇ","找到一起走的夥伴，互相陪伴","lǚ","companion"],["隨","ㄙㄨㄟˊ","陪著重要的人一起走","suí","accompanying"],["馥","ㄈㄨˋ","讓生活充滿芬芳與溫馨","fù","fragrant"],["慈","ㄘˊ","慈愛溫柔地疼愛自己與他人","cí","kindness"]],
           nowText: "今年的你，把很多心力放在人身上。「{ch}」是{g}。有些相聚、有些道別，都是因為你在乎——被你惦記的人，其實都感受得到。請把同樣的溫柔，也留一份給自己。",
           kidNow: "今年的你很關心身邊的人。「{ch}」是{g}。想念誰，就告訴他，你的心很溫暖。",
           nowAction: "想一想今年誰陪過你，傳一句謝謝給他，也謝謝自己。",
@@ -970,8 +984,8 @@
         },
         {
           id: "breakthrough", name: "轉變迎新",
-          now: [["遷","ㄑㄧㄢ","遷移到新的地方，展開新的階段"],["易","ㄧˋ","變易——換一個樣子，重新開始"],["旋","ㄒㄩㄢˊ","旋轉了一個彎，看見新的風景"],["迴","ㄏㄨㄟˊ","迴轉繞了一圈，回到新的起點"],["紊","ㄨㄣˋ","紊亂成一團，先照顧好自己就好"],["紛","ㄈㄣ","許多事紛紛一起來，忙得不可開交"],["惘","ㄨㄤˇ","惘然茫然，不知道方向在哪裡"],["渺","ㄇㄧㄠˇ","渺茫看不清遠方，卻還在往前走"],["訛","ㄜˊ","出了訛誤差錯，學會下次怎麼走"],["謬","ㄇㄧㄡˋ","弄錯了謬誤，也是一種學習"]],
-          next: [["啟","ㄑㄧˇ","開啟新的開始"],["展","ㄓㄢˇ","展開夢想、施展才華"],["翱","ㄠˊ","在天空翱翔"],["踴","ㄩㄥˇ","踴躍向前、跳向更高處"],["曦","ㄒㄧ","晨曦初現、充滿希望"],["韶","ㄕㄠˊ","韶光美好、春意盎然"],["旭","ㄒㄩˋ","旭日東升、朝氣蓬勃"],["旦","ㄉㄢˋ","清晨天亮、重新開始"],["芳","ㄈㄤ","芳香美好、花開滿園"],["曜","ㄧㄠˋ","光芒照耀、閃閃發亮"]],
+          now: [["遷","ㄑㄧㄢ","遷移到新的地方，展開新的階段","qiān","relocating"],["易","ㄧˋ","變易——換一個樣子，重新開始","yì","change"],["旋","ㄒㄩㄢˊ","旋轉了一個彎，看見新的風景","xuán","turning"],["迴","ㄏㄨㄟˊ","迴轉繞了一圈，回到新的起點","huí","returning"],["紊","ㄨㄣˇ","紊亂成一團，先照顧好自己就好","wěn","tangled"],["紛","ㄈㄣ","許多事紛紛一起來，忙得不可開交","fēn","a flurry"],["惘","ㄨㄤˇ","惘然茫然，不知道方向在哪裡","wǎng","lost"],["渺","ㄇㄧㄠˇ","渺茫看不清遠方，卻還在往前走","miǎo","hazy"],["訛","ㄜˊ","出了訛誤差錯，學會下次怎麼走","é","error"],["謬","ㄇㄧㄡˋ","弄錯了謬誤，也是一種學習","miù","mistake"]],
+          next: [["啟","ㄑㄧˇ","開啟新的開始","qǐ","beginning"],["展","ㄓㄢˇ","展開夢想、施展才華","zhǎn","unfolding"],["翱","ㄠˊ","在天空翱翔","áo","soaring"],["踴","ㄩㄥˇ","踴躍向前、跳向更高處","yǒng","leaping"],["曦","ㄒㄧ","晨曦初現、充滿希望","xī","dawn"],["韶","ㄕㄠˊ","韶光美好、春意盎然","sháo","spring light"],["旭","ㄒㄩˋ","旭日東升、朝氣蓬勃","xù","sunrise"],["旦","ㄉㄢˋ","清晨天亮、重新開始","dàn","daybreak"],["芳","ㄈㄤ","芳香美好、花開滿園","fāng","blossoming"],["曜","ㄧㄠˋ","光芒照耀、閃閃發亮","yào","radiance"]],
           nowText: "今年的變化沒有少過你。「{ch}」說的是{g}——你不是被推著走，你是在一次次調整裡，長出了新的自己。辛苦了，這些轉折都會成為明年的底氣。",
           kidNow: "今年有很多改變，你都勇敢面對了。「{ch}」是{g}。你比以前更厲害了。",
           nowAction: "回顧今年跨過的一個難關，把它寫下來，提醒自己做得到。",
@@ -981,8 +995,8 @@
         },
         {
           id: "calm", name: "安心",
-          now: [["悒","ㄧˋ","憂悒悶悶不樂，心裡需要被安慰"],["愁","ㄔㄡˊ","憂愁掛心，煩惱一件接一件"],["鬱","ㄩˋ","鬱悶沉重，心情像烏雲罩著"],["滯","ㄓˋ","停滯卡住，好像走不動了"],["愴","ㄔㄨㄤˋ","悲愴難過，心裡很痛"],["慟","ㄊㄨㄥˋ","悲慟傷心，眼淚停不下來"],["寂","ㄐㄧˋ","寂靜安靜，在吵鬧裡守住一片靜"],["寥","ㄌㄧㄠˊ","寂寥空空靜靜的，需要一點陪伴"],["澹","ㄉㄢˋ","澹泊淡然，不爭不搶"],["澄","ㄔㄥˊ","澄清沉澱，讓思緒變得清澈"]],
-          next: [["晏","ㄧㄢˋ","安穩平靜地過日子"],["妥","ㄊㄨㄛˇ","把事情安排妥當，安心放心"],["謐","ㄇㄧˋ","享受安安靜靜的時光"],["恬","ㄊㄧㄢˊ","恬靜舒服地過每一天"],["怡","ㄧˊ","怡然自得，心情愉快"],["舒","ㄕㄨ","把身心舒展開來，舒服自在"],["泰","ㄊㄞˋ","泰然面對起伏，安穩自在"],["朗","ㄌㄤˇ","心境開朗明亮"],["霽","ㄐㄧˋ","雨停天晴，心情放晴"],["悠","ㄧㄡ","悠閒慢慢地過日子"]],
+          now: [["悒","ㄧˋ","憂悒悶悶不樂，心裡需要被安慰","yì","melancholy"],["愁","ㄔㄡˊ","憂愁掛心，煩惱一件接一件","chóu","worry"],["鬱","ㄩˋ","鬱悶沉重，心情像烏雲罩著","yù","gloom"],["滯","ㄓˋ","停滯卡住，好像走不動了","zhì","stuck"],["愴","ㄔㄨㄤˋ","悲愴難過，心裡很痛","chuàng","grief"],["慟","ㄊㄨㄥˋ","悲慟傷心，眼淚停不下來","tòng","heartbroken"],["寂","ㄐㄧˋ","寂靜安靜，在吵鬧裡守住一片靜","jì","stillness"],["寥","ㄌㄧㄠˊ","寂寥空空靜靜的，需要一點陪伴","liáo","solitude"],["澹","ㄉㄢˋ","澹泊淡然，不爭不搶","dàn","quiet contentment"],["澄","ㄔㄥˊ","澄清沉澱，讓思緒變得清澈","chéng","clarity"]],
+          next: [["晏","ㄧㄢˋ","安穩平靜地過日子","yàn","peaceful"],["妥","ㄊㄨㄛˇ","把事情安排妥當，安心放心","tuǒ","settled"],["謐","ㄇㄧˋ","享受安安靜靜的時光","mì","tranquility"],["恬","ㄊㄧㄢˊ","恬靜舒服地過每一天","tián","calm"],["怡","ㄧˊ","怡然自得，心情愉快","yí","at ease"],["舒","ㄕㄨ","把身心舒展開來，舒服自在","shū","relaxed"],["泰","ㄊㄞˋ","泰然面對起伏，安穩自在","tài","composed"],["朗","ㄌㄤˇ","心境開朗明亮","lǎng","bright"],["霽","ㄐㄧˋ","雨停天晴，心情放晴","jì","clearing skies"],["悠","ㄧㄡ","悠閒慢慢地過日子","yōu","leisurely"]],
           nowText: "今年的你，心裡有過不少起伏。「{ch}」是{g}。願意停下來感受、照顧自己的你，已經在慢慢好起來了——這不是退縮，是知道什麼值得放在心上。",
           kidNow: "今年的你，心裡有時候會悶悶的。「{ch}」是{g}。難過的時候說出來，會舒服很多。",
           nowAction: "為今年留一個安靜的夜晚，什麼都不做，只是好好待著。",
@@ -992,8 +1006,8 @@
         },
         {
           id: "connection", name: "相伴",
-          now: [["佚","ㄧˋ","佚失遺失了重要的東西或人"],["墜","ㄓㄨㄟˋ","墜落掉下來，卻還會再爬起"],["逢","ㄈㄥˊ","相逢遇見，是難得的緣分"],["邂","ㄒㄧㄝˋ","邂逅偶然遇見對的人"],["梁","ㄌㄧㄤˊ","如橋梁連接兩邊的人心"],["蔭","ㄧㄣˋ","被庇蔭保護照顧著"],["偕","ㄒㄧㄝˊ","偕同一起走，風雨無懼"],["倚","ㄧˇ","倚靠彼此，互相扶持"],["攜","ㄒㄧㄟˊ","攜手牽手，一起向前走"],["契","ㄑㄧˋ","心意契合，結下深深的約定"]],
-          next: [["匯","ㄏㄨㄟˋ","大家匯聚在一起"],["凝","ㄋㄧㄥˊ","凝聚力量、團結一心"],["返","ㄈㄢˇ","回到心安的地方"],["棲","ㄑㄧ","找到可以棲息休息的地方"],["燭","ㄓㄨˊ","燭光溫暖、有人等你回家"],["炬","ㄐㄩˋ","火炬照亮前路"],["締","ㄉㄧˋ","結下好緣分"],["晤","ㄨˋ","與想見的人見面相聚"],["諾","ㄋㄨㄛˋ","約好就會做到、信守承諾"],["盟","ㄇㄥˊ","與夥伴約好一起努力"]],
+          now: [["佚","ㄧˋ","佚失遺失了重要的東西或人","yì","lost"],["墜","ㄓㄨㄟˋ","墜落掉下來，卻還會再爬起","zhuì","falling"],["逢","ㄈㄥˊ","相逢遇見，是難得的緣分","féng","meeting"],["邂","ㄒㄧㄝˋ","邂逅偶然遇見對的人","xiè","encounter"],["梁","ㄌㄧㄤˊ","如橋梁連接兩邊的人心","liáng","bridge"],["蔭","ㄧㄣˋ","被庇蔭保護照顧著","yìn","shelter"],["偕","ㄒㄧㄝˊ","偕同一起走，風雨無懼","xié","together"],["倚","ㄧˇ","倚靠彼此，互相扶持","yǐ","relying"],["攜","ㄒㄧㄟˊ","攜手牽手，一起向前走","xié","hand in hand"],["契","ㄑㄧˋ","心意契合，結下深深的約定","qì","bond"]],
+          next: [["匯","ㄏㄨㄟˋ","大家匯聚在一起","huì","gathering"],["凝","ㄋㄧㄥˊ","凝聚力量、團結一心","níng","uniting"],["返","ㄈㄢˇ","回到心安的地方","fǎn","homecoming"],["棲","ㄑㄧ","找到可以棲息休息的地方","qī","resting"],["燭","ㄓㄨˊ","燭光溫暖、有人等你回家","zhú","candlelight"],["炬","ㄐㄩˋ","火炬照亮前路","jù","torch"],["締","ㄉㄧˋ","結下好緣分","dì","bonding"],["晤","ㄨˋ","與想見的人見面相聚","wù","meeting"],["諾","ㄋㄨㄛˋ","約好就會做到、信守承諾","nuò","promise"],["盟","ㄇㄥˊ","與夥伴約好一起努力","méng","alliance"]],
           nowText: "回頭看今年，最珍貴的往往不是完成了什麼，而是和誰一起走過、又和誰好好道別。「{ch}」說的是{g}——謝謝那些陪你的人，也謝謝願意打開心的你。",
           kidNow: "今年最珍貴的，是陪你一起玩、一起長大的人。「{ch}」是{g}。要好好謝謝他們喔。",
           nowAction: "翻一翻今年的照片，挑一張和重要的人的合照存好。",
@@ -1003,8 +1017,8 @@
         },
         {
           id: "explore", name: "好奇",
-          now: [["覓","ㄇㄧˋ","尋覓找尋心中的答案"],["跋","ㄅㄚˊ","跋涉走很遠的路，見識世界"],["覽","ㄌㄢˇ","遊覽到處看看，打開眼界"],["聆","ㄌㄧㄥˊ","聆聽不同的聲音，仔細聽"],["研","ㄧㄢˊ","研究慢慢弄懂，充實自己"],["悟","ㄨˋ","領悟想通了道理"],["嶺","ㄌㄧㄥˇ","翻過山嶺，看見更遠的風景"],["途","ㄊㄨˊ","走在路途上，看自己的風景"],["詢","ㄒㄩㄣˊ","詢問問清楚，離答案更近"],["窺","ㄎㄨㄟ","窺見一點新的世界，充滿好奇"]],
-          next: [["矚","ㄓㄨˇ","望向遠方，看見更大的世界"],["辰","ㄔㄣˊ","像星辰一樣，在夜裡發光"],["斗","ㄉㄡˇ","像北斗星一樣，找到自己的方向"],["瀾","ㄌㄢˊ","心像海浪一樣，有起伏也有力量"],["汐","ㄒㄧˋ","像潮汐一樣，順著節奏來去"],["嵐","ㄌㄢˊ","走進山嵐，看見不一樣的風景"],["颯","ㄙㄚˋ","颯爽地迎著風向前走"],["訪","ㄈㄤˇ","拜訪想見的人與地方"],["遙","ㄧㄠˊ","走向更遠的地方"],["邃","ㄙㄨㄟˋ","把一件事鑽研得更深更透"]],
+          now: [["覓","ㄇㄧˋ","尋覓找尋心中的答案","mì","seeking"],["跋","ㄅㄚˊ","跋涉走很遠的路，見識世界","bá","journeying"],["覽","ㄌㄢˇ","遊覽到處看看，打開眼界","lǎn","exploring"],["聆","ㄌㄧㄥˊ","聆聽不同的聲音，仔細聽","líng","listening"],["研","ㄧㄢˊ","研究慢慢弄懂，充實自己","yán","studying"],["悟","ㄨˋ","領悟想通了道理","wù","insight"],["嶺","ㄌㄧㄥˇ","翻過山嶺，看見更遠的風景","lǐng","over the ridge"],["途","ㄊㄨˊ","走在路途上，看自己的風景","tú","journey"],["詢","ㄒㄩㄣˊ","詢問問清楚，離答案更近","xún","asking"],["窺","ㄎㄨㄟ","窺見一點新的世界，充滿好奇","kuī","glimpsing"]],
+          next: [["矚","ㄓㄨˇ","望向遠方，看見更大的世界","zhǔ","looking far"],["辰","ㄔㄣˊ","像星辰一樣，在夜裡發光","chén","stars"],["斗","ㄉㄡˇ","像北斗星一樣，找到自己的方向","dǒu","guiding star"],["瀾","ㄌㄢˊ","心像海浪一樣，有起伏也有力量","lán","waves"],["汐","ㄒㄧˋ","像潮汐一樣，順著節奏來去","xì","tide"],["嵐","ㄌㄢˊ","走進山嵐，看見不一樣的風景","lán","mountain mist"],["颯","ㄙㄚˋ","颯爽地迎著風向前走","sà","windswept"],["訪","ㄈㄤˇ","拜訪想見的人與地方","fǎng","visiting"],["遙","ㄧㄠˊ","走向更遠的地方","yáo","faraway"],["邃","ㄙㄨㄟˋ","把一件事鑽研得更深更透","suì","deepening"]],
           nowText: "今年的你，沒有停在原地。「{ch}」是{g}，每一次好奇、每一次嘗試，都在悄悄擴大你的世界。這份好奇心，是很珍貴的禮物。",
           kidNow: "今年的你很好奇，學到了很多新東西。「{ch}」是{g}。繼續問問題，你會越來越聰明。",
           nowAction: "記下今年最有收穫的一次嘗試，它會是明年的起點。",
@@ -1014,8 +1028,8 @@
         },
         {
           id: "order", name: "安頓規劃",
-          now: [["緒","ㄒㄩˋ","理出頭緒，把亂掉的事一條條分清"],["綱","ㄍㄤ","抓住綱領最重要的部分"],["籌","ㄔㄡˊ","籌備事先準備，給自己安全感"],["謀","ㄇㄡˊ","謀劃想辦法，把事情安排好"],["矩","ㄐㄩˇ","守規矩有秩序，讓日子安穩"],["轍","ㄔㄜˋ","走出自己的軌道，一步一步來"],["碌","ㄌㄨˋ","忙碌事情很多，別忘了休息"],["冗","ㄖㄨㄥˇ","事情冗雜又多又亂，需要整理"],["逐","ㄓㄨˊ","追逐目標，別弄丟自己"],["赴","ㄈㄨˋ","匆匆趕赴，已經很努力了"]],
-          next: [["遂","ㄙㄨㄟˋ","順遂如意、事情順利達成"],["暢","ㄔㄤˋ","順暢通達、沒有阻礙"],["盈","ㄧㄥˊ","豐盈滿滿、心願圓滿"],["阜","ㄈㄨˋ","物產豐盛、生活富足"],["饒","ㄖㄠˊ","豐饒富足、收穫滿滿"],["瑞","ㄖㄨㄟˋ","瑞氣吉祥、好兆頭連連"],["祥","ㄒㄧㄤˊ","吉祥平安、歲月靜好"],["滋","ㄗ","被溫柔滋養、慢慢長好"],["泉","ㄑㄩㄢˊ","如泉水源源不絕、充滿力量"],["築","ㄓㄨˊ","一磚一瓦築起想要的生活"]],
+          now: [["緒","ㄒㄩˋ","理出頭緒，把亂掉的事一條條分清","xù","untangling"],["綱","ㄍㄤ","抓住綱領最重要的部分","gāng","essentials"],["籌","ㄔㄡˊ","籌備事先準備，給自己安全感","chóu","preparing"],["謀","ㄇㄡˊ","謀劃想辦法，把事情安排好","móu","planning"],["矩","ㄐㄩˇ","守規矩有秩序，讓日子安穩","jǔ","orderliness"],["轍","ㄔㄜˋ","走出自己的軌道，一步一步來","chè","on track"],["碌","ㄌㄨˋ","忙碌事情很多，別忘了休息","lù","busy"],["冗","ㄖㄨㄥˇ","事情冗雜又多又亂，需要整理","rǒng","clutter"],["逐","ㄓㄨˊ","追逐目標，別弄丟自己","zhú","pursuing"],["赴","ㄈㄨˋ","匆匆趕赴，已經很努力了","fù","hurrying"]],
+          next: [["遂","ㄙㄨㄟˋ","順遂如意、事情順利達成","suì","as wished"],["暢","ㄔㄤˋ","順暢通達、沒有阻礙","chàng","smooth"],["盈","ㄧㄥˊ","豐盈滿滿、心願圓滿","yíng","fullness"],["阜","ㄈㄨˋ","物產豐盛、生活富足","fù","abundance"],["饒","ㄖㄠˊ","豐饒富足、收穫滿滿","ráo","plentiful"],["瑞","ㄖㄨㄟˋ","瑞氣吉祥、好兆頭連連","ruì","auspicious"],["祥","ㄒㄧㄤˊ","吉祥平安、歲月靜好","xiáng","good fortune"],["滋","ㄗ","被溫柔滋養、慢慢長好","zī","nourishing"],["泉","ㄑㄩㄢˊ","如泉水源源不絕、充滿力量","quán","spring"],["築","ㄓㄨˊ","一磚一瓦築起想要的生活","zhú","building"]],
           nowText: "今年的你，把生活一點一點安頓成喜歡的樣子。「{ch}」說的是{g}——那些被你理好、排好、撐住的日常，讓日子有了安穩的形狀。忙碌的你，值得被好好肯定。",
           kidNow: "今年的你把事情安排得很好。「{ch}」是{g}。你做事很有條理，很棒。",
           nowAction: "謝謝今年把日子過得井井有條的你，今晚早點休息。",
@@ -1025,8 +1039,8 @@
         },
         {
           id: "joy", name: "喜悅",
-          now: [["禧","ㄒㄧˇ","福禧吉祥，有值得慶祝的喜事"],["賀","ㄏㄜˋ","祝賀慶祝好事發生"],["欣","ㄒㄧㄣ","欣喜開心，欣然接受生活"],["芬","ㄈㄣ","芬芳香香的，生活有滋味"],["酣","ㄏㄢ","酣暢盡興，開心地投入"],["揚","ㄧㄤˊ","神采飛揚，開心有精神"],["愜","ㄑㄧㄝˋ","愜意舒服，心裡很滿意"],["妍","ㄧㄢˊ","美好妍麗，看見生活的小美好"],["隆","ㄌㄨㄥˊ","興隆昌盛，越來越好"],["甘","ㄍㄢ","甘甜甜甜的，嚐到努力的滋味"]],
-          next: [["悅","ㄩㄝˋ","開心喜悅地過日子"],["祐","ㄧㄡˋ","被好好守護與保佑"],["祉","ㄓˇ","迎來幸福安好的生活"],["暉","ㄏㄨㄟ","成為溫暖的光，照亮自己與他人"],["莞","ㄨㄢˇ","常常莞爾一笑"],["粲","ㄘㄢˋ","笑得燦爛開懷"],["絢","ㄒㄩㄢˋ","讓生活色彩絢爛"],["斑","ㄅㄢ","看見色彩斑斕的美好"],["萃","ㄘㄨㄟˋ","把最好的部分聚在一起發光"],["熾","ㄔˋ","熱情熾熱地投入喜歡的事"]],
+          now: [["禧","ㄒㄧˇ","福禧吉祥，有值得慶祝的喜事","xǐ","celebration"],["賀","ㄏㄜˋ","祝賀慶祝好事發生","hè","congratulating"],["欣","ㄒㄧㄣ","欣喜開心，欣然接受生活","xīn","delight"],["芬","ㄈㄣ","芬芳香香的，生活有滋味","fēn","fragrance"],["酣","ㄏㄢ","酣暢盡興，開心地投入","hān","in full swing"],["揚","ㄧㄤˊ","神采飛揚，開心有精神","yáng","spirited"],["愜","ㄑㄧㄝˋ","愜意舒服，心裡很滿意","qiè","contentment"],["妍","ㄧㄢˊ","美好妍麗，看見生活的小美好","yán","beauty"],["隆","ㄌㄨㄥˊ","興隆昌盛，越來越好","lóng","flourishing"],["甘","ㄍㄢ","甘甜甜甜的，嚐到努力的滋味","gān","sweetness"]],
+          next: [["悅","ㄩㄝˋ","開心喜悅地過日子","yuè","joy"],["祐","ㄧㄡˋ","被好好守護與保佑","yòu","protected"],["祉","ㄓˇ","迎來幸福安好的生活","zhǐ","well-being"],["暉","ㄏㄨㄟ","成為溫暖的光，照亮自己與他人","huī","sunlight"],["莞","ㄨㄢˇ","常常莞爾一笑","wǎn","smiling"],["粲","ㄘㄢˋ","笑得燦爛開懷","càn","beaming"],["絢","ㄒㄩㄢˋ","讓生活色彩絢爛","xuàn","brilliant"],["斑","ㄅㄢ","看見色彩斑斕的美好","bān","many colors"],["萃","ㄘㄨㄟˋ","把最好的部分聚在一起發光","cuì","essence"],["熾","ㄔˋ","熱情熾熱地投入喜歡的事","chì","passion"]],
           nowText: "今年的你，心裡留下了不少光。「{ch}」是{g}，這些快樂不是理所當然，是你用心生活換來的。願這份喜悅，陪你走得更遠。",
           kidNow: "今年的你有很多開心的時刻。「{ch}」是{g}。把快樂記在心裡，明年也會很開心。",
           nowAction: "把今年最開心的一件事告訴一個人，讓快樂再發生一次。",
@@ -1036,8 +1050,8 @@
         },
         {
           id: "release", name: "放下",
-          now: [["捨","ㄕㄜˇ","捨得放手，騰出空間"],["釋","ㄕˋ","釋懷把心裡的結慢慢放開"],["卸","ㄒㄧㄝˋ","卸下重擔，輕鬆一點"],["逸","ㄧˋ","安逸輕鬆，給自己喘口氣"],["徜","ㄔㄤˊ","徜徉慢慢走、慢慢看風景"],["任","ㄖㄣˋ","任由順其自然，不強求"],["創","ㄔㄨㄤ","創傷受過的傷，正在慢慢結痂"],["泣","ㄑㄧˋ","哭泣流淚，心在好好感受"],["楚","ㄔㄨˇ","痛楚心裡的痛，痛過更懂疼惜自己"],["忘","ㄨㄤˋ","慢慢忘記放下過去，向前看"]],
-          next: [["蕊","ㄖㄨㄟˇ","如花蕊在自己的季節綻放"],["泊","ㄅㄛˊ","停泊靠岸、好好休息"],["港","ㄍㄤˇ","找到避風的港灣"],["塔","ㄊㄚˇ","如燈塔指引方向"],["飄","ㄆㄧㄠ","輕輕飄浮、不被綁住"],["游","ㄧㄡˊ","悠遊自在、順著心走"],["闊","ㄎㄨㄛˋ","心變寬闊、容得下起伏"],["岸","ㄢˋ","走過風浪、抵達彼岸"],["透","ㄊㄡˋ","想通了、心就透亮"],["巢","ㄔㄠˊ","築一個溫暖的巢、安心回家"]],
+          now: [["捨","ㄕㄜˇ","捨得放手，騰出空間","shě","letting go"],["釋","ㄕˋ","釋懷把心裡的結慢慢放開","shì","releasing"],["卸","ㄒㄧㄝˋ","卸下重擔，輕鬆一點","xiè","unburdening"],["逸","ㄧˋ","安逸輕鬆，給自己喘口氣","yì","ease"],["徜","ㄔㄤˊ","徜徉慢慢走、慢慢看風景","cháng","strolling"],["任","ㄖㄣˋ","任由順其自然，不強求","rèn","letting be"],["創","ㄔㄨㄤ","創傷受過的傷，正在慢慢結痂","chuāng","wound"],["泣","ㄑㄧˋ","哭泣流淚，心在好好感受","qì","weeping"],["楚","ㄔㄨˇ","痛楚心裡的痛，痛過更懂疼惜自己","chǔ","pain"],["忘","ㄨㄤˋ","慢慢忘記放下過去，向前看","wàng","forgetting"]],
+          next: [["蕊","ㄖㄨㄟˇ","如花蕊在自己的季節綻放","ruǐ","in bloom"],["泊","ㄅㄛˊ","停泊靠岸、好好休息","bó","anchored"],["港","ㄍㄤˇ","找到避風的港灣","gǎng","harbor"],["塔","ㄊㄚˇ","如燈塔指引方向","tǎ","lighthouse"],["飄","ㄆㄧㄠ","輕輕飄浮、不被綁住","piāo","drifting"],["游","ㄧㄡˊ","悠遊自在、順著心走","yóu","roaming free"],["闊","ㄎㄨㄛˋ","心變寬闊、容得下起伏","kuò","open-hearted"],["岸","ㄢˋ","走過風浪、抵達彼岸","àn","the far shore"],["透","ㄊㄡˋ","想通了、心就透亮","tòu","clear-hearted"],["巢","ㄔㄠˊ","築一個溫暖的巢、安心回家","cháo","nest"]],
           nowText: "今年的你，練習了放手，也走過一些不容易的時刻。「{ch}」說的是{g}，這需要很大的勇氣。放下不是失去，而是把手空出來，迎接更適合你的東西。",
           kidNow: "今年的你學會了放下不開心的事。「{ch}」是{g}。你很勇敢，心會越來越輕鬆。",
           nowAction: "對今年放下的那件事，輕輕說一聲謝謝，然後向前看。",
@@ -1047,8 +1061,8 @@
         },
         {
           id: "create", name: "創造",
-          now: [["耕","ㄍㄥ","默默耕耘，不問收穫"],["播","ㄅㄛˋ","播種種下希望的種子"],["鑄","ㄓㄨˋ","鑄造打造想要的生活"],["織","ㄓ","編織把日子織成美好的圖案"],["撰","ㄓㄨㄢˋ","撰寫寫下屬於你的故事"],["繪","ㄏㄨㄟˋ","描繪為生活添上色彩"],["培","ㄆㄟˊ","培養耐心與實力，慢慢養成"],["芽","ㄧㄚˊ","新芽冒出，充滿生機"],["穫","ㄏㄨㄛˋ","收穫努力的果實"],["苗","ㄇㄧㄠˊ","幼苗慢慢長大，未來可期"]],
-          next: [["寐","ㄇㄟˋ","把夢裡想的事，慢慢做成真的"],["幻","ㄏㄨㄢˋ","保有夢幻的想像力"],["詠","ㄩㄥˇ","吟詠生活，唱出心中的歌"],["吟","ㄧㄣˊ","輕輕吟唱，享受創作"],["匠","ㄐㄧㄤˋ","像工匠一樣用心做出好東西"],["翩","ㄆㄧㄢ","翩翩起舞，跳出自己的節奏"],["璨","ㄘㄢˋ","璀璨閃耀，綻放光芒"],["瑩","ㄧㄥˊ","晶瑩溫潤，自有光華"],["璞","ㄆㄨˊ","如璞玉慢慢雕琢，越來越珍貴"],["琢","ㄓㄨㄛˊ","慢慢雕琢自己，磨出光芒"]],
+          now: [["耕","ㄍㄥ","默默耕耘，不問收穫","gēng","cultivating"],["播","ㄅㄛˋ","播種種下希望的種子","bò","sowing"],["鑄","ㄓㄨˋ","鑄造打造想要的生活","zhù","forging"],["織","ㄓ","編織把日子織成美好的圖案","zhī","weaving"],["撰","ㄓㄨㄢˋ","撰寫寫下屬於你的故事","zhuàn","writing"],["繪","ㄏㄨㄟˋ","描繪為生活添上色彩","huì","depicting"],["培","ㄆㄟˊ","培養耐心與實力，慢慢養成","péi","nurturing"],["芽","ㄧㄚˊ","新芽冒出，充滿生機","yá","sprout"],["穫","ㄏㄨㄛˋ","收穫努力的果實","huò","harvest"],["苗","ㄇㄧㄠˊ","幼苗慢慢長大，未來可期","miáo","seedling"]],
+          next: [["寐","ㄇㄟˋ","把夢裡想的事，慢慢做成真的","mèi","dreaming"],["幻","ㄏㄨㄢˋ","保有夢幻的想像力","huàn","imagination"],["詠","ㄩㄥˇ","吟詠生活，唱出心中的歌","yǒng","singing"],["吟","ㄧㄣˊ","輕輕吟唱，享受創作","yín","humming"],["匠","ㄐㄧㄤˋ","像工匠一樣用心做出好東西","jiàng","craftsmanship"],["翩","ㄆㄧㄢ","翩翩起舞，跳出自己的節奏","piān","fluttering"],["璨","ㄘㄢˋ","璀璨閃耀，綻放光芒","càn","brilliance"],["瑩","ㄧㄥˊ","晶瑩溫潤，自有光華","yíng","luminous"],["璞","ㄆㄨˊ","如璞玉慢慢雕琢，越來越珍貴","pú","raw jade"],["琢","ㄓㄨㄛˊ","慢慢雕琢自己，磨出光芒","zhuó","polishing"]],
           nowText: "今年的你，把心力投進了長期的事。「{ch}」是{g}，成果或許還沒完全顯現，但根已經扎下去了。時間會站在認真的人這邊。",
           kidNow: "今年的你很認真做自己喜歡的事。「{ch}」是{g}。慢慢來，你會越來越厲害。",
           nowAction: "看看今年累積的進度，哪怕只有一點點，都值得肯定。",
@@ -1058,12 +1072,12 @@
         }
       ];
 
-      /* 字庫自我檢查：今年 100 字、明年 100 字、互不重複 */
+      /* 字庫自我檢查：今年 100 字、明年 100 字、互不重複，每字皆有注音／字義／拼音／英文字 */
       (function validatePool() {
         var nowSet = {}, nextSet = {}, nowCount = 0, nextCount = 0, dup = [];
         CATEGORIES.forEach(function (c) {
-          c.now.forEach(function (e) { nowCount++; if (nowSet[e[0]] || nextSet[e[0]] || !e[1] || !e[2]) dup.push(e[0]); nowSet[e[0]] = 1; });
-          c.next.forEach(function (e) { nextCount++; if (nowSet[e[0]] || nextSet[e[0]] || !e[1] || !e[2]) dup.push(e[0]); nextSet[e[0]] = 1; });
+          c.now.forEach(function (e) { nowCount++; if (nowSet[e[0]] || nextSet[e[0]] || !e[1] || !e[2] || !e[3] || !e[4]) dup.push(e[0]); nowSet[e[0]] = 1; });
+          c.next.forEach(function (e) { nextCount++; if (nowSet[e[0]] || nextSet[e[0]] || !e[1] || !e[2] || !e[3] || !e[4]) dup.push(e[0]); nextSet[e[0]] = 1; });
         });
         if (nowCount !== 100 || nextCount !== 100 || dup.length) {
           console.warn("字庫檢查未通過", nowCount, nextCount, dup);
@@ -1886,6 +1900,11 @@
           return '<span class="zy">' + sym + toneHtml + "</span>";
         }).join("");
       }
+      /* 拼音（羅馬拼音）＋英文字，顯示在大字下方小字 */
+      function pronHTML(result) {
+        return '拼音 <span class="pron-pinyin">' + result.pinyin + '</span>' +
+          '　・　英文 <span class="pron-en">' + result.en + "</span>";
+      }
       function feedbackText(result, part) {
         var cat = result.category;
         var tpl = part === "now"
@@ -2015,7 +2034,9 @@
           scores: scores,
           char: entry[0],
           zhuyin: entry[1],
-          gloss: entry[2]
+          gloss: entry[2],
+          pinyin: entry[3],
+          en: entry[4]
         };
       }
 
@@ -2125,8 +2146,8 @@
       }
 
       function clearRevealedText() {
-        ["resultSub", "nowYearLabel", "nowChar", "nowGloss", "nowFeedback", "nowSecond", "nowAction", "nowNickname",
-         "nextYearLabel", "nextChar", "nextGloss", "nextFeedback", "nextSecond", "nextAction", "nextNickname",
+        ["resultSub", "nowYearLabel", "nowChar", "nowPron", "nowGloss", "nowFeedback", "nowSecond", "nowAction", "nowNickname",
+         "nextYearLabel", "nextChar", "nextPron", "nextGloss", "nextFeedback", "nextSecond", "nextAction", "nextNickname",
          "mascotCaption"].forEach(function (id) {
           el(id).textContent = "";
         });
@@ -2160,18 +2181,18 @@
           el("resultTitle").textContent = themePrefix() + "今年與明年，你的兩個字";
           el("resultSub").textContent =
             (nickname ? nickname + "，" : "") + ageLabel() + "・" +
-            thisYear + " 年的你由「" + now.char + "」（" + now.zhuyin + "）作結，" +
-            nextYear + " 年則由「" + next.char + "」（" + next.zhuyin + "）領路。";
+            thisYear + " 年的你由「" + now.char + "」（" + now.zhuyin + "，" + now.pinyin + " · " + now.en + "）作結，" +
+            nextYear + " 年則由「" + next.char + "」（" + next.zhuyin + "，" + next.pinyin + " · " + next.en + "）領路。";
         } else if (now) {
           el("resultTitle").textContent = themePrefix() + "今年，你的一字";
           el("resultSub").textContent =
             (nickname ? nickname + "，" : "") + ageLabel() + "・" +
-            thisYear + " 年的你，由「" + now.char + "」（" + now.zhuyin + "）作結。想看看明年嗎？接著測明年預測字吧。";
+            thisYear + " 年的你，由「" + now.char + "」（" + now.zhuyin + "，" + now.pinyin + " · " + now.en + "）作結。想看看明年嗎？接著測明年預測字吧。";
         } else {
           el("resultTitle").textContent = themePrefix() + "明年，你的一字";
           el("resultSub").textContent =
             (nickname ? nickname + "，" : "") + ageLabel() + "・" +
-            nextYear + " 年，由「" + next.char + "」（" + next.zhuyin + "）為你領路。想回顧今年嗎？接著測今年代表字吧。";
+            nextYear + " 年，由「" + next.char + "」（" + next.zhuyin + "，" + next.pinyin + " · " + next.en + "）為你領路。想回顧今年嗎？接著測今年代表字吧。";
         }
 
         el("nowCard").classList.toggle("is-hidden", !now);
@@ -2183,9 +2204,10 @@
           el("nowChar").textContent = now.char;
           el("nowZhuyin").innerHTML = zhuyinHTML(now.zhuyin);
           el("nowZhuyin").setAttribute("aria-label", "注音 " + now.zhuyin);
+          el("nowPron").innerHTML = pronHTML(now);
           el("nowNickname").textContent = nickname ? nickname + "的" + themePrefix() + "今年代表字" : "";
           el("nowNickname").classList.toggle("is-hidden", !nickname);
-          el("nowGloss").textContent = "「" + now.char + "」（" + now.zhuyin + "）——" + now.gloss;
+          el("nowGloss").textContent = now.gloss;
           el("nowTraits").innerHTML = traitChips(now);
           el("nowFeedback").textContent = feedbackText(now, "now");
           el("nowSecond").textContent = now.scores[now.second.id] > 0
@@ -2198,9 +2220,10 @@
           el("nextChar").textContent = next.char;
           el("nextZhuyin").innerHTML = zhuyinHTML(next.zhuyin);
           el("nextZhuyin").setAttribute("aria-label", "注音 " + next.zhuyin);
+          el("nextPron").innerHTML = pronHTML(next);
           el("nextNickname").textContent = nickname ? nickname + "的" + themePrefix() + "明年預測字" : "";
           el("nextNickname").classList.toggle("is-hidden", !nickname);
-          el("nextGloss").textContent = "「" + next.char + "」（" + next.zhuyin + "）——" + next.gloss;
+          el("nextGloss").textContent = next.gloss;
           el("nextTraits").innerHTML = traitChips(next);
           el("nextFeedback").textContent = feedbackText(next, "next");
           el("nextSecond").textContent = next.scores[next.second.id] > 0
@@ -2236,12 +2259,12 @@
         var lines = ["【" + (nickname ? nickname + "的" : "我的") + themePrefix() + "代表字】", "年齡層：" + ageLabel() + "｜需求主題：" + themeLabel()];
         if (mascot) lines.push("Q 萌夥伴：" + mascot.label);
         if (now) {
-          lines.push(thisYear + " 年" + themePrefix() + "今年代表字：「" + now.char + "」（" + now.zhuyin + "）——" + now.gloss);
+          lines.push(thisYear + " 年" + themePrefix() + "今年代表字：「" + now.char + "」（注音 " + now.zhuyin + "｜拼音 " + now.pinyin + "｜英文 " + now.en + "）——" + now.gloss);
           lines.push(feedbackText(now, "now"));
         }
         if (now && next) lines.push("");
         if (next) {
-          lines.push(nextYear + " 年" + themePrefix() + "明年預測字：「" + next.char + "」（" + next.zhuyin + "）——" + next.gloss);
+          lines.push(nextYear + " 年" + themePrefix() + "明年預測字：「" + next.char + "」（注音 " + next.zhuyin + "｜拼音 " + next.pinyin + "｜英文 " + next.en + "）——" + next.gloss);
           lines.push(feedbackText(next, "next"));
           lines.push("明年小行動：" + next.category.nextAction);
         }
@@ -2448,20 +2471,22 @@
             ctx.font = "700 " + (kind.length > 12 ? 30 : 36) + "px " + roundFont;
             ctx.fillText(year + " 年・" + kind, cx, y + 76);
 
-            var charSize = ph > 520 ? 330 : 290;
+            var charSize = ph > 520 ? 320 : 285;
             ctx.fillStyle = "#5a3d2e";
             ctx.font = "700 " + charSize + "px " + roundBig;
             ctx.textBaseline = "middle";
-            ctx.fillText(result.char, cx - 34, cy - 36);
+            /* 大字略左移，注音直式緊貼在大字右側（像字典標音） */
+            ctx.fillText(result.char, cx - 42, cy - 64);
             ctx.textBaseline = "alphabetic";
-            drawZhuyinCanvas(ctx, result.zhuyin, cx + charSize * 0.62, cy - 36, 54, "#a85a2a");
+            drawZhuyinCanvas(ctx, result.zhuyin, cx - 42 + charSize * 0.56, cy - 64,
+              isElementary() ? 74 : 58, "#a85a2a");
 
             ctx.fillStyle = accent;
-            ctx.font = "700 40px " + roundFont;
-            ctx.fillText("「" + result.char + "」（" + result.zhuyin + "）", cx, y + ph - 128);
+            ctx.font = "700 42px " + roundFont;
+            ctx.fillText(result.pinyin + "　·　" + result.en, cx, y + ph - 132);
             ctx.fillStyle = "#6d4c3d";
             ctx.font = "600 34px " + roundFont;
-            wrapText(ctx, result.gloss, cx, y + ph - 76, pw - 110, 42);
+            wrapText(ctx, result.gloss, cx, y + ph - 80, pw - 110, 42);
 
             /* 印章 */
             ctx.save();
@@ -2582,96 +2607,96 @@
          經文核對：中文逐節核對 BibleGateway「中文和合本（現代標點，繁體）」
          （CUVMPT）原文；英文逐節核對 King James Version 原文
          （BibleGateway KJV 與 bible-api.com KJV 公有領域文本交叉核對）。
-         中文、英文、出處三者對應同一節；白話說明（note / kid）是本站自己的話，
+         中文、英文、出處三者對應同一節；勸勉（note / kid）是本站自己的牧養話語，帶基督教用語，
          與經文原文清楚區隔。今年 30 節、明年 30 節，兩池互不重複。
          ============================================================ */
       var BIBLE_THEMES = {
         now: [
-          { id: "comfort", name: "安慰陪伴", word: "安慰", zhuyin: "ㄢ ㄨㄟˋ", verses: [
-            { zhRef: "詩篇 23:4", enRef: "Psalms 23:4", zh: "我雖然行過死蔭的幽谷，也不怕遭害，因為你與我同在，你的杖、你的竿都安慰我。", en: "Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me.", note: "今年就算走過最暗的那一段路，你也不是一個人走的——陪伴一直都在。", kid: "今年有難過的時候也沒關係，神一直陪著你，你不用害怕。" },
-            { zhRef: "以賽亞書 41:10", enRef: "Isaiah 41:10", zh: "你不要害怕，因為我與你同在；不要驚惶，因為我是你的神。我必堅固你，我必幫助你，我必用我公義的右手扶持你。", en: "Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.", note: "害怕的時候，先不用急著堅強；有一隻手正扶著你，陪你把今年走完。", kid: "不要害怕，神會牽著你的手，幫助你、扶著你。" },
-            { zhRef: "馬太福音 11:28", enRef: "Matthew 11:28", zh: "凡勞苦擔重擔的人，可以到我這裡來，我就使你們得安息。", en: "Come unto me, all ye that labour and are heavy laden, and I will give you rest.", note: "今年扛了很多吧？這句話邀請你先把重擔放下，好好休息一下。", kid: "你累了嗎？可以先休息，神會讓你安心睡個好覺。" },
-            { zhRef: "詩篇 34:18", enRef: "Psalms 34:18", zh: "耶和華靠近傷心的人，拯救靈性痛悔的人。", en: "The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.", note: "心碎的時候，神不是離你最遠，而是靠你最近。", kid: "你傷心的時候，神就坐在你旁邊陪你。" },
-            { zhRef: "詩篇 147:3", enRef: "Psalms 147:3", zh: "他醫好傷心的人，裹好他們的傷處。", en: "He healeth the broken in heart, and bindeth up their wounds.", note: "今年受的傷，會被一點一點裹好；療癒不用趕，慢慢來就好。", kid: "心裡的傷口會慢慢好起來，神會輕輕幫你包紮。" }
+          { id: "comfort", name: "安慰陪伴", word: "安慰", pinyin: "ānwèi", en: "comfort", zhuyin: "ㄢ ㄨㄟˋ", verses: [
+            { zhRef: "詩篇 23:4", enRef: "Psalms 23:4", zh: "我雖然行過死蔭的幽谷，也不怕遭害，因為你與我同在，你的杖、你的竿都安慰我。", en: "Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me.", note: "今年就算走過死蔭的幽谷，主也與你同在；願祂的杖、祂的竿安慰你，保守你一步一步走出來。阿們。", kid: "耶穌愛你，今年難過的時候，神一直陪著你，你不用害怕。" },
+            { zhRef: "以賽亞書 41:10", enRef: "Isaiah 41:10", zh: "你不要害怕，因為我與你同在；不要驚惶，因為我是你的神。我必堅固你，我必幫助你，我必用我公義的右手扶持你。", en: "Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.", note: "害怕的時候先不用急著堅強；天父的右手正扶持你，祂的恩典夠你把今年走完。", kid: "不要害怕，神牽著你的手，祂會幫助你、扶著你。" },
+            { zhRef: "馬太福音 11:28", enRef: "Matthew 11:28", zh: "凡勞苦擔重擔的人，可以到我這裡來，我就使你們得安息。", en: "Come unto me, all ye that labour and are heavy laden, and I will give you rest.", note: "今年扛了很多吧？主耶穌邀請你到祂面前，把重擔卸下，在祂的平安裡得安息。", kid: "你累了嗎？耶穌愛你，祂會讓你安心休息、睡個好覺。" },
+            { zhRef: "詩篇 34:18", enRef: "Psalms 34:18", zh: "耶和華靠近傷心的人，拯救靈性痛悔的人。", en: "The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.", note: "心碎的時候，主不是離你最遠，而是靠近你；願祂的愛醫治你，保守你的心。", kid: "你傷心的時候，神就坐在你旁邊陪你，耶穌愛你。" },
+            { zhRef: "詩篇 147:3", enRef: "Psalms 147:3", zh: "他醫好傷心的人，裹好他們的傷處。", en: "He healeth the broken in heart, and bindeth up their wounds.", note: "今年受的傷，主會一點一點裹好；把眼淚交在禱告裡，祂的醫治不趕時間。", kid: "心裡的傷口會慢慢好起來，神會輕輕幫你包紮。" }
           ]},
-          { id: "strength", name: "扶持力量", word: "力量", zhuyin: "ㄌㄧˋ ㄌㄧㄤˋ", verses: [
-            { zhRef: "以賽亞書 40:31", enRef: "Isaiah 40:31", zh: "但那等候耶和華的，必重新得力。他們必如鷹展翅上騰，他們奔跑卻不困倦，行走卻不疲乏。", en: "But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.", note: "等候不是空等；今年的等待，正在為你重新充電。", kid: "等一等、休息一下，你會像老鷹一樣又有力氣飛起來。" },
-            { zhRef: "腓立比書 4:13", enRef: "Philippians 4:13", zh: "我靠著那加給我力量的，凡事都能做。", en: "I can do all things through Christ which strengtheneth me.", note: "今年你做到的那些事，背後有一份力量在托著你——明年也會。", kid: "有神給你力量，你可以做到很多事。" },
-            { zhRef: "詩篇 46:10", enRef: "Psalms 46:10", zh: "你們要休息，要知道我是神！我必在外邦中被尊崇，在遍地上也被尊崇。", en: "Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth.", note: "不用一直撐著；停下來休息，也是今年很重要的一課。", kid: "先安靜下來休息一下，神會照顧你。" },
-            { zhRef: "哥林多後書 12:9", enRef: "2 Corinthians 12:9", zh: "他對我說：「我的恩典夠你用的，因為我的能力是在人的軟弱上顯得完全。」所以，我更喜歡誇自己的軟弱，好叫基督的能力覆庇我。", en: "And he said unto me, My grace is sufficient for thee: for my strength is made perfect in weakness. Most gladly therefore will I rather glory in my infirmities, that the power of Christ may rest upon me.", note: "軟弱不是你的缺陷；今年的恩典，剛剛好夠你用。", kid: "你不用很厲害也沒關係，神的愛夠你用。" },
-            { zhRef: "詩篇 28:7", enRef: "Psalms 28:7", zh: "耶和華是我的力量，是我的盾牌，我心裡倚靠他，就得幫助。所以我心中歡樂，我必用詩歌頌讚他。", en: "The LORD is my strength and my shield; my heart trusted in him, and I am helped: therefore my heart greatly rejoiceth; and with my song will I praise him.", note: "回頭看，今年每一次得幫助，都值得在心裡唱一首小小的歌。", kid: "神保護你、幫助你，你可以開心唱歌謝謝祂。" }
+          { id: "strength", name: "扶持力量", word: "力量", pinyin: "lìliàng", en: "strength", zhuyin: "ㄌㄧˋ ㄌㄧㄤˋ", verses: [
+            { zhRef: "以賽亞書 40:31", enRef: "Isaiah 40:31", zh: "但那等候耶和華的，必重新得力。他們必如鷹展翅上騰，他們奔跑卻不困倦，行走卻不疲乏。", en: "But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.", note: "等候主不是空等；今年的等待裡，神正在為你重新得力，盼望不會落空。", kid: "等一等、休息一下，神給你力量，你會像老鷹一樣飛起來。" },
+            { zhRef: "腓立比書 4:13", enRef: "Philippians 4:13", zh: "我靠著那加給我力量的，凡事都能做。", en: "I can do all things through Christ which strengtheneth me.", note: "今年你做到的那些事，背後有基督加給你的力量；明年也靠主的恩典，凡事都能做。", kid: "有神給你力量，你可以做到很多事，耶穌陪你一起。" },
+            { zhRef: "詩篇 46:10", enRef: "Psalms 46:10", zh: "你們要休息，要知道我是神！我必在外邦中被尊崇，在遍地上也被尊崇。", en: "Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth.", note: "不用一直撐著；安靜下來禱告，知道祂是神，願主的平安充滿你的心。", kid: "先安靜下來休息，神會照顧你，祂很愛你。" },
+            { zhRef: "哥林多後書 12:9", enRef: "2 Corinthians 12:9", zh: "他對我說：「我的恩典夠你用的，因為我的能力是在人的軟弱上顯得完全。」所以，我更喜歡誇自己的軟弱，好叫基督的能力覆庇我。", en: "And he said unto me, My grace is sufficient for thee: for my strength is made perfect in weakness. Most gladly therefore will I rather glory in my infirmities, that the power of Christ may rest upon me.", note: "軟弱不是你的缺陷；主的恩典夠你用，基督的能力正覆庇今年的你。", kid: "你不用很厲害也沒關係，神的恩典和愛夠你用。" },
+            { zhRef: "詩篇 28:7", enRef: "Psalms 28:7", zh: "耶和華是我的力量，是我的盾牌，我心裡倚靠他，就得幫助。所以我心中歡樂，我必用詩歌頌讚他。", en: "The LORD is my strength and my shield; my heart trusted in him, and I am helped: therefore my heart greatly rejoiceth; and with my song will I praise him.", note: "回頭看，今年每一次蒙主幫助，都值得獻上感恩，在心裡唱一首讚美詩。", kid: "神保護你、幫助你，我們一起唱歌謝謝祂。" }
           ]},
-          { id: "hope", name: "盼望等待", word: "盼望", zhuyin: "ㄆㄢˋ ㄨㄤˋ", verses: [
-            { zhRef: "耶利米書 29:11", enRef: "Jeremiah 29:11", zh: "耶和華說：我知道我向你們所懷的意念是賜平安的意念，不是降災禍的意念，要叫你們末後有指望。", en: "For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.", note: "今年看不懂的安排，不代表結局不好；故事還沒寫完，末後有指望。", kid: "神為你想的都是好的事，以後會有好結果。" },
-            { zhRef: "羅馬書 15:13", enRef: "Romans 15:13", zh: "但願使人有盼望的神，因信將諸般的喜樂、平安充滿你們的心，使你們藉著聖靈的能力大有盼望！", en: "Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost.", note: "願今年剩下的日子，你的心被喜樂和平安慢慢填滿。", kid: "神會把開心和平安放進你的心裡。" },
-            { zhRef: "詩篇 42:11", enRef: "Psalms 42:11", zh: "我的心哪，你為何憂悶？為何在我裡面煩躁？應當仰望神，因我還要稱讚他，他是我臉上的光榮，是我的神。", en: "Why art thou cast down, O my soul? and why art thou disquieted within me? hope thou in God: for I shall yet praise him, who is the health of my countenance, and my God.", note: "憂悶的時候，可以輕輕對自己的心說：再等一下，會好起來的。", kid: "心裡悶悶的時候，抬頭看看神，你會再笑出來。" },
-            { zhRef: "耶利米哀歌 3:22-23", enRef: "Lamentations 3:22-23", zh: "我們不致消滅，是出於耶和華諸般的慈愛，是因他的憐憫不至斷絕。每早晨這都是新的，你的誠實極其廣大。", en: "It is of the LORD's mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.", note: "每天早上醒來，慈愛都是新的——今年的你，一天一天被托住了。", kid: "每一天早上，神的愛都是新的，像新的一天一樣。" },
-            { zhRef: "羅馬書 8:28", enRef: "Romans 8:28", zh: "我們曉得萬事都互相效力，叫愛神的人得益處，就是按他旨意被召的人。", en: "And we know that all things work together for good to them that love God, to them who are the called according to his purpose.", note: "今年的好事壞事，都在慢慢拼成一幅對你有益的圖。", kid: "今年發生的事，神會把它們變成對你好的事。" }
+          { id: "hope", name: "盼望等待", word: "盼望", pinyin: "pànwàng", en: "hope", zhuyin: "ㄆㄢˋ ㄨㄤˋ", verses: [
+            { zhRef: "耶利米書 29:11", enRef: "Jeremiah 29:11", zh: "耶和華說：我知道我向你們所懷的意念是賜平安的意念，不是降災禍的意念，要叫你們末後有指望。", en: "For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.", note: "今年看不懂的安排，不代表結局不好；神所懷的是賜平安的意念，末後有盼望。", kid: "神為你想的都是好事，祂的應許會帶你到好結果。" },
+            { zhRef: "羅馬書 15:13", enRef: "Romans 15:13", zh: "但願使人有盼望的神，因信將諸般的喜樂、平安充滿你們的心，使你們藉著聖靈的能力大有盼望！", en: "Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost.", note: "願使人有盼望的神，使你因信喜樂平安，今年剩下的日子，心被聖靈的盼望填滿。阿們。", kid: "神把開心和平安放進你心裡，耶穌愛你。" },
+            { zhRef: "詩篇 42:11", enRef: "Psalms 42:11", zh: "我的心哪，你為何憂悶？為何在我裡面煩躁？應當仰望神，因我還要稱讚他，他是我臉上的光榮，是我的神。", en: "Why art thou cast down, O my soul? and why art thou disquieted within me? hope thou in God: for I shall yet praise him, who is the health of my countenance, and my God.", note: "憂悶的時候，可以向主禱告，也對自己的心說：應當仰望神，祂的幫助還在路上。", kid: "心裡悶悶的時候，抬頭看看神，祂會讓你再笑出來。" },
+            { zhRef: "耶利米哀歌 3:22-23", enRef: "Lamentations 3:22-23", zh: "我們不致消滅，是出於耶和華諸般的慈愛，是因他的憐憫不至斷絕。每早晨這都是新的，你的誠實極其廣大。", en: "It is of the LORD's mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.", note: "每天清晨，主的慈愛都是新的；今年的你，一天一天被祂的信實托住。", kid: "每一天早上，神的愛都是新的，祂一直陪著你。" },
+            { zhRef: "羅馬書 8:28", enRef: "Romans 8:28", zh: "我們曉得萬事都互相效力，叫愛神的人得益處，就是按他旨意被召的人。", en: "And we know that all things work together for good to them that love God, to them who are the called according to his purpose.", note: "今年的好事壞事，神都能使它們互相效力，拼成對你有益的圖；憑信心等候祂。", kid: "今年發生的事，神會把它們變成對你好的事。" }
           ]},
-          { id: "gratitude", name: "感恩", word: "感恩", zhuyin: "ㄍㄢˇ ㄣ", verses: [
-            { zhRef: "帖撒羅尼迦前書 5:18", enRef: "1 Thessalonians 5:18", zh: "凡事謝恩，因為這是神在基督耶穌裡向你們所定的旨意。", en: "In every thing give thanks: for this is the will of God in Christ Jesus concerning you.", note: "不是每件事都值得感謝，但每件事裡，總有一小塊值得謝謝。", kid: "每天想一想，有什麼事可以說謝謝呢？" },
-            { zhRef: "詩篇 107:1", enRef: "Psalms 107:1", zh: "「你們要稱謝耶和華，因他本為善，他的慈愛永遠長存！」", en: "O give thanks unto the LORD, for he is good: for his mercy endureth for ever.", note: "今年的慈愛沒有斷過，這一句謝謝，你說得心安理得。", kid: "神一直對你很好，我們一起說謝謝。" },
-            { zhRef: "詩篇 118:24", enRef: "Psalms 118:24", zh: "這是耶和華所定的日子，我們在其中要高興歡喜。", en: "This is the day which the LORD hath made; we will rejoice and be glad in it.", note: "今天就是值得高興的一天——今年的每一天，其實都是禮物。", kid: "今天是神給你的禮物，要開開心心的喔。" },
-            { zhRef: "歌羅西書 3:17", enRef: "Colossians 3:17", zh: "無論做什麼，或說話或行事，都要奉主耶穌的名，藉著他感謝父神。", en: "And whatsoever ye do in word or deed, do all in the name of the Lord Jesus, giving thanks to God and the Father by him.", note: "今年的日常小事，帶著感謝去做，就都變得有意義。", kid: "不管做什麼事，都記得說謝謝。" },
-            { zhRef: "詩篇 100:5", enRef: "Psalms 100:5", zh: "因為耶和華本為善，他的慈愛存到永遠，他的信實直到萬代。", en: "For the LORD is good; his mercy is everlasting; and his truth endureth to all generations.", note: "慈愛存到永遠——今年你領受的，明年還會繼續。", kid: "神的愛永遠不會結束。" }
+          { id: "gratitude", name: "感恩", word: "感恩", pinyin: "gǎn'ēn", en: "gratitude", zhuyin: "ㄍㄢˇ ㄣ", verses: [
+            { zhRef: "帖撒羅尼迦前書 5:18", enRef: "1 Thessalonians 5:18", zh: "凡事謝恩，因為這是神在基督耶穌裡向你們所定的旨意。", en: "In every thing give thanks: for this is the will of God in Christ Jesus concerning you.", note: "不是每件事都容易感謝，但凡事謝恩的心，會看見主恩典的小小記號。", kid: "每天想一想，有什麼事可以謝謝神呢？" },
+            { zhRef: "詩篇 107:1", enRef: "Psalms 107:1", zh: "「你們要稱謝耶和華，因他本為善，他的慈愛永遠長存！」", en: "O give thanks unto the LORD, for he is good: for his mercy endureth for ever.", note: "主的慈愛今年沒有斷過；這一句感恩的禱告，你可以安心獻上。", kid: "神一直對你很好，我們一起向祂說謝謝。" },
+            { zhRef: "詩篇 118:24", enRef: "Psalms 118:24", zh: "這是耶和華所定的日子，我們在其中要高興歡喜。", en: "This is the day which the LORD hath made; we will rejoice and be glad in it.", note: "這是耶和華所定的日子；今天就是禮物，願你在主裡高興歡喜。", kid: "今天是神給你的禮物，要開開心心謝謝祂喔。" },
+            { zhRef: "歌羅西書 3:17", enRef: "Colossians 3:17", zh: "無論做什麼，或說話或行事，都要奉主耶穌的名，藉著他感謝父神。", en: "And whatsoever ye do in word or deed, do all in the name of the Lord Jesus, giving thanks to God and the Father by him.", note: "今年的日常小事，奉主耶穌的名帶著感恩去做，就都變得有意義。", kid: "不管做什麼事，都記得謝謝神、謝謝別人。" },
+            { zhRef: "詩篇 100:5", enRef: "Psalms 100:5", zh: "因為耶和華本為善，他的慈愛存到永遠，他的信實直到萬代。", en: "For the LORD is good; his mercy is everlasting; and his truth endureth to all generations.", note: "主的慈愛存到永遠；今年你領受的恩典，明年祂還會繼續賜下。", kid: "神的愛永遠不會結束，耶穌一直愛你。" }
           ]},
-          { id: "peace", name: "平安安息", word: "平安", zhuyin: "ㄆㄧㄥˊ ㄢ", verses: [
-            { zhRef: "腓立比書 4:7", enRef: "Philippians 4:7", zh: "神所賜出人意外的平安，必在基督耶穌裡保守你們的心懷意念。", en: "And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.", note: "有一種平安，道理說不清，但今年的你，值得親自感受一次。", kid: "神會給你心裡安安靜靜的平安。" },
-            { zhRef: "以賽亞書 26:3", enRef: "Isaiah 26:3", zh: "堅心倚賴你的，你必保守他十分平安，因為他倚靠你。", en: "Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.", note: "心定下來，平安就來了——今年的紛亂，不用全部扛在心上。", kid: "相信神，你的心就會很平安。" },
-            { zhRef: "詩篇 4:8", enRef: "Psalms 4:8", zh: "我必安然躺下睡覺，因為獨有你耶和華使我安然居住。", en: "I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety.", note: "今晚就安然睡吧；今年的煩惱，明天再說也不遲。", kid: "晚上安心睡覺，神會保護你。" },
-            { zhRef: "約翰福音 14:27", enRef: "John 14:27", zh: "我留下平安給你們，我將我的平安賜給你們。我所賜的不像世人所賜的，你們心裡不要憂愁，也不要膽怯。", en: "Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.", note: "這份平安是留給你的禮物，不是靠表現換來的。", kid: "神把平安送給你，你不用憂愁，也不用害怕。" },
-            { zhRef: "詩篇 55:22", enRef: "Psalms 55:22", zh: "你要把你的重擔卸給耶和華，他必撫養你，他永不叫義人動搖。", en: "Cast thy burden upon the LORD, and he shall sustain thee: he shall never suffer the righteous to be moved.", note: "今年的重擔，可以卸下來了；你不會因此倒下。", kid: "太重的事交給神，祂會幫你拿。" }
+          { id: "peace", name: "平安安息", word: "平安", pinyin: "píng'ān", en: "peace", zhuyin: "ㄆㄧㄥˊ ㄢ", verses: [
+            { zhRef: "腓立比書 4:7", enRef: "Philippians 4:7", zh: "神所賜出人意外的平安，必在基督耶穌裡保守你們的心懷意念。", en: "And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.", note: "有一種從神來的平安，道理說不清；願基督的平安在你心裡作主，保守你的心懷意念。", kid: "神給你心裡安安靜靜的平安，你不用害怕。" },
+            { zhRef: "以賽亞書 26:3", enRef: "Isaiah 26:3", zh: "堅心倚賴你的，你必保守他十分平安，因為他倚靠你。", en: "Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.", note: "心倚靠主，就得十分平安；今年的紛亂，不用全部扛在心上，交託給祂吧。", kid: "相信神，你的心就會很平安。" },
+            { zhRef: "詩篇 4:8", enRef: "Psalms 4:8", zh: "我必安然躺下睡覺，因為獨有你耶和華使我安然居住。", en: "I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety.", note: "今晚就安然躺下吧；主必保守你安然居住，今年的煩惱交在禱告裡。", kid: "晚上安心睡覺，神會保護你，耶穌愛你。" },
+            { zhRef: "約翰福音 14:27", enRef: "John 14:27", zh: "我留下平安給你們，我將我的平安賜給你們。我所賜的不像世人所賜的，你們心裡不要憂愁，也不要膽怯。", en: "Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.", note: "主留給你的平安是禮物，不是靠表現換來的；願你不憂愁，也不膽怯。", kid: "神把平安送給你，祂陪著你，你不用害怕。" },
+            { zhRef: "詩篇 55:22", enRef: "Psalms 55:22", zh: "你要把你的重擔卸給耶和華，他必撫養你，他永不叫義人動搖。", en: "Cast thy burden upon the LORD, and he shall sustain thee: he shall never suffer the righteous to be moved.", note: "今年的重擔卸給耶和華吧，祂必撫養你、保守你，你不會因此倒下。", kid: "太重的事交給神，祂會幫你拿，祂很愛你。" }
           ]},
-          { id: "renewal", name: "重新開始", word: "更新", zhuyin: "ㄍㄥ ㄒㄧㄣ", verses: [
-            { zhRef: "以賽亞書 43:19", enRef: "Isaiah 43:19", zh: "「看哪，我要做一件新事，如今要發現，你們豈不知道嗎？我必在曠野開道路，在沙漠開江河。", en: "Behold, I will do a new thing; now it shall spring forth; shall ye not know it? I will even make a way in the wilderness, and rivers in the desert.", note: "今年看似沒路的地方，可能正有一條新路在悄悄打開。", kid: "神會做一件新事，沒路的地方也會開出一條路。" },
-            { zhRef: "哥林多後書 5:17", enRef: "2 Corinthians 5:17", zh: "若有人在基督裡，他就是新造的人，舊事已過，都變成新的了。", en: "Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new.", note: "舊事已過——今年的你，可以輕輕放下過去，重新開始。", kid: "舊的事情過去了，你可以有一個新的開始。" },
-            { zhRef: "詩篇 51:10", enRef: "Psalms 51:10", zh: "神啊，求你為我造清潔的心，使我裡面重新有正直的靈。", en: "Create in me a clean heart, O God; and renew a right spirit within me.", note: "想要一顆乾淨、重新開始的心，本身就是很好的禱告。", kid: "請神給你一顆乾淨又勇敢的心。" },
-            { zhRef: "以西結書 36:26", enRef: "Ezekiel 36:26", zh: "『我也要賜給你們一個新心，將新靈放在你們裡面，又從你們的肉體中除掉石心，賜給你們肉心。", en: "A new heart also will I give you, and a new spirit will I put within you: and I will take away the stony heart out of your flesh, and I will give you an heart of flesh.", note: "心變硬是受傷的保護；神願意慢慢把柔軟還給你。", kid: "神會給你一顆新的、柔軟的心。" },
-            { zhRef: "啟示錄 21:5", enRef: "Revelation 21:5", zh: "坐寶座的說：「看哪，我將一切都更新了！」又說：「你要寫上，因這些話是可信的，是真實的。」", en: "And he that sat upon the throne said, Behold, I make all things new. And he said unto me, Write: for these words are true and faithful.", note: "一切都會更新——今年的遺憾，不是故事的結尾。", kid: "神會把一切都變成新的，這是真的喔。" }
+          { id: "renewal", name: "重新開始", word: "更新", pinyin: "gēngxīn", en: "renewal", zhuyin: "ㄍㄥ ㄒㄧㄣ", verses: [
+            { zhRef: "以賽亞書 43:19", enRef: "Isaiah 43:19", zh: "「看哪，我要做一件新事，如今要發現，你們豈不知道嗎？我必在曠野開道路，在沙漠開江河。", en: "Behold, I will do a new thing; now it shall spring forth; shall ye not know it? I will even make a way in the wilderness, and rivers in the desert.", note: "今年看似沒路的地方，主正做一件新事；憑信心留意，曠野裡也有道路。", kid: "神會做一件新事，沒路的地方也會開出一條路。" },
+            { zhRef: "哥林多後書 5:17", enRef: "2 Corinthians 5:17", zh: "若有人在基督裡，他就是新造的人，舊事已過，都變成新的了。", en: "Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new.", note: "舊事已過，在基督裡你是新造的人；今年的過去，可以輕輕放下，重新開始。", kid: "舊的事情過去了，耶穌給你一個新的開始。" },
+            { zhRef: "詩篇 51:10", enRef: "Psalms 51:10", zh: "神啊，求你為我造清潔的心，使我裡面重新有正直的靈。", en: "Create in me a clean heart, O God; and renew a right spirit within me.", note: "想要一顆清潔的心，本身就是很好的禱告；願神為你造清潔的心，更新你的靈。", kid: "請神給你一顆乾淨又勇敢的心，祂聽你的禱告。" },
+            { zhRef: "以西結書 36:26", enRef: "Ezekiel 36:26", zh: "『我也要賜給你們一個新心，將新靈放在你們裡面，又從你們的肉體中除掉石心，賜給你們肉心。", en: "A new heart also will I give you, and a new spirit will I put within you: and I will take away the stony heart out of your flesh, and I will give you an heart of flesh.", note: "心變硬是受傷的保護；神應許賜你新心，把柔軟慢慢還給你。", kid: "神給你一顆新的、柔軟的心，耶穌愛你。" },
+            { zhRef: "啟示錄 21:5", enRef: "Revelation 21:5", zh: "坐寶座的說：「看哪，我將一切都更新了！」又說：「你要寫上，因這些話是可信的，是真實的。」", en: "And he that sat upon the throne said, Behold, I make all things new. And he said unto me, Write: for these words are true and faithful.", note: "主說祂將一切都更新了；今年的遺憾不是結尾，盼望還在前方。阿們。", kid: "神會把一切都變成新的，這是祂的應許喔。" }
           ]}
         ],
         next: [
-          { id: "blessing", name: "祝福應許", word: "祝福", zhuyin: "ㄓㄨˋ ㄈㄨˊ", verses: [
-            { zhRef: "民數記 6:25", enRef: "Numbers 6:25", zh: "願耶和華使他的臉光照你，賜恩給你！", en: "The LORD make his face shine upon thee, and be gracious unto thee:", note: "明年，願你常常感受到被光照著、被恩待著。", kid: "明年，神會對你笑，給你很多恩典。" },
-            { zhRef: "創世記 12:2", enRef: "Genesis 12:2", zh: "我必叫你成為大國，我必賜福給你，叫你的名為大，你也要叫別人得福。", en: "And I will make of thee a great nation, and I will bless thee, and make thy name great; and thou shalt be a blessing:", note: "明年你領受的福，也會流出去，成為別人的祝福。", kid: "明年神祝福你，你也可以去祝福別人。" },
-            { zhRef: "詩篇 20:4", enRef: "Psalms 20:4", zh: "將你心所願的賜給你，成就你的一切籌算。", en: "Grant thee according to thine own heart, and fulfil all thy counsel.", note: "明年心裡的願望和計畫，願一樣一樣被成就。", kid: "明年你心裡的願望，神會幫你完成。" },
-            { zhRef: "申命記 28:6", enRef: "Deuteronomy 28:6", zh: "你出也蒙福，入也蒙福。", en: "Blessed shalt thou be when thou comest in, and blessed shalt thou be when thou goest out.", note: "明年不管出門還是回家，祝福都跟著你。", kid: "明年你出門、回家，都有祝福陪著你。" },
-            { zhRef: "箴言 10:22", enRef: "Proverbs 10:22", zh: "耶和華所賜的福使人富足，並不加上憂慮。", en: "The blessing of the LORD, it maketh rich, and he addeth no sorrow with it.", note: "真正的福不帶憂慮——明年願你富足，也心安。", kid: "神給的福氣，會讓你開心又安心。" }
+          { id: "blessing", name: "祝福應許", word: "祝福", pinyin: "zhùfú", en: "blessing", zhuyin: "ㄓㄨˋ ㄈㄨˊ", verses: [
+            { zhRef: "民數記 6:25", enRef: "Numbers 6:25", zh: "願耶和華使他的臉光照你，賜恩給你！", en: "The LORD make his face shine upon thee, and be gracious unto thee:", note: "明年，願主賜福給你、保護你，使祂的臉光照你，賜恩給你。阿們。", kid: "明年，神會對你笑，給你很多恩典和祝福。" },
+            { zhRef: "創世記 12:2", enRef: "Genesis 12:2", zh: "我必叫你成為大國，我必賜福給你，叫你的名為大，你也要叫別人得福。", en: "And I will make of thee a great nation, and I will bless thee, and make thy name great; and thou shalt be a blessing:", note: "明年你領受的福，也會流出去；神賜福給你，是要你也成為別人的祝福。", kid: "明年神祝福你，你也可以去祝福別人。" },
+            { zhRef: "詩篇 20:4", enRef: "Psalms 20:4", zh: "將你心所願的賜給你，成就你的一切籌算。", en: "Grant thee according to thine own heart, and fulfil all thy counsel.", note: "明年心裡的願望和計畫，願主按祂的美意一樣一樣成就，賜你平安。", kid: "明年你心裡的願望，神會陪你慢慢完成。" },
+            { zhRef: "申命記 28:6", enRef: "Deuteronomy 28:6", zh: "你出也蒙福，入也蒙福。", en: "Blessed shalt thou be when thou comest in, and blessed shalt thou be when thou goest out.", note: "明年不管出門還是回家，願主的祝福與保守都跟著你。", kid: "明年你出門、回家，都有神的祝福陪著你。" },
+            { zhRef: "箴言 10:22", enRef: "Proverbs 10:22", zh: "耶和華所賜的福使人富足，並不加上憂慮。", en: "The blessing of the LORD, it maketh rich, and he addeth no sorrow with it.", note: "耶和華所賜的福使人富足，並不加上憂慮；明年願你領受恩典，也心安。", kid: "神給的祝福，會讓你開心又平安。" }
           ]},
-          { id: "guidance", name: "引導方向", word: "引導", zhuyin: "ㄧㄣˇ ㄉㄠˇ", verses: [
-            { zhRef: "箴言 3:5-6", enRef: "Proverbs 3:5-6", zh: "你要專心仰賴耶和華，不可倚靠自己的聰明，在你一切所行的事上都要認定他，他必指引你的路。", en: "Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.", note: "明年不用什麼都自己想通；把路交出去，方向會慢慢清楚。", kid: "明年相信神，祂會帶你走對的路。" },
-            { zhRef: "詩篇 32:8", enRef: "Psalms 32:8", zh: "我要教導你，指示你當行的路，我要定睛在你身上勸誡你。", en: "I will instruct thee and teach thee in the way which thou shalt go: I will guide thee with mine eye.", note: "明年的每一步，都有眼睛溫柔地看顧著你。", kid: "明年神會教你走哪條路，一直看顧你。" },
-            { zhRef: "以賽亞書 30:21", enRef: "Isaiah 30:21", zh: "你或向左或向右，你必聽見後邊有聲音說：「這是正路，要行在其間。」", en: "And thine ears shall hear a word behind thee, saying, This is the way, walk ye in it, when ye turn to the right hand, and when ye turn to the left.", note: "站在岔路口時，願你聽見那句輕輕的提醒：這是正路。", kid: "不知道走哪邊時，神會輕輕告訴你。" },
-            { zhRef: "詩篇 119:105", enRef: "Psalms 119:105", zh: "你的話是我腳前的燈，是我路上的光。", en: "Thy word is a lamp unto my feet, and a light unto my path.", note: "明年的路不用一次看全；腳前有燈，一步一步就夠了。", kid: "神的話像小燈，照亮你前面的路。" },
-            { zhRef: "詩篇 37:23", enRef: "Psalms 37:23", zh: "義人的腳步被耶和華立定，他的道路耶和華也喜愛。", en: "The steps of a good man are ordered by the LORD: and he delighteth in his way.", note: "明年你的腳步，會被穩穩地立定，不用慌。", kid: "明年你的每一步，神都幫你站穩。" }
+          { id: "guidance", name: "引導方向", word: "引導", pinyin: "yǐndǎo", en: "guidance", zhuyin: "ㄧㄣˇ ㄉㄠˇ", verses: [
+            { zhRef: "箴言 3:5-6", enRef: "Proverbs 3:5-6", zh: "你要專心仰賴耶和華，不可倚靠自己的聰明，在你一切所行的事上都要認定他，他必指引你的路。", en: "Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.", note: "明年不用什麼都自己想通；專心仰賴主、交託道路，祂必指引你的路。", kid: "明年相信神，祂會帶你走對的路。" },
+            { zhRef: "詩篇 32:8", enRef: "Psalms 32:8", zh: "我要教導你，指示你當行的路，我要定睛在你身上勸誡你。", en: "I will instruct thee and teach thee in the way which thou shalt go: I will guide thee with mine eye.", note: "明年的每一步，主都親自教導你當行的路，祂的眼睛看顧著你。", kid: "明年神教你走哪條路，祂一直看顧你。" },
+            { zhRef: "以賽亞書 30:21", enRef: "Isaiah 30:21", zh: "你或向左或向右，你必聽見後邊有聲音說：「這是正路，要行在其間。」", en: "And thine ears shall hear a word behind thee, saying, This is the way, walk ye in it, when ye turn to the right hand, and when ye turn to the left.", note: "站在岔路口時，願你聽見主輕輕的提醒：這是正路，要行在其間。", kid: "不知道走哪邊時，神會輕輕告訴你，祂陪著你。" },
+            { zhRef: "詩篇 119:105", enRef: "Psalms 119:105", zh: "你的話是我腳前的燈，是我路上的光。", en: "Thy word is a lamp unto my feet, and a light unto my path.", note: "明年的路不用一次看全；主的話是你腳前的燈、路上的光，一步一步就夠了。", kid: "神的話像小燈，照亮你前面的路。" },
+            { zhRef: "詩篇 37:23", enRef: "Psalms 37:23", zh: "義人的腳步被耶和華立定，他的道路耶和華也喜愛。", en: "The steps of a good man are ordered by the LORD: and he delighteth in his way.", note: "明年你的腳步由耶和華立定；祂喜愛你的道路，你不用慌。", kid: "明年你的每一步，神都幫你站穩。" }
           ]},
-          { id: "courage", name: "勇氣剛強", word: "勇氣", zhuyin: "ㄩㄥˇ ㄑㄧˋ", verses: [
-            { zhRef: "詩篇 31:24", enRef: "Psalms 31:24", zh: "凡仰望耶和華的人，你們都要壯膽，堅固你們的心！", en: "Be of good courage, and he shall strengthen your heart, all ye that hope in the LORD.", note: "明年，膽子可以再大一點；你的心會被堅固。", kid: "明年要勇敢，神會讓你的心變強壯。" },
-            { zhRef: "詩篇 27:14", enRef: "Psalms 27:14", zh: "要等候耶和華！當壯膽，堅固你的心！我再說，要等候耶和華！", en: "Wait on the LORD: be of good courage, and he shall strengthen thine heart: wait, I say, on the LORD.", note: "等待和勇敢可以同時存在；明年，慢慢等也是一種剛強。", kid: "等一等、勇敢一點，神會陪你。" },
-            { zhRef: "以賽亞書 41:13", enRef: "Isaiah 41:13", zh: "因為我耶和華你的神必攙扶你的右手，對你說：『不要害怕，我必幫助你。』", en: "For I the LORD thy God will hold thy right hand, saying unto thee, Fear not; I will help thee.", note: "明年害怕的時候，記得你的右手正被牽著。", kid: "神牽著你的手說：不要害怕，我會幫助你。" },
-            { zhRef: "詩篇 118:6", enRef: "Psalms 118:6", zh: "有耶和華幫助我，我必不懼怕，人能把我怎麼樣呢？", en: "The LORD is on my side; I will not fear: what can man do unto me?", note: "明年面對難處和眼光，你可以站得穩穩的。", kid: "有神幫助你，你不用怕別人。" },
-            { zhRef: "提摩太後書 1:7", enRef: "2 Timothy 1:7", zh: "因為神賜給我們不是膽怯的心，乃是剛強、仁愛、謹守的心。", en: "For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.", note: "明年給你的心，是剛強、仁愛又清醒的，不是膽怯的。", kid: "神給你的心是勇敢又溫柔的。" }
+          { id: "courage", name: "勇氣剛強", word: "勇氣", pinyin: "yǒngqì", en: "courage", zhuyin: "ㄩㄥˇ ㄑㄧˋ", verses: [
+            { zhRef: "詩篇 31:24", enRef: "Psalms 31:24", zh: "凡仰望耶和華的人，你們都要壯膽，堅固你們的心！", en: "Be of good courage, and he shall strengthen your heart, all ye that hope in the LORD.", note: "明年膽子可以再大一點；等候主的人，心必被堅固，剛強壯膽。", kid: "明年要勇敢，神會讓你的心變強壯。" },
+            { zhRef: "詩篇 27:14", enRef: "Psalms 27:14", zh: "要等候耶和華！當壯膽，堅固你的心！我再說，要等候耶和華！", en: "Wait on the LORD: be of good courage, and he shall strengthen thine heart: wait, I say, on the LORD.", note: "等待和勇敢可以同時存在；明年等候耶和華，慢慢等也是信心與剛強。", kid: "等一等、勇敢一點，神會陪你，耶穌愛你。" },
+            { zhRef: "以賽亞書 41:13", enRef: "Isaiah 41:13", zh: "因為我耶和華你的神必攙扶你的右手，對你說：『不要害怕，我必幫助你。』", en: "For I the LORD thy God will hold thy right hand, saying unto thee, Fear not; I will help thee.", note: "明年害怕的時候，記得主正攙扶你的右手，對你說：不要害怕，我必幫助你。", kid: "神牽著你的手說：不要害怕，我會幫助你。" },
+            { zhRef: "詩篇 118:6", enRef: "Psalms 118:6", zh: "有耶和華幫助我，我必不懼怕，人能把我怎麼樣呢？", en: "The LORD is on my side; I will not fear: what can man do unto me?", note: "明年面對難處和眼光，有主幫助你，你可以站得穩穩的，不必懼怕人。", kid: "有神幫助你，你不用怕別人，祂保護你。" },
+            { zhRef: "提摩太後書 1:7", enRef: "2 Timothy 1:7", zh: "因為神賜給我們不是膽怯的心，乃是剛強、仁愛、謹守的心。", en: "For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.", note: "明年神給你的心，是剛強、仁愛、謹守的，不是膽怯的；願聖靈充滿你。", kid: "神給你的心是勇敢又溫柔的，祂很愛你。" }
           ]},
-          { id: "family", name: "家庭關係", word: "和睦", zhuyin: "ㄏㄜˊ ㄇㄨˋ", verses: [
-            { zhRef: "箴言 22:6", enRef: "Proverbs 22:6", zh: "教養孩童，使他走當行的道，就是到老他也不偏離。", en: "Train up a child in the way he should go: and when he is old, he will not depart from it.", note: "明年在家裡播下的種子，會陪孩子走很遠很遠。", kid: "在家裡學到的好事，會陪你一輩子。" },
-            { zhRef: "歌羅西書 3:14", enRef: "Colossians 3:14", zh: "在這一切之外，要存著愛心，愛心就是聯絡全德的。", en: "And above all these things put on charity, which is the bond of perfectness.", note: "明年把愛心穿在最外面，關係就被溫柔地連起來。", kid: "明年記得用愛心對待家人和朋友。" },
-            { zhRef: "箴言 17:17", enRef: "Proverbs 17:17", zh: "朋友乃時常親愛，弟兄為患難而生。", en: "A friend loveth at all times, and a brother is born for adversity.", note: "明年，願你身邊有時常親愛的朋友，患難時也有人並肩。", kid: "好朋友會一直愛你，困難時陪著你。" },
-            { zhRef: "傳道書 4:9", enRef: "Ecclesiastes 4:9", zh: "兩個人總比一個人好，因為二人勞碌同得美好的果效。", en: "Two are better than one; because they have a good reward for their labour.", note: "明年不用什麼都自己來；有人一起，果效更美好。", kid: "兩個人一起做事，比一個人更好。" },
-            { zhRef: "詩篇 121:8", enRef: "Psalms 121:8", zh: "你出你入，耶和華要保護你，從今時直到永遠。", en: "The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore.", note: "明年你和家人出入平安，從今時直到永遠。", kid: "明年你出門回家，神都保護你。" }
+          { id: "family", name: "家庭關係", word: "和睦", pinyin: "hémù", en: "harmony", zhuyin: "ㄏㄜˊ ㄇㄨˋ", verses: [
+            { zhRef: "箴言 22:6", enRef: "Proverbs 22:6", zh: "教養孩童，使他走當行的道，就是到老他也不偏離。", en: "Train up a child in the way he should go: and when he is old, he will not depart from it.", note: "明年在家裡以主的話教養、播下的種子，會陪孩子走很遠很遠，成為祝福。", kid: "在家裡學到的好事、聽到的神的話，會陪你一輩子。" },
+            { zhRef: "歌羅西書 3:14", enRef: "Colossians 3:14", zh: "在這一切之外，要存著愛心，愛心就是聯絡全德的。", en: "And above all these things put on charity, which is the bond of perfectness.", note: "明年把愛心穿在最外面；基督的愛把關係溫柔地連起來，帶來和睦。", kid: "明年記得用愛心對待家人和朋友，耶穌愛你，也愛他們。" },
+            { zhRef: "箴言 17:17", enRef: "Proverbs 17:17", zh: "朋友乃時常親愛，弟兄為患難而生。", en: "A friend loveth at all times, and a brother is born for adversity.", note: "明年，願主賜你時常親愛的朋友，患難時也有弟兄姊妹並肩陪伴。", kid: "好朋友會一直愛你，困難時神也會派人陪著你。" },
+            { zhRef: "傳道書 4:9", enRef: "Ecclesiastes 4:9", zh: "兩個人總比一個人好，因為二人勞碌同得美好的果效。", en: "Two are better than one; because they have a good reward for their labour.", note: "明年不用什麼都自己來；兩個人總比一個人好，主也應許與你們同在。", kid: "兩個人一起做事更好，神也陪你們一起。" },
+            { zhRef: "詩篇 121:8", enRef: "Psalms 121:8", zh: "你出你入，耶和華要保護你，從今時直到永遠。", en: "The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore.", note: "明年你和家人出入，願耶和華保守你們，從今時直到永遠。阿們。", kid: "明年你出門回家，神都保護你，耶穌愛你。" }
           ]},
-          { id: "health", name: "健康醫治", word: "健康", zhuyin: "ㄐㄧㄢˋ ㄎㄤ", verses: [
-            { zhRef: "以賽亞書 58:8", enRef: "Isaiah 58:8", zh: "這樣，你的光就必發現如早晨的光，你所得的醫治要速速發明，你的公義必在你前面行，耶和華的榮光必做你的後盾。", en: "Then shall thy light break forth as the morning, and thine health shall spring forth speedily: and thy righteousness shall go before thee; the glory of the LORD shall be thy reward.", note: "明年，願你的健康像早晨的光，一點一點亮起來。", kid: "明年你會越來越健康，像早上的太陽一樣。" },
-            { zhRef: "詩篇 41:3", enRef: "Psalms 41:3", zh: "他病重在榻，耶和華必扶持他；他在病中，你必給他鋪床。", en: "The LORD will strengthen him upon the bed of languishing: thou wilt make all his bed in his sickness.", note: "生病軟弱的時候，也有人細心地為你鋪床、扶持你。", kid: "生病的時候，神會照顧你，讓你好好休息。" },
-            { zhRef: "詩篇 103:3", enRef: "Psalms 103:3", zh: "他赦免你的一切罪孽，醫治你的一切疾病。", en: "Who forgiveth all thine iniquities; who healeth all thy diseases;", note: "明年，身心靈的醫治，願一樣一樣臨到你。", kid: "神會醫治你，讓你身體好、心也好。" },
-            { zhRef: "箴言 17:22", enRef: "Proverbs 17:22", zh: "喜樂的心乃是良藥，憂傷的靈使骨枯乾。", en: "A merry heart doeth good like a medicine: but a broken spirit drieth the bones.", note: "明年多笑一點；喜樂的心，是最溫和的良藥。", kid: "開心的心像藥一樣，讓你更健康。" },
-            { zhRef: "約翰三書 1:2", enRef: "3 John 1:2", zh: "親愛的兄弟啊，我願你凡事興盛，身體健壯，正如你的靈魂興盛一樣。", en: "Beloved, I wish above all things that thou mayest prosper and be in health, even as thy soul prospereth.", note: "明年願你凡事興盛，身體健壯，心裡也興盛。", kid: "明年祝你身體健康，心裡也開心。" }
+          { id: "health", name: "健康醫治", word: "健康", pinyin: "jiànkāng", en: "health", zhuyin: "ㄐㄧㄢˋ ㄎㄤ", verses: [
+            { zhRef: "以賽亞書 58:8", enRef: "Isaiah 58:8", zh: "這樣，你的光就必發現如早晨的光，你所得的醫治要速速發明，你的公義必在你前面行，耶和華的榮光必做你的後盾。", en: "Then shall thy light break forth as the morning, and thine health shall spring forth speedily: and thy righteousness shall go before thee; the glory of the LORD shall be thy reward.", note: "明年，願主的醫治如晨光發出，你的健康一點一點亮起來，榮耀歸給祂。", kid: "明年你會越來越健康，像早上的太陽一樣，神照顧你。" },
+            { zhRef: "詩篇 41:3", enRef: "Psalms 41:3", zh: "他病重在榻，耶和華必扶持他；他在病中，你必給他鋪床。", en: "The LORD will strengthen him upon the bed of languishing: thou wilt make all his bed in his sickness.", note: "生病軟弱的時候，主親自扶持你、為你鋪床；願祂的恩典在病痛中陪伴你。", kid: "生病的時候，神會照顧你，讓你好好休息。" },
+            { zhRef: "詩篇 103:3", enRef: "Psalms 103:3", zh: "他赦免你的一切罪孽，醫治你的一切疾病。", en: "Who forgiveth all thine iniquities; who healeth all thy diseases;", note: "明年，願主赦免、醫治的恩典臨到你，身心靈一樣一樣得更新。", kid: "神會醫治你，讓你身體好、心也好。" },
+            { zhRef: "箴言 17:22", enRef: "Proverbs 17:22", zh: "喜樂的心乃是良藥，憂傷的靈使骨枯乾。", en: "A merry heart doeth good like a medicine: but a broken spirit drieth the bones.", note: "明年多笑一點；喜樂的心是良藥，願主的喜樂成為你的力量。", kid: "開心的心像藥一樣，神讓你更健康。" },
+            { zhRef: "約翰三書 1:2", enRef: "3 John 1:2", zh: "親愛的兄弟啊，我願你凡事興盛，身體健壯，正如你的靈魂興盛一樣。", en: "Beloved, I wish above all things that thou mayest prosper and be in health, even as thy soul prospereth.", note: "明年願你凡事興盛、身體健壯，正如你的靈魂興盛一樣；這是主的祝福。", kid: "明年祝你身體健康、心裡也開心，神祝福你。" }
           ]},
-          { id: "dream", name: "夢想成就", word: "夢想", zhuyin: "ㄇㄥˋ ㄒㄧㄤˇ", verses: [
-            { zhRef: "詩篇 37:4", enRef: "Psalms 37:4", zh: "又要以耶和華為樂，他就將你心裡所求的賜給你。", en: "Delight thyself also in the LORD; and he shall give thee the desires of thine heart.", note: "明年心裡真正想要的，願在喜樂中被賜給你。", kid: "明年你心裡的願望，神會賜給你。" },
-            { zhRef: "箴言 16:3", enRef: "Proverbs 16:3", zh: "你所做的要交託耶和華，你所謀的就必成立。", en: "Commit thy works unto the LORD, and thy thoughts shall be established.", note: "明年的計畫交託出去，再一步一步做，就會成立。", kid: "明年的計畫交給神，再努力去做。" },
-            { zhRef: "馬太福音 19:26", enRef: "Matthew 19:26", zh: "耶穌看著他們說：「在人這是不能的，在神凡事都能。」", en: "But Jesus beheld them, and said unto them, With men this is impossible; but with God all things are possible.", note: "明年看似不可能的夢想，在神那裡凡事都能。", kid: "人做不到的事，神都做得到。" },
-            { zhRef: "詩篇 90:17", enRef: "Psalms 90:17", zh: "願主我們神的榮美歸於我們身上，願你堅立我們手所做的工——我們手所做的工，願你堅立！", en: "And let the beauty of the LORD our God be upon us: and establish thou the work of our hands upon us; yea, the work of our hands establish thou it.", note: "明年你手所做的工，願被堅立、被看見、被祝福。", kid: "明年你做的事，神會幫你站穩、做好。" },
-            { zhRef: "加拉太書 6:9", enRef: "Galatians 6:9", zh: "我們行善不可喪志，若不灰心，到了時候就要收成。", en: "And let us not be weary in well doing: for in due season we shall reap, if we faint not.", note: "明年不灰心地走下去，收成的時候會到。", kid: "不要放棄，時候到了就會有收穫。" }
+          { id: "dream", name: "夢想成就", word: "夢想", pinyin: "mèngxiǎng", en: "dream", zhuyin: "ㄇㄥˋ ㄒㄧㄤˇ", verses: [
+            { zhRef: "詩篇 37:4", enRef: "Psalms 37:4", zh: "又要以耶和華為樂，他就將你心裡所求的賜給你。", en: "Delight thyself also in the LORD; and he shall give thee the desires of thine heart.", note: "明年心裡真正想要的，願你以神為樂，祂就將你心所求的賜給你。", kid: "明年你心裡的願望，神會賜給你，祂愛你。" },
+            { zhRef: "箴言 16:3", enRef: "Proverbs 16:3", zh: "你所做的要交託耶和華，你所謀的就必成立。", en: "Commit thy works unto the LORD, and thy thoughts shall be established.", note: "明年的計畫先交託耶和華，再一步一步去做，祂必使你所謀的成立。", kid: "明年的計畫交給神，再努力去做，祂會幫助你。" },
+            { zhRef: "馬太福音 19:26", enRef: "Matthew 19:26", zh: "耶穌看著他們說：「在人這是不能的，在神凡事都能。」", en: "But Jesus beheld them, and said unto them, With men this is impossible; but with God all things are possible.", note: "明年看似不可能的夢想，在人不能，在神凡事都能；憑信心跨出一步。", kid: "人做不到的事，神都做得到，耶穌陪你。" },
+            { zhRef: "詩篇 90:17", enRef: "Psalms 90:17", zh: "願主我們神的榮美歸於我們身上，願你堅立我們手所做的工——我們手所做的工，願你堅立！", en: "And let the beauty of the LORD our God be upon us: and establish thou the work of our hands upon us; yea, the work of our hands establish thou it.", note: "明年你手所做的工，願主堅立、看顧、賜福，使你的勞苦不徒然。", kid: "明年你做的事，神會幫你站穩、做好。" },
+            { zhRef: "加拉太書 6:9", enRef: "Galatians 6:9", zh: "我們行善不可喪志，若不灰心，到了時候就要收成。", en: "And let us not be weary in well doing: for in due season we shall reap, if we faint not.", note: "明年行善不灰心，到了時候就要收成；主的應許不落空，繼續憑信心走。阿們。", kid: "不要放棄，時候到了就會有收穫，神陪著你。" }
           ]}
         ]
       };
@@ -2969,14 +2994,15 @@
         var v = result.verse;
         return head +
           (nickname ? '<p class="verse-nickname">' + nickname.replace(/[<>&"]/g, "") + "的" + kind + "</p>" : "") +
-          '<div class="verse-theme"><span class="vt-word">' + result.theme.word + "</span> " +
+          '<div class="verse-theme"><div class="vt-main"><span class="vt-word">' + result.theme.word + "</span>" +
           '<span class="vt-zhuyin">' + result.theme.zhuyin + "</span></div>" +
+          '<div class="vt-pron">' + result.theme.pinyin + "　·　" + result.theme.en + "</div></div>" +
           '<p class="verse-zh">' + v.zh + "</p>" +
           '<p class="verse-ref">——' + v.zhRef + "（中文和合本）</p>" +
           '<p class="verse-en">' + v.en + "</p>" +
           '<p class="verse-en-ref">— ' + v.enRef + " (King James Version)</p>" +
-          '<div class="verse-note"><strong>給你的話｜</strong>' +
-          (isElementary() ? v.kid : v.note) + contextSuffix(part) + "</div>" +
+          '<div class="verse-note"><strong>✝ 勸勉｜</strong>' +
+          (isElementary() ? v.kid : v.note) + "</div>" +
           '<button class="btn-ghost page-retake" type="button" data-bstart="' + part + '">這一邊再測一次</button>';
       }
       function renderBibleSpread() {
@@ -3147,12 +3173,12 @@
         var lines = ["【" + (nickname ? nickname + "的" : "我的") + themePrefix() + "聖經金句】", "年齡層：" + ageLabel() + "｜需求主題：" + themeLabel()];
         if (mascot) lines.push("Q 萌夥伴：" + mascot.label);
         function addPart(result, year, kind) {
-          lines.push(year + " 年" + themePrefix() + kind + "（" + result.theme.word + " " + result.theme.zhuyin + "）");
+          lines.push(year + " 年" + themePrefix() + kind + "（" + result.theme.word + " " + result.theme.zhuyin + "｜拼音 " + result.theme.pinyin + "｜英文 " + result.theme.en + "）");
           lines.push(result.verse.zh);
           lines.push("——" + result.verse.zhRef + "（中文和合本）");
           lines.push(result.verse.en);
           lines.push("— " + result.verse.enRef + " (King James Version)");
-          lines.push((isElementary() ? result.verse.kid : result.verse.note) + contextSuffix(kind.indexOf("今年") !== -1 ? "now" : "next"));
+          lines.push("✝ 勸勉：" + (isElementary() ? result.verse.kid : result.verse.note));
         }
         if (bNowResult) addPart(bNowResult, thisYear, "今年金句");
         if (bNowResult && bNextResult) lines.push("");
@@ -3248,10 +3274,16 @@
             ctx.fillText(year + " 年・" + kind, cx, y);
             ctx.fillStyle = "#6b2230";
             ctx.font = "700 64px " + roundBig;
-            ctx.fillText(result.theme.word, cx, y + 84);
+            var wordW = ctx.measureText(result.theme.word).width;
+            ctx.fillText(result.theme.word, cx - 56, y + 84);
             ctx.fillStyle = "#a85a2a";
+            ctx.font = "700 " + (isElementary() ? 40 : 32) + "px " + roundFont;
+            ctx.textAlign = "left";
+            ctx.fillText(result.theme.zhuyin, cx - 56 + wordW / 2 + 22, y + 84);
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#8a6757";
             ctx.font = "700 32px " + roundFont;
-            ctx.fillText(result.theme.zhuyin, cx, y + 132);
+            ctx.fillText(result.theme.pinyin + "　·　" + result.theme.en, cx, y + 134);
             ctx.fillStyle = "#43302a";
             ctx.font = "700 40px " + roundFont;
             var afterZh = wrapText(ctx, v.zh, cx, y + 196, pw, 56);
