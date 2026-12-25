@@ -13,7 +13,7 @@
     <meta name="color-scheme" content="light" />
     <meta name="author" content="gabcichen" />
     <meta name="copyright" content="© 2026 gabcichen. All rights reserved." />
-    <meta name="description" content="代表字：回答 6 道生活小題，選出今年代表字或明年預測字。聖經金句：打開中文和合本大聖經，左頁今年金句、右頁明年金句，經文附出處與英文 KJV。可填暱稱、年齡層與 Q 萌夥伴，下載名片小卡。" />
+    <meta name="description" content="代表字：依年齡層與需求主題（親情、友情、愛情、學業・工作、健康平安、自我成長）回答 6 道生活小題，選出今年代表字或明年預測字。聖經金句：打開中文和合本大聖經，左頁今年金句、右頁明年金句，經文附出處與英文 KJV。可填暱稱、年齡層與 Q 萌夥伴，下載名片小卡。" />
     <link rel="icon" href="data:," />
     <title>代表字・聖經金句｜今年與明年，你的一字與一節話</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -342,11 +342,13 @@
       .age-row .age-label { font-weight: 700; letter-spacing: 0.12em; font-size: 0.92rem; color: #6d4c3d; margin-right: 2px; }
       .age-pill {
         background: #fff8f1; border: 1.5px solid var(--line); color: var(--muted);
-        border-radius: 999px; padding: 7px 18px; font-size: 0.95rem; font-weight: 700;
-        letter-spacing: 0.1em; min-height: 40px; transition: border-color .15s ease, background .15s ease, color .15s ease;
+        border-radius: 999px; padding: 7px 15px; font-size: 0.92rem; font-weight: 700;
+        letter-spacing: 0.06em; min-height: 40px; transition: border-color .15s ease, background .15s ease, color .15s ease;
       }
       .age-pill:hover { border-color: #e9b44c; }
       .age-pill[aria-pressed="true"] { background: #fde7dd; border-color: var(--seal); color: #b03a2c; }
+      .theme-row { margin-top: 12px; }
+      .theme-pill[aria-pressed="true"] { background: #dff0e8; border-color: var(--mint-ink); color: var(--mint-ink); }
       .profile-note { margin: 10px 0 0; color: var(--faint); font-size: 0.84rem; }
 
       /* ---------- 注音（直式，標在大字右側） ---------- */
@@ -403,6 +405,7 @@
         .confetti, .burst { display: none; }
         .progress-bar, .option, .btn-primary, .btn-secondary, .toast { transition: none; }
       }
+
 
 
       /* ---------- 分頁切換 ---------- */
@@ -625,7 +628,7 @@
         <h1>今年，你的<span class="accent">一字</span>是什麼？</h1>
         <p class="lede">
           每年年底，日本選「今年の漢字」、臺灣選「年度代表字」、英語世界選 Word of the Year——
-          用一個字，為一整年下註腳。現在，換你為自己選字：回顧今年，再為明年許一個方向。
+          用一個字，為一整年下註腳。先選年齡與需求主題——親情、友情、愛情、學業・工作、健康平安或自我成長，題目和選出的字都會不一樣。
         </p>
         <div class="profile" id="profile">
           <div class="profile-row">
@@ -646,12 +649,23 @@
           <div class="age-row" role="group" aria-label="選擇年齡層">
             <span class="age-label">年齡層</span>
             <button class="age-pill" type="button" data-age="elementary" aria-pressed="false">國小</button>
-            <button class="age-pill" type="button" data-age="junior" aria-pressed="false">國中</button>
-            <button class="age-pill" type="button" data-age="senior" aria-pressed="false">高中</button>
-            <button class="age-pill" type="button" data-age="college" aria-pressed="false">大學</button>
-            <button class="age-pill" type="button" data-age="adult" aria-pressed="true">成人</button>
+            <button class="age-pill" type="button" data-age="student" aria-pressed="false">國中～大學</button>
+            <button class="age-pill" type="button" data-age="grad" aria-pressed="false">研究所</button>
+            <button class="age-pill" type="button" data-age="adult-young" aria-pressed="true">成人・青年（初入社會）</button>
+            <button class="age-pill" type="button" data-age="adult-mid" aria-pressed="false">成人・壯年（家庭與事業）</button>
+            <button class="age-pill" type="button" data-age="adult-senior" aria-pressed="false">成人・熟年（銀髮樂活）</button>
           </div>
-          <p class="profile-note">國小會把注音放大、文字變簡單；暱稱與夥伴只用在這張字卡上。</p>
+          <div class="age-row theme-row" role="group" aria-label="選擇需求主題">
+            <span class="age-label">需求主題</span>
+            <button class="age-pill theme-pill" type="button" data-theme="all" aria-pressed="true">綜合</button>
+            <button class="age-pill theme-pill" type="button" data-theme="family" aria-pressed="false">親情</button>
+            <button class="age-pill theme-pill" type="button" data-theme="friend" aria-pressed="false">友情</button>
+            <button class="age-pill theme-pill" type="button" data-theme="love" aria-pressed="false">愛情</button>
+            <button class="age-pill theme-pill" type="button" data-theme="work" aria-pressed="false">學業・工作</button>
+            <button class="age-pill theme-pill" type="button" data-theme="health" aria-pressed="false">健康平安</button>
+            <button class="age-pill theme-pill" type="button" data-theme="growth" aria-pressed="false">自我成長</button>
+          </div>
+          <p class="profile-note">先選年齡與主題，題目情境和選出的字會跟著調整；國小注音放大、文字變簡單。暱稱與夥伴只用在這張字卡上。</p>
         </div>
         <div class="tiles">
           <button class="tile" id="tileNowBtn" type="button" aria-label="開始測今年代表字">
@@ -682,7 +696,7 @@
         <h2>全世界選代表字的共同規則</h2>
         <p class="sub">
           不論是日本的漢字、臺灣的代表字，還是英語世界的年度詞彙，選字的方法其實相通。
-          這個網站也依照同樣的原則，為你配出屬於你的兩個字。
+          這個網站也依照同樣的原則，再依你的年齡與需求主題，為你配出屬於你的兩個字。
         </p>
         <div class="principle-grid">
           <div class="principle">
@@ -742,7 +756,7 @@
             <svg class="card-art left" aria-hidden="true"><use href="#art-tangerine"/></svg>
             <div class="year-line">
               <span class="year" id="nowYearLabel"></span>
-              <span class="kind">今年代表字</span>
+              <span class="kind" id="nowKind">今年代表字</span>
             </div>
             <div class="char-stage">
               <span class="companion c-tl anim-swing" style="--pop-delay:.3s" aria-hidden="true"><svg><use href="#art-lantern"/></svg></span>
@@ -762,7 +776,7 @@
             <svg class="card-art right" aria-hidden="true"><use href="#art-cat"/></svg>
             <div class="year-line">
               <span class="year" id="nextYearLabel"></span>
-              <span class="kind">明年預測字</span>
+              <span class="kind" id="nextKind">明年預測字</span>
             </div>
             <div class="char-stage">
               <span class="companion c-tl anim-swing" style="--pop-delay:.65s" aria-hidden="true"><svg><use href="#art-lantern-mint"/></svg></span>
@@ -786,7 +800,7 @@
           <button class="btn-secondary" id="retakeBtn" type="button">再測一次</button>
         </div>
         <p class="method-note">
-          選字方式：今年與明年各有 100 個候選字，兩組互不重複，
+          選字方式：今年與明年各有 100 個候選字，每個字都標有需求主題，選了主題就優先從對應字群挑選；兩組互不重複，
           所以兩個字保證不同。代表字用的是同義但較冷門的字，
           不會從選項直接猜到；揭曉時附注音與白話字義，認識一個新字。
           今年的字參考各地年度代表字的真實光譜，可能帶一點沉重，
@@ -840,12 +854,23 @@
             <div class="age-row" role="group" aria-label="選擇年齡層">
               <span class="age-label">年齡層</span>
               <button class="age-pill b-age-pill" type="button" data-bage="elementary" aria-pressed="false">國小</button>
-              <button class="age-pill b-age-pill" type="button" data-bage="junior" aria-pressed="false">國中</button>
-              <button class="age-pill b-age-pill" type="button" data-bage="senior" aria-pressed="false">高中</button>
-              <button class="age-pill b-age-pill" type="button" data-bage="college" aria-pressed="false">大學</button>
-              <button class="age-pill b-age-pill" type="button" data-bage="adult" aria-pressed="true">成人</button>
+              <button class="age-pill b-age-pill" type="button" data-bage="student" aria-pressed="false">國中～大學</button>
+              <button class="age-pill b-age-pill" type="button" data-bage="grad" aria-pressed="false">研究所</button>
+              <button class="age-pill b-age-pill" type="button" data-bage="adult-young" aria-pressed="true">成人・青年（初入社會）</button>
+              <button class="age-pill b-age-pill" type="button" data-bage="adult-mid" aria-pressed="false">成人・壯年（家庭與事業）</button>
+              <button class="age-pill b-age-pill" type="button" data-bage="adult-senior" aria-pressed="false">成人・熟年（銀髮樂活）</button>
             </div>
-            <p class="profile-note">暱稱、年齡與 Q 萌夥伴和「代表字」分頁共用；國小會把注音與經文放大、說明變簡單。</p>
+            <div class="age-row theme-row" role="group" aria-label="選擇需求主題">
+              <span class="age-label">需求主題</span>
+              <button class="age-pill theme-pill b-theme-pill" type="button" data-btheme="all" aria-pressed="true">綜合</button>
+              <button class="age-pill theme-pill b-theme-pill" type="button" data-btheme="family" aria-pressed="false">親情</button>
+              <button class="age-pill theme-pill b-theme-pill" type="button" data-btheme="friend" aria-pressed="false">友情</button>
+              <button class="age-pill theme-pill b-theme-pill" type="button" data-btheme="love" aria-pressed="false">愛情</button>
+              <button class="age-pill theme-pill b-theme-pill" type="button" data-btheme="work" aria-pressed="false">學業・工作</button>
+              <button class="age-pill theme-pill b-theme-pill" type="button" data-btheme="health" aria-pressed="false">健康平安</button>
+              <button class="age-pill theme-pill b-theme-pill" type="button" data-btheme="growth" aria-pressed="false">自我成長</button>
+            </div>
+            <p class="profile-note">暱稱、年齡、需求主題與 Q 萌夥伴和「代表字」分頁共用；題目與經文會依主題調整，國小注音與經文放大、說明變簡單。</p>
           </div>
 
         </div>
@@ -888,7 +913,7 @@
           <button class="btn-secondary" id="bCloseBtn" type="button">合上聖經</button>
         </div>
         <p class="bible-note">
-          選句方式：今年與明年各有 30 節金句、兩池互不重複，依你的答案傾向配出最貼近的一節。
+          選句方式：今年與明年各有 30 節金句、兩池互不重複，每節都標有需求主題，依主題與你的答案傾向配出最貼近的一節。
           經文中文為中文和合本（現代標點，繁體）、英文為 King James Version，皆逐節核對原文與出處；
           白話說明是本站自己的話，與經文原文清楚區隔。金句是陪伴與祝福，不是命運的定論。
         </p>
@@ -1044,6 +1069,235 @@
           console.warn("字庫檢查未通過", nowCount, nextCount, dup);
         }
       })();
+
+      /* ============================================================
+         年齡層與需求主題
+         年齡：國小／國中～大學（合併）／研究所／成人・青年（初入社會）／
+               成人・壯年（家庭與事業）／成人・熟年（銀髮樂活）
+         主題：綜合／親情／友情／愛情／學業・工作／健康平安／自我成長
+         選不同主題，題目不同，選出的字與金句也不同：
+         字庫每字以 THEME_CHAR_TAGS 標示主題，經文以 BIBLE_VERSE_TAGS 標示，
+         挑選時優先從對應主題字群／經文群中選。
+         ============================================================ */
+      var THEMES = [
+        { id: "all", label: "綜合" },
+        { id: "family", label: "親情" },
+        { id: "friend", label: "友情" },
+        { id: "love", label: "愛情" },
+        { id: "work", label: "學業・工作" },
+        { id: "health", label: "健康平安" },
+        { id: "growth", label: "自我成長" }
+      ];
+      var AGE_LABELS = {
+        "elementary": "國小",
+        "student": "國中～大學",
+        "grad": "研究所",
+        "adult-young": "成人・青年（初入社會）",
+        "adult-mid": "成人・壯年（家庭與事業）",
+        "adult-senior": "成人・熟年（銀髮樂活）"
+      };
+      /* 每個主題對應的字群（今年／明年分開標示；未列入的字屬綜合字群） */
+      var THEME_CHAR_TAGS = {
+        family: {
+          now: "訣睽惦候冀佇絆慰憐眷梁蔭偕倚攜契逢寂寥澹澄捨釋卸逸忘禧賀欣愜甘緒籌謀碌冗挺憊倦扛遷迴紊紛聆詢織培芽苗",
+          next: "煦暄睦諧婉珍侶隨馥慈匯凝返棲燭締晤諾盟晏妥恬怡舒泰悠悅祐祉莞粲暉遂暢盈瑞祥滋泉築泊港塔岸巢蕊健毅昂啟曦韶旭旦芳訪辰寐璞"
+        },
+        friend: {
+          now: "逢邂梁偕倚攜契佚睽惦候佇絆慰憐眷訣賀欣酣揚愜妍甘禧覽聆途詢窺覓寂寥澄澹捨釋逸徜忘遷旋迴紛惘挺韌礪淬緒籌赴逐織繪芽",
+          next: "匯凝晤諾盟締返棲燭炬暄睦諧侶隨馥煦珍婉悅莞粲絢斑暉祐祉訪遙嵐颯辰斗瀾汐朗霽怡舒悠晏啟展翱踴曦韶旭芳曜飄游闊岸透蕊昂勁奮馳騰捷暢遂盈瑞祥詠吟翩璨"
+        },
+        love: {
+          now: "訣睽惦候冀佇絆憐眷慰邂逢契攜倚偕梁蔭佚悒愁鬱愴慟寂寥澹澄滯欣芬酣愜妍甘禧賀捨釋卸創泣楚忘逸徜任覓聆窺詢途悟旋迴惘渺紛紊遷煎韌挺倦憊緒逐赴謀織繪撰芽苗",
+          next: "煦暄睦諧婉珍侶隨馥慈締晤諾盟匯凝棲燭返悅莞粲絢斑暉祐祉熾萃怡恬舒泰朗霽悠晏妥謐蕊泊港塔飄游闊岸透巢曦韶旭旦芳曜啟展翱辰汐嵐訪遙瀾瑞祥滋泉盈暢遂昂勁毅健奮捷寐幻詠吟翩璨瑩"
+        },
+        work: {
+          now: "挺憊倦韌煎礪挫扛淬仆緒綱籌謀矩轍碌冗逐赴耕播鑄織撰繪培芽穫苗覓跋覽聆悟嶺途詢窺遷易旋迴紊紛惘渺訛謬滯悒愁鬱寂澄澹梁偕倚攜契逢邂慰惦候冀絆賀欣揚隆甘愜捨釋卸逸忘任",
+          next: "昂勁毅奮登捷壯馳騰遂暢盈阜饒瑞祥滋泉築寐幻詠吟匠翩璨瑩璞琢矚辰斗瀾汐嵐颯訪遙邃啟展翱踴曦韶旭旦芳曜妥晏泰朗霽悠舒怡匯凝締諾盟炬晤暄睦諧珍侶隨煦悅祐祉暉粲絢萃熾透闊岸塔港泊蕊"
+        },
+        health: {
+          now: "憊倦煎挫仆挺韌扛悒愁鬱滯愴慟寂寥澹澄捨釋卸逸徜任忘創泣楚慰憐惦候絆眷蔭倚偕攜梁契緒籌矩轍碌冗欣芬愜甘妍迴旋惘渺紛紊聆詢覓途培芽苗耕",
+          next: "健壯勁毅昂奮登捷馳騰晏妥謐恬怡舒泰朗霽悠泊港塔飄游闊岸透巢蕊煦暄婉珍慈馥睦諧隨侶返棲燭匯凝晤諾滋泉瑞祥遂暢盈阜饒築悅祐祉暉莞粲絢曦韶旭旦芳啟展嵐汐辰訪颯遙璞瑩寐"
+        },
+        growth: {
+          now: "覓跋覽聆悟嶺途詢窺耕播鑄織撰繪培芽穫苗遷易旋迴紊紛惘渺訛謬挺韌礪淬挫仆扛煎憊倦澄澹寂寥滯悒愁鬱愴慟捨釋卸逸徜任忘創泣楚緒綱籌謀矩轍碌冗逐赴欣芬酣揚愜妍隆甘禧賀慰惦冀候絆眷憐逢邂梁偕倚攜契蔭佚墜",
+          next: "矚辰斗瀾汐嵐颯訪遙邃寐幻詠吟匠翩璨瑩璞琢啟展翱踴曦韶旭旦芳曜昂勁毅奮登捷壯馳騰朗霽悠舒怡泰恬謐晏妥透闊岸飄游塔港泊蕊巢遂暢盈阜饒瑞祥滋泉築悅祐祉暉莞粲絢斑萃熾煦暄睦諧婉珍侶隨馥慈匯凝返棲燭炬締晤諾盟"
+        }
+      };
+      /* 每個主題對應的經文（以中文出處標示；經文原文與出處不更動） */
+      var BIBLE_VERSE_TAGS = {
+        family: {
+          now: ["詩篇 23:4","以賽亞書 41:10","馬太福音 11:28","詩篇 34:18","詩篇 147:3","詩篇 46:10","耶利米哀歌 3:22-23","帖撒羅尼迦前書 5:18","詩篇 107:1","歌羅西書 3:17","詩篇 100:5","腓立比書 4:7","詩篇 4:8","約翰福音 14:27","詩篇 55:22","以西結書 36:26","詩篇 28:7"],
+          next: ["箴言 22:6","歌羅西書 3:14","箴言 17:17","傳道書 4:9","詩篇 121:8","民數記 6:25","創世記 12:2","申命記 28:6","約翰三書 1:2","箴言 17:22","詩篇 20:4","詩篇 37:23","以賽亞書 41:13"]
+        },
+        friend: {
+          now: ["詩篇 23:4","以賽亞書 41:10","馬太福音 11:28","詩篇 34:18","詩篇 147:3","腓立比書 4:13","詩篇 28:7","羅馬書 15:13","詩篇 42:11","帖撒羅尼迦前書 5:18","詩篇 107:1","詩篇 118:24","歌羅西書 3:17","詩篇 100:5","約翰福音 14:27","腓立比書 4:7","以賽亞書 43:19","哥林多後書 5:17"],
+          next: ["歌羅西書 3:14","箴言 17:17","傳道書 4:9","詩篇 121:8","創世記 12:2","民數記 6:25","申命記 28:6","詩篇 118:6","以賽亞書 41:13","加拉太書 6:9","詩篇 90:17","箴言 3:5-6","詩篇 32:8","箴言 17:22","約翰三書 1:2"]
+        },
+        love: {
+          now: ["詩篇 23:4","以賽亞書 41:10","馬太福音 11:28","詩篇 34:18","詩篇 147:3","耶利米書 29:11","羅馬書 15:13","詩篇 42:11","耶利米哀歌 3:22-23","羅馬書 8:28","腓立比書 4:7","以賽亞書 26:3","詩篇 4:8","約翰福音 14:27","詩篇 55:22","詩篇 118:24","歌羅西書 3:17","以西結書 36:26","詩篇 51:10","哥林多後書 5:17","以賽亞書 43:19","哥林多後書 12:9","以賽亞書 40:31"],
+          next: ["歌羅西書 3:14","箴言 17:17","傳道書 4:9","民數記 6:25","創世記 12:2","詩篇 20:4","申命記 28:6","箴言 10:22","詩篇 37:4","箴言 16:3","馬太福音 19:26","加拉太書 6:9","箴言 3:5-6","詩篇 32:8","以賽亞書 30:21","詩篇 119:105","以賽亞書 41:13","詩篇 31:24","箴言 17:22","約翰三書 1:2"]
+        },
+        work: {
+          now: ["以賽亞書 40:31","腓立比書 4:13","詩篇 46:10","哥林多後書 12:9","詩篇 28:7","以賽亞書 43:19","哥林多後書 5:17","詩篇 51:10","以西結書 36:26","啟示錄 21:5","耶利米書 29:11","羅馬書 8:28","耶利米哀歌 3:22-23","詩篇 55:22","腓立比書 4:7","歌羅西書 3:17","帖撒羅尼迦前書 5:18","馬太福音 11:28","以賽亞書 41:10"],
+          next: ["詩篇 37:4","箴言 16:3","馬太福音 19:26","詩篇 90:17","加拉太書 6:9","箴言 3:5-6","詩篇 32:8","以賽亞書 30:21","詩篇 119:105","詩篇 37:23","詩篇 31:24","詩篇 27:14","以賽亞書 41:13","詩篇 118:6","提摩太後書 1:7","詩篇 20:4","箴言 10:22","民數記 6:25","申命記 28:6","傳道書 4:9","箴言 22:6","約翰三書 1:2","箴言 17:22"]
+        },
+        health: {
+          now: ["馬太福音 11:28","詩篇 147:3","詩篇 34:18","以賽亞書 41:10","詩篇 23:4","腓立比書 4:7","以賽亞書 26:3","詩篇 4:8","約翰福音 14:27","詩篇 55:22","以賽亞書 40:31","詩篇 46:10","哥林多後書 12:9","腓立比書 4:13","耶利米哀歌 3:22-23","詩篇 42:11","羅馬書 15:13","詩篇 118:24","詩篇 107:1","以西結書 36:26","詩篇 51:10"],
+          next: ["以賽亞書 58:8","詩篇 41:3","詩篇 103:3","箴言 17:22","約翰三書 1:2","民數記 6:25","申命記 28:6","箴言 10:22","詩篇 121:8","歌羅西書 3:14","以賽亞書 41:13","詩篇 27:14","詩篇 37:23","箴言 3:5-6","加拉太書 6:9","詩篇 90:17"]
+        },
+        growth: {
+          now: ["以賽亞書 43:19","哥林多後書 5:17","詩篇 51:10","以西結書 36:26","啟示錄 21:5","耶利米書 29:11","羅馬書 15:13","詩篇 42:11","耶利米哀歌 3:22-23","羅馬書 8:28","以賽亞書 40:31","腓立比書 4:13","哥林多後書 12:9","詩篇 28:7","帖撒羅尼迦前書 5:18","歌羅西書 3:17","詩篇 118:24","以賽亞書 26:3","腓立比書 4:7","約翰福音 14:27","以賽亞書 41:10","馬太福音 11:28"],
+          next: ["詩篇 37:4","箴言 16:3","馬太福音 19:26","詩篇 90:17","加拉太書 6:9","箴言 3:5-6","詩篇 32:8","以賽亞書 30:21","詩篇 119:105","詩篇 37:23","詩篇 31:24","詩篇 27:14","以賽亞書 41:13","詩篇 118:6","提摩太後書 1:7","創世記 12:2","詩篇 20:4","箴言 10:22","箴言 22:6","傳道書 4:9","箴言 17:22","約翰三書 1:2"]
+        }
+      };
+      var AGE_CONTEXT = {
+        "elementary": { now: "你做得很棒，累了就休息，難過就告訴大人。", next: "明年慢慢來，每天開開心心就好。" },
+        "student": { now: "在課業、社團和朋友之間，你正在長成自己的樣子。", next: "明年把好奇心留著，一步一步往前走。" },
+        "grad": { now: "放在研究所的節奏裡，這也像論文一章一章往前推：卡住不代表沒進步，讀文獻、整理資料和休息，都是進度的一部分。", next: "明年面對論文、口試或未來方向時，把大目標拆小，先完成眼前這一頁就好。" },
+        "adult-young": { now: "初入社會的這一年，通勤、工作和生活都要自己安排，你已經在建立自己的節奏。", next: "明年不用急著證明自己，把工作、休息和喜歡的事慢慢排進生活。" },
+        "adult-mid": { now: "在家庭與事業之間來回的你，常常先照顧別人；這一年你的付出，值得被看見。", next: "明年願你在責任之間，也留一點時間給自己和重要的人。" },
+        "adult-senior": { now: "走過許多年歲的你，健康、陪伴和把經驗傳給晚輩，都是這一年珍貴的禮物。", next: "明年願你身體安穩、有人相伴，把智慧和故事慢慢分享給晚輩。" }
+      };
+      var THEME_CONTEXT = {
+        all: { now: "這次是綜合主題，從整體生活回顧你的一年。", next: "這次是綜合主題，從整體生活展望你的明年。" },
+        family: { now: "這次從親情看今年，家人的陪伴與牽掛，是你心裡很重的一塊。", next: "明年在親情裡，願相聚的時間多一點，牽掛少一點。" },
+        friend: { now: "這次從友情看今年，朋友的陪伴，讓難走的路變得好走一些。", next: "明年在友情裡，願你和重要的人常常相聚、互相打氣。" },
+        love: { now: "這次從愛情看今年，心動、牽掛與學習溝通，都是你長大的痕跡。", next: "明年在愛情裡，願你好好愛人，也好好愛自己。" },
+        work: { now: "這次從學業・工作看今年，你的努力正在一點一點累積成實力。", next: "明年在學業・工作上，願你的努力被看見，方向越來越清楚。" },
+        health: { now: "這次從健康平安看今年，身體的提醒，是要你好好照顧自己。", next: "明年願你睡得好、吃得香，身體和心都安穩。" },
+        growth: { now: "這次從自我成長看今年，每一次嘗試，都讓你更認識自己。", next: "明年願你保持好奇，慢慢長成喜歡的樣子。" }
+      };
+      /* 選項情境隨年齡層調整：研究所與成人三階段各有貼近生活的敘述 */
+      var AGE_OPTION_TAILS = {
+        "grad": {
+          resilience: "——像改論文到半夜，還是把一章寫完", warmth: "——像等指導老師回覆，心裡一直掛著",
+          breakthrough: "——像換題目或換方法，重新找方向", calm: "——像口試前先睡飽，心定下來",
+          connection: "——像和研究夥伴一起撐過截止日", explore: "——像讀文獻讀到眼睛痠，忽然想通",
+          order: "——像把文獻、資料和進度排好", joy: "——像投稿或口試傳來好消息",
+          release: "——像放下卡住的段落，先休息一下", create: "——像一頁一頁把論文寫出來",
+          comfort: "——像指導老師一句肯定，心就安定", strength: "——像趕進度時一步一步寫完",
+          hope: "——像等審查結果，心裡有盼望", gratitude: "——像謝謝指導老師和夥伴的幫忙",
+          peace: "——像口試前睡個好覺", renewal: "——像換方法後重新開始",
+          blessing: "——像投稿順利、心願被成就", guidance: "——像知道論文下一步往哪寫",
+          courage: "——像勇敢面對口試提問", family: "——像和家人夥伴互相支持",
+          health: "——像熬夜後把睡眠補回來", dream: "——像把研究夢想一步一步做成"
+        },
+        "adult-young": {
+          resilience: "——像初入社會通勤加班，還是把事做完", warmth: "——像等家人或朋友的訊息",
+          breakthrough: "——像換工作、搬租屋處，重新適應", calm: "——像下班後安安靜靜休息",
+          connection: "——像和新同事、朋友一起吃飯", explore: "——像學新技能、認識新城市",
+          order: "——像記帳排行程，把租屋生活打理好", joy: "——像領薪水後和朋友慶祝",
+          release: "——像放下不適合的工作或關係", create: "——像做作品、累積自己的履歷",
+          comfort: "——像有人陪你聊聊初入社會的累", strength: "——像一步一步把工作做完",
+          hope: "——像等一個機會，心裡有盼望", gratitude: "——像謝謝一路幫你的貴人",
+          peace: "——像下班後睡個好覺", renewal: "——像換環境後重新開始",
+          blessing: "——像工作順利、心願被成就", guidance: "——像知道職涯下一步往哪走",
+          courage: "——像勇敢面對新的挑戰", family: "——像和家人朋友互相支持",
+          health: "——像把睡眠和運動慢慢補回來", dream: "——像把夢想一步一步做成"
+        },
+        "adult-mid": {
+          resilience: "——像會議和接送孩子之間，還是撐住", warmth: "——像掛心爸媽、孩子和另一半",
+          breakthrough: "——像換職務或搬家，重新安排生活", calm: "——像孩子睡了之後安靜一下",
+          connection: "——像全家或同事一起吃頓飯", explore: "——像進修、學新工具充實自己",
+          order: "——像把家用、行程和工作排好", joy: "——像家裡充滿笑聲",
+          release: "——像放下完美的要求，輕鬆一點", create: "——像做長期計畫，慢慢累積成果",
+          comfort: "——像有人懂你在家庭與事業之間的累", strength: "——像一步一步把責任扛好",
+          hope: "——像等事情慢慢變好，心裡有盼望", gratitude: "——像謝謝家人和同事的幫忙",
+          peace: "——像夜裡安安靜靜睡個好覺", renewal: "——像調整步調，重新開始",
+          blessing: "——像家庭事業都順利", guidance: "——像知道下一步該怎麼安排",
+          courage: "——像勇敢面對家庭與工作的挑戰", family: "——像家人互相支持、常常相聚",
+          health: "——像把運動和檢查排進生活", dream: "——像把多年夢想一步一步做成"
+        },
+        "adult-senior": {
+          resilience: "——像慢慢走、一步一步，不用急", warmth: "——像掛心老伴、孩子和孫輩",
+          breakthrough: "——像學用手機、學新事物", calm: "——像晨間散步、喝杯茶",
+          connection: "——像和老朋友、家人相聚聊天", explore: "——像去新地方走走看看",
+          order: "——像把回診、拿藥和行程排好", joy: "——像和孫輩朋友笑開懷",
+          release: "——像放下煩心事，輕鬆過日子", create: "——像種花寫字，把經驗傳給晚輩",
+          comfort: "——像有人陪你說說話", strength: "——像慢慢走，把日子過好",
+          hope: "——像心裡有盼望，日子有光", gratitude: "——像謝謝陪你走過歲月的人",
+          peace: "——像夜裡安然睡個好覺", renewal: "——像心重新年輕，開始新興趣",
+          blessing: "——像出門回家都平安", guidance: "——像知道下一步慢慢往哪走",
+          courage: "——像勇敢面對身體的變化", family: "——像家人常常相聚、互相照顧",
+          health: "——像散步運動，身體慢慢養好", dream: "——像把心願一步一步完成"
+        }
+      };
+      function themeLabel() {
+        for (var i = 0; i < THEMES.length; i++) {
+          if (THEMES[i].id === selectedTheme) return THEMES[i].label;
+        }
+        return "綜合";
+      }
+      function themePrefix() { return themeLabel() + "主題・"; }
+      function ageLabel() { return AGE_LABELS[selectedAge] || "成人・青年（初入社會）"; }
+      function themeHash() {
+        var h = 0, str = String(selectedTheme || "all") + "|" + String(selectedAge || "");
+        for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 97;
+        return h;
+      }
+      function charHasTheme(ch, part) {
+        if (!selectedTheme || selectedTheme === "all") return false;
+        var tags = THEME_CHAR_TAGS[selectedTheme];
+        return !!(tags && tags[part] && tags[part].indexOf(ch) !== -1);
+      }
+      function verseHasTheme(ref, part) {
+        if (!selectedTheme || selectedTheme === "all") return false;
+        var tags = BIBLE_VERSE_TAGS[selectedTheme];
+        return !!(tags && tags[part] && tags[part].indexOf(ref) !== -1);
+      }
+      function contextSuffix(part) {
+        if (isElementary()) return "這是「" + themeLabel() + "」主題喔，你做得很棒。";
+        var theme = THEME_CONTEXT[selectedTheme] || THEME_CONTEXT.all;
+        var age = AGE_CONTEXT[selectedAge] || AGE_CONTEXT["adult-young"];
+        return theme[part] + age[part];
+      }
+      /* 國小把選項文字變簡單；研究所／成人三階段加上貼近生活的情境敘述 */
+      function adaptOption(text, cat) {
+        var t = text;
+        if (isElementary()) {
+          t = t.split("學業或工作").join("功課")
+               .split("學業・工作").join("功課")
+               .split("同學或同事").join("同學")
+               .split("同事").join("同學")
+               .split("案子").join("功課")
+               .split("行事曆").join("小本子")
+               .split("手機桌布").join("書桌小卡")
+               .split("桌布").join("書桌小卡")
+               .split("相簿").join("照片")
+               .split("禱告或許願").join("許願")
+               .split("禱告").join("許願");
+          return t;
+        }
+        var tails = AGE_OPTION_TAILS[selectedAge];
+        if (tails && tails[cat]) return t + tails[cat];
+        return t;
+      }
+      function adaptQuestion(text) {
+        if (!isElementary()) return text;
+        return text.split("學業或工作").join("功課")
+                   .split("學業・工作").join("功課")
+                   .split("手機桌布").join("書桌小卡")
+                   .split("桌布").join("書桌小卡")
+                   .split("相簿").join("照片")
+                   .split("禱告或許願").join("許願")
+                   .split("禱告").join("許願");
+      }
+      /* 主題題庫以「選項文字|傾向」簡寫，轉成與原題庫相同的格式 */
+      function normalizeQuestions(raw) {
+        var out = {};
+        Object.keys(raw).forEach(function (key) {
+          out[key] = raw[key].map(function (item) {
+            return {
+              text: item[0],
+              options: item[1].map(function (opt) {
+                var parts = opt.split("|");
+                return { t: parts[0], cat: parts[1] };
+              })
+            };
+          });
+        });
+        return out;
+      }
 
       /* ============================================================
          Q 萌夥伴：輸入動物或植物名稱，程式繪製 Q 版插圖（SVG）。
@@ -1401,6 +1655,98 @@
         ]}
       ];
 
+
+      /* 需求主題題庫：每個主題今年 6 題＋明年 6 題，具體生活情境，題目互不相同 */
+      var THEME_QUESTIONS = normalizeQuestions({
+        family: [
+          ["回想今年，家裡哪個畫面最常出現？", ["陪爸媽吃飯聊天，聽他們講近況|connection", "陪家人看醫生、拿藥，安排回診|warmth", "全家行程常改，聚餐一延再延|breakthrough", "回家只想躺平，家人也讓我安靜休息|calm"]],
+          ["今年家裡最讓你掛心的事是？", ["爸媽身體或心情，讓我放不下心|warmth", "親人之間有些話不好說，氣氛微妙|release", "家裡開銷、照顧安排，要一一算清楚|order", "自己太忙，陪家人的時間太少|resilience"]],
+          ["今年你把時間花在家裡的哪件事？", ["買菜煮飯、整理家裡，讓日子順一點|order", "陪孩子或晚輩寫功課、聊天|connection", "處理搬家、裝修或家裡的大改變|breakthrough", "陪家人散步、運動，顧好身體|resilience"]],
+          ["今年家裡哪個時刻，你到現在還記得？", ["全家笑到停不下來|joy", "吵架後慢慢把話說開|release", "一起熬過一件難事，終於鬆一口氣|resilience", "久沒見的親人回來，全家圍著吃飯|connection"]],
+          ["今年假日回家，你最常怎麼做？", ["補眠、吃家裡煮的飯，什麼都不想|calm", "帶家人出門走走，拍很多照片|explore", "整理房間、清冰箱，把家裡打理好|order", "陪爸媽聊天，聽他們講以前的事|warmth"]],
+          ["回頭看今年，家給你的感覺是？", ["有人陪著，再難也比較好過|connection", "有些牽掛放不下，但那是因為在乎|warmth", "學會把界線說清楚，彼此更自在|release", "日子忙歸忙，家裡慢慢有了秩序|order"]],
+          ["明年第一個月，你最想先為家裡做什麼？", ["約全家好好吃一頓飯|connection", "安排家人身體檢查，把身體顧好|resilience", "把家裡行事曆排好，不再臨時趕|order", "整理一個角落，讓家裡更自在|calm"]],
+          ["明年週末，你想優先留給家裡什麼？", ["陪家人散步、買菜、煮一頓飯|warmth", "帶孩子或晚輩去沒去過的地方|explore", "在家休息、看影片，慢慢過|calm", "一起做手工、種植物，留下作品|create"]],
+          ["明年家裡意見不同時，你希望自己怎麼做？", ["先聽完再說，不急著反駁|warmth", "把事情排好，一件一件談|order", "退一步，讓彼此冷靜一下|release", "找個新方法，讓大家都好過|breakthrough"]],
+          ["明年你想要的家裡日常是？", ["餐桌常有笑聲，親人常來坐坐|joy", "下午能喝茶聊天，不用趕時間|calm", "每個人作息規律，家裡有節奏|order", "常有小旅行，全家一起看風景|explore"]],
+          ["想在手機桌布放一句話提醒明年的自己，你會選？", ["「想念家人，就打通電話」|warmth", "「好好吃飯，好好陪伴」|connection", "「家裡的事，一件一件來」|order", "「笑聲，是家裡最好的裝飾」|joy"]],
+          ["明年年底，你最希望手機相簿裡有什麼照片？", ["全家平安一起吃飯的合照|calm", "陪爸媽出門玩的照片|joy", "家裡整理好、煥然一新的照片|breakthrough", "和親人一起完成一件事的照片|connection"]]
+        ],
+        friend: [
+          ["回想今年，和朋友相處哪個畫面最常出現？", ["下班或下課後一起吃飯，聊到很晚|connection", "朋友低潮時陪他說話，聽他哭|warmth", "約好的聚會常改期，大家都很忙|breakthrough", "各自忙碌，只在訊息裡互相打招呼|calm"]],
+          ["今年朋友之間最讓你掛心的是？", ["有位朋友漸漸疏遠，不知道怎麼開口|warmth", "朋友遇到難事，我想幫又幫不上|resilience", "圈子裡有些誤會，氣氛變得微妙|release", "大家時間難喬，聚會一直排不出來|order"]],
+          ["今年你和朋友的時間多花在？", ["吃飯、唱歌、出門玩，熱熱鬧鬧|joy", "一起運動、爬山，互相督促|resilience", "聊心事、互相打氣，陪彼此走過低潮|warmth", "一起學新東西、看展覽、去旅行|explore"]],
+          ["今年哪個朋友時刻，你到現在還記得？", ["笑到肚子痛，眼淚都出來|joy", "半夜接到朋友電話，聊到天亮|connection", "吵架後和好，關係反而更穩|release", "一起完成一件難事，擊掌慶祝|create"]],
+          ["今年假日，你最常和朋友怎麼過？", ["找間咖啡店坐一下午，慢慢聊|calm", "去沒去過的地方探險|explore", "在家聚餐、玩桌遊|joy", "各自休息，只傳訊息分享日常|connection"]],
+          ["回頭看今年，朋友教會你的是？", ["有人陪著，難事比較好過|connection", "真心的話要早點說|warmth", "不合適的圈子，離開也沒關係|release", "一起努力，成果會放大|create"]],
+          ["明年第一個月，你最想先約朋友做什麼？", ["約很久沒見的朋友吃飯|connection", "一起運動、早起，把身體養好|resilience", "去一個沒去過的地方走走|explore", "在家聚餐，慢慢聊天|calm"]],
+          ["明年週末，你想和朋友一起？", ["做作品、組團練習，留下成果|create", "旅行、看展覽，認識新事物|explore", "吃飯聊天，陪彼此說心事|warmth", "整理行程，辦一場小聚會|order"]],
+          ["明年朋友遇到不順，你希望自己怎麼做？", ["先陪他、聽他說完|warmth", "幫他想新方法，一起試試|breakthrough", "提醒他休息，不用硬撐|calm", "陪他一步一步把事情做完|resilience"]],
+          ["明年你想要的朋友日常是？", ["常常有笑聲，聚會不斷|joy", "下午能喝茶散步，不用趕時間|calm", "固定運動或讀書會，生活有節奏|order", "常有新鮮事，一起去探險|explore"]],
+          ["想在手機桌布放一句話提醒明年的自己，你會選？", ["「想念朋友，就傳訊息」|warmth", "「好好吃飯，好好玩」|joy", "「一起努力，一起慶祝」|create", "「陪伴，是最長情的告白」|connection"]],
+          ["明年年底，你最希望手機相簿裡有什麼照片？", ["和朋友一起完成一件事的合照|connection", "站在沒去過的地方拍的風景照|explore", "聚會裡大家笑開懷的照片|joy", "朋友平安、一起吃飯的日常照|calm"]]
+        ],
+        love: [
+          ["回想今年，感情裡哪個畫面最常出現？", ["和喜歡的人聊天，聊到不想睡|connection", "心裡掛念某個人，常想傳訊息又放下|warmth", "兩個人行程常改，要重新喬時間|breakthrough", "一個人安靜過日子，心慢慢定下來|calm"]],
+          ["今年感情最讓你掛心的是？", ["對方心情或身體，讓我放不下心|warmth", "有些話說不出口，怕傷到彼此|release", "未來怎麼走，還看不清楚|explore", "太忙了，陪彼此的時間太少|order"]],
+          ["今年你在感情裡把時間花在？", ["約會吃飯、散步，慢慢認識彼此|connection", "學著溝通，把需求說清楚|create", "整理自己的生活，先把自己照顧好|order", "陪對方走過低潮，聽他說話|warmth"]],
+          ["今年哪個感情時刻，你到現在還記得？", ["和對方笑到停不下來|joy", "吵架後把話說開，心更靠近|release", "終於鼓起勇氣，說出心裡的話|breakthrough", "一個人旅行，想通了一些事|explore"]],
+          ["今年假日，你最常怎麼過感情生活？", ["和喜歡的人慢慢吃飯、看影片|calm", "一起去沒去過的地方約會|explore", "在家煮飯、整理房間，過小日子|order", "和朋友聊感情，聽聽不同看法|connection"]],
+          ["回頭看今年，感情教會你的是？", ["被好好陪伴，心會安穩|connection", "愛一個人，也要留時間給自己|calm", "不適合的關係，放手比較輕鬆|release", "真心的話，說出來才有機會|warmth"]],
+          ["明年第一個月，你最想先為感情做什麼？", ["約喜歡的人好好吃頓飯|connection", "把生活排好，留時間給重要的人|order", "嘗試新的約會方式，去新地方|explore", "先把身體和心情養好|resilience"]],
+          ["明年週末，你想優先留給什麼？", ["陪喜歡的人散步聊天|warmth", "一起做手工、煮飯，留下回憶|create", "去旅行、看展覽，認識新事物|explore", "在家休息，慢慢過小日子|calm"]],
+          ["明年感情遇到不順，你希望自己怎麼做？", ["先聽對方說完，再表達自己|warmth", "先冷靜一下，不說傷人的話|calm", "換個溝通方式，試試新方法|breakthrough", "記得為什麼喜歡，慢慢走下去|resilience"]],
+          ["明年你想要的感情日常是？", ["常常有笑聲，日子甜甜的|joy", "下午能喝茶散步，不用趕時間|calm", "彼此作息規律，互相支持|order", "常有小驚喜，一起去探險|explore"]],
+          ["想在手機桌布放一句話提醒明年的自己，你會選？", ["「想念誰，就傳訊息給他」|warmth", "「好好愛人，也好好愛自己」|calm", "「真心的話，今天就說」|breakthrough", "「一起笑，一起走」|joy"]],
+          ["明年年底，你最希望手機相簿裡有什麼照片？", ["和喜歡的人一起吃飯的日常照|connection", "站在沒去過的地方拍的合照|explore", "兩個人笑開懷的照片|joy", "自己狀態很好、眼裡有光的照片|resilience"]]
+        ],
+        work: [
+          ["回想今年，學業或工作哪個畫面最常出現？", ["忙到很晚，回家路上只想放空，還是做完了|resilience", "待辦清單很長，一件一件清|order", "練習或準備很久，還看不到成果|create", "行程一直變，常常臨時改計畫|breakthrough"]],
+          ["今年學業或工作最讓你煩惱的是？", ["考試、報告或案子接連來，喘不過氣|order", "努力了卻沒被看見，心裡有點悶|release", "要學新工具、新方法，跟得很吃力|explore", "和同學或同事溝通，常有誤會|connection"]],
+          ["今年你的時間多花在？", ["上課、看書，學沒學過的技能|explore", "寫報告、做作品，慢慢累積|create", "整理資料、排行程，把事情打理好|order", "陪同學或同事一起趕工，互相幫忙|connection"]],
+          ["今年哪個時刻，你到現在還記得？", ["把一件難事做完，終於鬆一口氣|resilience", "成果被肯定，大家一起慶祝|joy", "想通一個卡很久的問題|explore", "決定換方向，重新開始|breakthrough"]],
+          ["今年假日，你最常怎麼充電？", ["補眠、追劇，什麼都不想|calm", "去上課、逛書店，充實自己|explore", "整理房間和資料，下週比較順|order", "和朋友吃飯，聊聊近況|joy"]],
+          ["回頭看今年，你學到最實用的是？", ["每天做一點，幾個月後看得出差別|create", "睡飽吃好，表現就穩很多|calm", "有夥伴一起，難事比較好過|connection", "不適合的方法，早點換掉|breakthrough"]],
+          ["明年第一個月，你最想先做什麼？", ["把行事曆排好，不再天天趕|order", "嘗試新角色、新課程或新案子|breakthrough", "開始運動早睡，把精神養好|resilience", "約同學或同事好好吃頓飯|connection"]],
+          ["明年週末，你想優先留給什麼？", ["做作品、寫東西，累積成果|create", "去旅行、看展覽，打開眼界|explore", "陪家人朋友，好好吃飯聊天|warmth", "整理資料、買菜煮飯，過規律生活|order"]],
+          ["明年遇到不順，你希望自己怎麼做？", ["先睡一覺，隔天再慢慢想|calm", "先試新方法，不行再換|breakthrough", "告訴自己不完美也沒關係|release", "記得為什麼開始，繼續走下去|resilience"]],
+          ["明年你想要的日常是？", ["每天固定時間做事，生活有節奏|order", "常有新鮮事，假日到處走走|explore", "家裡有笑聲，朋友來作客|joy", "下午能喝茶散步，不用趕時間|calm"]],
+          ["想在手機桌布放一句話提醒明年的自己，你會選？", ["「你比自己想的更有力氣」|resilience", "「想做的事，今天先做五分鐘」|create", "「一步一步來，就會到」|order", "「好奇一點，世界更大」|explore"]],
+          ["明年年底，你最希望手機相簿裡有什麼照片？", ["和一群人完成一件事的合照|connection", "站在新地方拍的風景照|explore", "目標達成那天自己的笑臉|breakthrough", "家人朋友平安吃飯的日常照|calm"]]
+        ],
+        health: [
+          ["回想今年，身體哪個畫面最常出現？", ["累到只想躺平，睡一覺才好一點|resilience", "晚上想很多，睡不好、醒很多次|calm", "陪家人看醫生，也提醒自己要檢查|warmth", "開始運動或調整飲食，慢慢適應|breakthrough"]],
+          ["今年健康最讓你掛心的是？", ["肩頸、眼睛或腰，常常不舒服|resilience", "心情悶悶的，提不起勁|calm", "不知道怎麼吃、怎麼動才對|explore", "太忙了，沒時間運動和休息|order"]],
+          ["今年你把時間花在照顧身體的哪件事？", ["散步、運動，讓身體動起來|resilience", "早點睡、好好吃飯，作息規律|order", "看醫生、做檢查，把問題弄清楚|explore", "陪家人散步，順便照顧自己|connection"]],
+          ["今年哪個時刻，你到現在還記得？", ["生病後慢慢好起來，終於有精神|resilience", "睡了一個好覺，醒來心情很亮|calm", "和朋友一起運動，笑得很開心|joy", "決定戒掉一個壞習慣，重新開始|release"]],
+          ["今年假日，你最常怎麼休息？", ["補眠、追劇，什麼都不想|calm", "出門散步、曬太陽|explore", "買菜煮飯，吃得清淡一點|order", "約朋友吃飯聊天，心情放鬆|joy"]],
+          ["回頭看今年，身體教會你的是？", ["睡飽吃好，心情就穩很多|calm", "每天動一點，身體會謝謝你|resilience", "不舒服要早點看，不要硬撐|release", "有人陪著運動，比較能持續|connection"]],
+          ["明年第一個月，你最想先做什麼？", ["開始運動、早點睡，把身體養好|resilience", "安排身體檢查，把該看的看一看|order", "學一道清淡好吃的菜|create", "約家人朋友一起散步|connection"]],
+          ["明年週末，你想優先留給什麼？", ["運動、爬山，讓身體有活力|resilience", "在家休息、睡到自然醒|calm", "買菜煮飯，吃得均衡|order", "去旅行、看風景，心情放鬆|explore"]],
+          ["明年身體不舒服時，你希望自己怎麼做？", ["先休息，不要硬撐|calm", "早點看醫生，把問題弄清楚|explore", "告訴家人朋友，讓人陪你|warmth", "調整作息，一步一步養回來|resilience"]],
+          ["明年你想要的日常是？", ["每天有精神，睡得好、吃得香|joy", "下午能散步喝茶，不用趕時間|calm", "作息規律，運動有節奏|order", "常去戶外走走，呼吸新鮮空氣|explore"]],
+          ["想在手機桌布放一句話提醒明年的自己，你會選？", ["「睡飽，是最重要的事」|calm", "「每天動一動，身體會謝謝你」|resilience", "「好好吃飯，慢慢生活」|order", "「笑一笑，心情就亮了」|joy"]],
+          ["明年年底，你最希望手機相簿裡有什麼照片？", ["自己精神很好、笑得很開心的照片|joy", "和家人朋友一起散步的照片|connection", "站在山上或海邊的風景照|explore", "全家平安一起吃飯的日常照|calm"]]
+        ],
+        growth: [
+          ["回想今年，哪個畫面最常出現？", ["學新東西、看書，腦袋一直轉|explore", "練習很久，成果慢慢累積|create", "行程一直變，要重新適應|breakthrough", "安靜獨處，想想自己要什麼|calm"]],
+          ["今年最讓你煩惱的是？", ["想改變卻不知道從哪開始|breakthrough", "努力了還看不到成果|create", "心裡悶悶的，說不清楚|calm", "和身邊的人步調不同，有點孤單|connection"]],
+          ["今年你的時間多花在？", ["上課、閱讀，學沒學過的技能|explore", "寫作、練習，做一件長期的作品|create", "整理生活、記帳，把日子打理好|order", "陪家人朋友，聽他們說話|warmth"]],
+          ["今年哪個時刻，你到現在還記得？", ["想通一件事，決定放下|release", "第一次去沒去過的地方旅行|explore", "把一件難事做完，鬆一口氣|resilience", "和某個人笑到停不下來|joy"]],
+          ["今年假日，你最常怎麼過？", ["去上課、逛美術館，到處看看|explore", "在家補眠、追劇，什麼都不想|calm", "做自己的作品，沉浸其中|create", "約朋友吃飯，聊聊近況|joy"]],
+          ["回頭看今年，你學到最實用的是？", ["每天做一點，幾個月後看得出差別|create", "不適合的人事物，早點放手|release", "睡飽吃好，心情就穩很多|calm", "好奇一點，世界會變大|explore"]],
+          ["明年第一個月，你最想先做什麼？", ["嘗試新角色，或去沒去過的地方|breakthrough", "開始運動早睡，把身體養好|resilience", "把行事曆排好，不再天天趕|order", "約很久沒見的朋友吃飯|connection"]],
+          ["明年週末，你想優先留給什麼？", ["做作品、寫東西，動手做點什麼|create", "旅行、看展覽，認識新事物|explore", "陪家人朋友，好好吃飯聊天|warmth", "整理房間、買菜煮飯，過規律生活|order"]],
+          ["明年遇到不順，你希望自己怎麼做？", ["先睡一覺，隔天再慢慢想|calm", "先試新方法，不行再換|breakthrough", "告訴自己不完美也沒關係|release", "記得為什麼開始，繼續走下去|resilience"]],
+          ["明年你想要的日常是？", ["家裡有笑聲，朋友來作客|joy", "下午能喝茶散步，不用趕時間|calm", "每天固定時間做事，生活有節奏|order", "常有新鮮事，假日到處走走|explore"]],
+          ["想在手機桌布放一句話提醒明年的自己，你會選？", ["「你比自己想的更有力氣」|resilience", "「好好吃飯，好好玩」|joy", "「想念誰，就傳訊息給他」|warmth", "「想做的事，今天先做五分鐘」|create"]],
+          ["明年年底，你最希望手機相簿裡有什麼照片？", ["和一群人完成一件事的合照|connection", "站在沒去過的地方拍的風景照|explore", "目標達成那天自己的笑臉|breakthrough", "家人朋友平安吃飯的日常照|calm"]]
+        ]
+      });
+      function currentWordQuestions() {
+        return (selectedTheme && THEME_QUESTIONS[selectedTheme]) || QUESTIONS;
+      }
+
       var MARKS = ["甲", "乙", "丙", "丁"];
       var thisYear = new Date().getFullYear();
       var nextYear = thisYear + 1;
@@ -1430,8 +1776,10 @@
       el("copyrightLine").textContent = copyrightText();
 
       /* 暱稱・年齡層・Q萌夥伴：只在頁面本機使用，不蒐集、不傳送 */
-      var selectedAge = "adult";
+      var selectedAge = "adult-young";
+      var selectedTheme = "all";
       document.body.setAttribute("data-age", selectedAge);
+      document.body.setAttribute("data-theme", selectedTheme);
       function getNickname() {
         return el("nicknameInput").value.trim().slice(0, 12);
       }
@@ -1448,7 +1796,31 @@
       function updateQuizHint() {
         el("quizHint").textContent = isElementary()
           ? "看不懂的字可以請大人念給你聽，點一個最像你的就好"
-          : "點選答案後自動進入下一題";
+          : themePrefix() + ageLabel() + "｜點選答案後自動進入下一題";
+      }
+      function syncThemePills() {
+        document.querySelectorAll(".theme-pill").forEach(function (pill) {
+          var value = pill.getAttribute("data-theme") || pill.getAttribute("data-btheme");
+          pill.setAttribute("aria-pressed", value === selectedTheme ? "true" : "false");
+        });
+      }
+      /* 換主題就重新開始：題目與結果都依新主題重新選，避免舊結果配新標籤 */
+      function resetForThemeChange() {
+        answers = new Array(QUESTIONS.length).fill(-1);
+        nowResult = null;
+        nextResult = null;
+        lastResult = null;
+        activePart = null;
+        clearRevealedText();
+        hideAllStages();
+        updateTiles();
+        bAnswers = new Array(BIBLE_QUESTIONS.length).fill(-1);
+        bNowResult = null;
+        bNextResult = null;
+        bPart = null;
+        el("bibleQuiz").classList.add("is-hidden");
+        renderBibleSpread();
+        updateQuizHint();
       }
       function refreshResultMeta() {
         if (!nowResult && !nextResult) return;
@@ -1462,9 +1834,9 @@
         } else {
           el("mascotFigure").classList.add("is-hidden");
         }
-        el("nowNickname").textContent = nickname ? nickname + "的今年代表字" : "";
+        el("nowNickname").textContent = nickname ? nickname + "的" + themePrefix() + "今年代表字" : "";
         el("nowNickname").classList.toggle("is-hidden", !nickname || !nowResult);
-        el("nextNickname").textContent = nickname ? nickname + "的明年預測字" : "";
+        el("nextNickname").textContent = nickname ? nickname + "的" + themePrefix() + "明年預測字" : "";
         el("nextNickname").classList.toggle("is-hidden", !nickname || !nextResult);
       }
       el("mascotInput").addEventListener("input", function () {
@@ -1472,18 +1844,32 @@
         refreshResultMeta();
       });
       el("nicknameInput").addEventListener("input", refreshResultMeta);
-      document.querySelectorAll(".age-pill").forEach(function (pill) {
+      document.querySelectorAll(".age-pill[data-age]").forEach(function (pill) {
         pill.addEventListener("click", function () {
           selectedAge = pill.getAttribute("data-age");
           document.body.setAttribute("data-age", selectedAge);
-          document.querySelectorAll(".age-pill").forEach(function (other) {
+          document.querySelectorAll(".age-pill[data-age]").forEach(function (other) {
             other.setAttribute("aria-pressed", other === pill ? "true" : "false");
           });
           updateQuizHint();
           if (nowResult) el("nowFeedback").textContent = feedbackText(nowResult, "now");
           if (nextResult) el("nextFeedback").textContent = feedbackText(nextResult, "next");
+          if (activePart && !el("quiz").classList.contains("is-hidden")) renderQuestion();
+          if (typeof bPart !== "undefined" && bPart && !el("bibleQuiz").classList.contains("is-hidden")) renderBibleQuestion();
         });
       });
+      document.querySelectorAll(".theme-pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          var value = pill.getAttribute("data-theme") || pill.getAttribute("data-btheme");
+          if (!value || value === selectedTheme) { syncThemePills(); return; }
+          selectedTheme = value;
+          document.body.setAttribute("data-theme", selectedTheme);
+          syncThemePills();
+          resetForThemeChange();
+          toast("已切換為" + themeLabel() + "主題，題目重新開始");
+        });
+      });
+      syncThemePills();
       updateMascotPreview();
       updateQuizHint();
 
@@ -1505,7 +1891,7 @@
         var tpl = part === "now"
           ? (isElementary() ? cat.kidNow : cat.nowText)
           : (isElementary() ? cat.kidNext : cat.nextText);
-        return fill(tpl, result.char, result.gloss);
+        return fill(tpl, result.char, result.gloss) + contextSuffix(part);
       }
 
       function catById(id) {
@@ -1518,14 +1904,14 @@
       function localIndex() { return current - PART_START[activePart]; }
 
       function renderQuestion() {
-        var q = QUESTIONS[current];
+        var q = currentWordQuestions()[current];
         var local = localIndex();
-        el("quizSection").textContent =
+        el("quizSection").textContent = themePrefix() +
           (activePart === "now" ? "今年回顧・" + thisYear : "明年展望・" + nextYear);
         el("quizCount").textContent = "第 " + (local + 1) + " / 6 題";
         el("progressBar").style.width = (local / 6 * 100) + "%";
         el("progressWrap").setAttribute("aria-valuenow", String(local));
-        el("questionText").textContent = q.text;
+        el("questionText").textContent = adaptQuestion(q.text);
         var otherDone = activePart === "now" ? !!nextResult : !!nowResult;
         el("backBtn").disabled = local === 0 && !otherDone;
         el("backBtn").textContent = (local === 0 && otherDone) ? "← 回字卡" : "← 上一題";
@@ -1541,7 +1927,7 @@
           mark.className = "mark";
           mark.textContent = MARKS[idx];
           var label = document.createElement("span");
-          label.textContent = opt.t;
+          label.textContent = adaptOption(opt.t, opt.cat);
           btn.appendChild(mark);
           btn.appendChild(label);
           btn.addEventListener("click", function () { choose(idx); });
@@ -1585,9 +1971,10 @@
       function computeSection(startIdx, poolKey) {
         var scores = {}, lastSeen = {}, flavor = 0;
         CATEGORIES.forEach(function (c) { scores[c.id] = 0; lastSeen[c.id] = -1; });
+        var questions = currentWordQuestions();
         for (var i = startIdx; i < startIdx + 6; i++) {
           var optIdx = answers[i];
-          var opt = QUESTIONS[i].options[optIdx];
+          var opt = questions[i].options[optIdx];
           var weight = (i === startIdx) ? 3 : 2;
           scores[opt.cat] += weight;
           lastSeen[opt.cat] = i;
@@ -1597,13 +1984,34 @@
           if (scores[b.id] !== scores[a.id]) return scores[b.id] - scores[a.id];
           return lastSeen[b.id] - lastSeen[a.id];
         });
+        flavor += themeHash();
         var top = ranked[0];
-        var pool = top[poolKey];
-        var entry = pool[(flavor + scores[top.id]) % pool.length];
+        var entry = null;
+        if (selectedTheme && selectedTheme !== "all") {
+          /* 優先從主題字群挑選：先找有得分的傾向，再找全部傾向 */
+          for (var pass = 0; pass < 2 && !entry; pass++) {
+            for (var r = 0; r < ranked.length; r++) {
+              if (pass === 0 && scores[ranked[r].id] <= 0) continue;
+              var themed = ranked[r][poolKey].filter(function (e) {
+                return charHasTheme(e[0], poolKey);
+              });
+              if (themed.length) {
+                top = ranked[r];
+                entry = themed[(flavor + scores[top.id]) % themed.length];
+                break;
+              }
+            }
+          }
+        }
+        if (!entry) {
+          var pool = top[poolKey];
+          entry = pool[(flavor + scores[top.id]) % pool.length];
+        }
+        var others = ranked.filter(function (c) { return c.id !== top.id; });
         return {
           category: top,
-          second: ranked[1],
-          third: ranked[2],
+          second: others[0],
+          third: others[1],
           scores: scores,
           char: entry[0],
           zhuyin: entry[1],
@@ -1746,21 +2154,23 @@
           el("mascotFigure").classList.add("is-hidden");
         }
 
+        el("nowKind").textContent = themePrefix() + "今年代表字";
+        el("nextKind").textContent = themePrefix() + "明年預測字";
         if (now && next) {
-          el("resultTitle").textContent = "今年與明年，你的兩個字";
+          el("resultTitle").textContent = themePrefix() + "今年與明年，你的兩個字";
           el("resultSub").textContent =
-            (nickname ? nickname + "，" : "") +
+            (nickname ? nickname + "，" : "") + ageLabel() + "・" +
             thisYear + " 年的你由「" + now.char + "」（" + now.zhuyin + "）作結，" +
             nextYear + " 年則由「" + next.char + "」（" + next.zhuyin + "）領路。";
         } else if (now) {
-          el("resultTitle").textContent = "今年，你的一字";
+          el("resultTitle").textContent = themePrefix() + "今年，你的一字";
           el("resultSub").textContent =
-            (nickname ? nickname + "，" : "") +
+            (nickname ? nickname + "，" : "") + ageLabel() + "・" +
             thisYear + " 年的你，由「" + now.char + "」（" + now.zhuyin + "）作結。想看看明年嗎？接著測明年預測字吧。";
         } else {
-          el("resultTitle").textContent = "明年，你的一字";
+          el("resultTitle").textContent = themePrefix() + "明年，你的一字";
           el("resultSub").textContent =
-            (nickname ? nickname + "，" : "") +
+            (nickname ? nickname + "，" : "") + ageLabel() + "・" +
             nextYear + " 年，由「" + next.char + "」（" + next.zhuyin + "）為你領路。想回顧今年嗎？接著測今年代表字吧。";
         }
 
@@ -1773,7 +2183,7 @@
           el("nowChar").textContent = now.char;
           el("nowZhuyin").innerHTML = zhuyinHTML(now.zhuyin);
           el("nowZhuyin").setAttribute("aria-label", "注音 " + now.zhuyin);
-          el("nowNickname").textContent = nickname ? nickname + "的今年代表字" : "";
+          el("nowNickname").textContent = nickname ? nickname + "的" + themePrefix() + "今年代表字" : "";
           el("nowNickname").classList.toggle("is-hidden", !nickname);
           el("nowGloss").textContent = "「" + now.char + "」（" + now.zhuyin + "）——" + now.gloss;
           el("nowTraits").innerHTML = traitChips(now);
@@ -1788,7 +2198,7 @@
           el("nextChar").textContent = next.char;
           el("nextZhuyin").innerHTML = zhuyinHTML(next.zhuyin);
           el("nextZhuyin").setAttribute("aria-label", "注音 " + next.zhuyin);
-          el("nextNickname").textContent = nickname ? nickname + "的明年預測字" : "";
+          el("nextNickname").textContent = nickname ? nickname + "的" + themePrefix() + "明年預測字" : "";
           el("nextNickname").classList.toggle("is-hidden", !nickname);
           el("nextGloss").textContent = "「" + next.char + "」（" + next.zhuyin + "）——" + next.gloss;
           el("nextTraits").innerHTML = traitChips(next);
@@ -1823,15 +2233,15 @@
         var now = lastResult.now, next = lastResult.next;
         var nickname = getNickname();
         var mascot = currentMascot();
-        var lines = ["【" + (nickname ? nickname + "的代表字" : "我的代表字") + "】"];
+        var lines = ["【" + (nickname ? nickname + "的" : "我的") + themePrefix() + "代表字】", "年齡層：" + ageLabel() + "｜需求主題：" + themeLabel()];
         if (mascot) lines.push("Q 萌夥伴：" + mascot.label);
         if (now) {
-          lines.push(thisYear + " 年代表字：「" + now.char + "」（" + now.zhuyin + "）——" + now.gloss);
+          lines.push(thisYear + " 年" + themePrefix() + "今年代表字：「" + now.char + "」（" + now.zhuyin + "）——" + now.gloss);
           lines.push(feedbackText(now, "now"));
         }
         if (now && next) lines.push("");
         if (next) {
-          lines.push(nextYear + " 年預測字：「" + next.char + "」（" + next.zhuyin + "）——" + next.gloss);
+          lines.push(nextYear + " 年" + themePrefix() + "明年預測字：「" + next.char + "」（" + next.zhuyin + "）——" + next.gloss);
           lines.push(feedbackText(next, "next"));
           lines.push("明年小行動：" + next.category.nextAction);
         }
@@ -2015,7 +2425,7 @@
           ctx.textBaseline = "alphabetic";
           ctx.fillStyle = "#b9822e";
           ctx.font = "700 40px " + roundFont;
-          ctx.fillText("年 度 代 表 字", W / 2, 128);
+          ctx.fillText(themeLabel() + "主題・" + ageLabel(), W / 2, 128);
           ctx.fillStyle = "#4a3228";
           ctx.font = "900 64px " + roundFont;
           ctx.fillText(nickname ? nickname + "的一字" : "我的一字", W / 2, 208);
@@ -2035,7 +2445,7 @@
             ctx.setLineDash([]);
 
             ctx.fillStyle = "#8a6757";
-            ctx.font = "700 38px " + roundFont;
+            ctx.font = "700 " + (kind.length > 12 ? 30 : 36) + "px " + roundFont;
             ctx.fillText(year + " 年・" + kind, cx, y + 76);
 
             var charSize = ph > 520 ? 330 : 290;
@@ -2064,19 +2474,19 @@
             ctx.fillStyle = "#fff7ea";
             ctx.font = "700 42px " + roundFont;
             ctx.textBaseline = "middle";
-            ctx.fillText(kind.charAt(0), 0, 3);
+            ctx.fillText(kind.indexOf("今年") !== -1 ? "今" : "明", 0, 3);
             ctx.restore();
             ctx.textBaseline = "alphabetic";
           }
 
           var hasMascot = !!(mascot && mascotImg);
           if (now && next) {
-            panel(W / 2 - 440, 560, 640, 560, thisYear, "今年代表字", now, "#d95545");
-            panel(W / 2 + 440, 560, 640, 560, nextYear, "明年預測字", next, "#2f6f5c");
+            panel(W / 2 - 440, 560, 640, 560, thisYear, themePrefix() + "今年代表字", now, "#d95545");
+            panel(W / 2 + 440, 560, 640, 560, nextYear, themePrefix() + "明年預測字", next, "#2f6f5c");
           } else if (now) {
-            panel(hasMascot ? W / 2 - 300 : W / 2, 560, 760, 580, thisYear, "今年代表字", now, "#d95545");
+            panel(hasMascot ? W / 2 - 300 : W / 2, 560, 760, 580, thisYear, themePrefix() + "今年代表字", now, "#d95545");
           } else {
-            panel(hasMascot ? W / 2 - 300 : W / 2, 560, 760, 580, nextYear, "明年預測字", next, "#2f6f5c");
+            panel(hasMascot ? W / 2 - 300 : W / 2, 560, 760, 580, nextYear, themePrefix() + "明年預測字", next, "#2f6f5c");
           }
 
           if (hasMascot) {
@@ -2111,8 +2521,8 @@
 
           var a = document.createElement("a");
           a.download = (now && next)
-            ? "代表字名片小卡-" + thisYear + now.char + "-" + nextYear + next.char + ".png"
-            : "代表字名片小卡-" + (now ? thisYear + now.char : nextYear + next.char) + ".png";
+            ? "代表字名片小卡-" + themeLabel() + "主題-" + thisYear + now.char + "-" + nextYear + next.char + ".png"
+            : "代表字名片小卡-" + themeLabel() + "主題-" + (now ? thisYear + now.char : nextYear + next.char) + ".png";
           a.href = canvas.toDataURL("image/png");
           document.body.appendChild(a);
           a.click();
@@ -2341,6 +2751,98 @@
         ]}
       ];
 
+
+      /* 聖經金句需求主題題庫：每個主題今年 6 題＋明年 6 題，經文依主題標籤優先挑選 */
+      var BIBLE_THEME_QUESTIONS = normalizeQuestions({
+        family: [
+          ["回想今年，家裡的事讓你的心最常是哪一種感覺？", ["很累，照顧家人又忙自己的事|comfort", "心裡不安，擔心爸媽身體|peace", "有點憂悶，覺得家裡看不到變化|hope", "雖然忙，常常覺得被家人照顧|gratitude"]],
+          ["今年家裡遇到難處時，你最常怎麼走過來？", ["咬著牙撐下去，一步一步處理|strength", "有家人陪我說話，心就安定下來|comfort", "先放下、重新整理，換個方式再開始|renewal", "告訴自己再等一下，事情會慢慢變好|hope"]],
+          ["今年家裡哪個畫面，你到現在還記得？", ["全家吃飯聊天，笑得很開心|gratitude", "半夜醒來，為家人禱告後心安靜下來|peace", "搬家或家裡大改變，重新適應|renewal", "一起熬過一件難事，終於鬆一口氣|strength"]],
+          ["今年家裡最讓你掛心的一件事，比較像哪一種？", ["心裡有傷，常常想起某位家人|comfort", "等檢查結果或一個回覆，等了很久|hope", "身體和心都很累，力氣快用完了|strength", "想改變家裡氣氛，卻不知道從哪開始|renewal"]],
+          ["今年假日回家，你最需要的是什麼？", ["睡到自然醒，安安靜靜休息|peace", "陪家人吃飯，謝謝身邊的人|gratitude", "帶家人出門走走，看看新的風景|renewal", "有人陪我說說話，不要一個人悶著|comfort"]],
+          ["回頭看今年，你最想對自己說哪一句話？", ["你已經很努力了，可以休息了|peace", "謝謝你沒有放棄，撐過來了|strength", "明年家裡會不一樣的，要有盼望|hope", "謝謝今年陪我的每一位家人|gratitude"]],
+          ["明年，你最想先為家裡哪件事禱告或許願？", ["家人平安健康，常常相聚|family", "身體健康、睡得好，有精神過日子|health", "知道下一步該怎麼照顧家人|guidance", "心裡的夢想，能一步一步實現|dream"]],
+          ["明年家裡遇到新的挑戰，你希望自己怎麼做？", ["勇敢一點，不要先害怕|courage", "先安靜想想，找對方向再出發|guidance", "和家人商量，一起面對|family", "把計畫交託出去，安心去做|dream"]],
+          ["明年你想要的家裡日常畫面，是哪一種？", ["出門回家都平安，心裡很踏實|blessing", "每天有精神運動、吃飯、睡覺|health", "家裡有笑聲，親人常常來坐坐|family", "一步一步朝目標前進，看見成果|dream"]],
+          ["明年你最想收到哪一種祝福？", ["所做的事順利，心願被成就|blessing", "膽子變大，敢做以前不敢做的事|courage", "身體不舒服慢慢好起來|health", "站在岔路口時，知道該選哪一邊|guidance"]],
+          ["想在手機桌布放一句話提醒明年的自己，你會選？", ["「不要害怕，我必幫助你」|courage", "「你出也蒙福，入也蒙福」|blessing", "「喜樂的心乃是良藥」|health", "「不灰心，到了時候就要收成」|dream"]],
+          ["明年年底，你最希望手機相簿裡有什麼照片？", ["全家人平安一起吃飯的合照|family", "站在新地方、走上新路的風景照|guidance", "目標達成那天，自己的笑臉|dream", "和親人一起完成一件事的合照|blessing"]]
+        ],
+        friend: [
+          ["回想今年，朋友的事讓你的心最常是哪一種感覺？", ["很累，陪朋友處理很多事|comfort", "心裡不安，擔心朋友漸漸疏遠|peace", "有點憂悶，覺得友情看不到變化|hope", "雖然忙，常常覺得被朋友照顧|gratitude"]],
+          ["今年朋友遇到難處時，你最常怎麼陪他？", ["陪他一步一步把事情做完|strength", "聽他說話，讓他的心安定下來|comfort", "陪他重新整理，換個方式再開始|renewal", "告訴他再等一下，事情會慢慢變好|hope"]],
+          ["今年哪個朋友畫面，你到現在還記得？", ["吃飯聊天，笑得很開心|gratitude", "半夜聊心事，心忽然安靜下來|peace", "朋友搬家或換工作，重新適應|renewal", "一起完成一件難事，終於鬆一口氣|strength"]],
+          ["今年朋友之間最讓你掛心的一件事，比較像哪一種？", ["心裡有傷，常常想起某位朋友|comfort", "等朋友回覆，等了很久|hope", "身體和心都很累，力氣快用完了|strength", "想修復一段關係，卻不知道從哪開始|renewal"]],
+          ["今年假日和朋友相處，你最需要的是什麼？", ["安安靜靜坐一下午，慢慢聊|peace", "謝謝朋友陪我吃飯聊天|gratitude", "去新地方走走，看看新的可能|renewal", "有人陪我說說話，不要一個人悶著|comfort"]],
+          ["回頭看今年，你最想對自己說哪一句話？", ["你已經很努力了，可以休息了|peace", "謝謝你沒有放棄朋友，撐過來了|strength", "明年友情會不一樣的，要有盼望|hope", "謝謝今年遇到的每一位朋友|gratitude"]],
+          ["明年，你最想先為朋友哪件事禱告或許願？", ["朋友平安健康，常常相聚|family", "身體健康、睡得好，有精神過日子|health", "知道下一步該往哪裡走|guidance", "心裡的夢想，能一步一步實現|dream"]],
+          ["明年朋友遇到新的挑戰，你希望自己怎麼做？", ["勇敢陪他，不要先害怕|courage", "先安靜想想，找對方向再出發|guidance", "和朋友商量，一起面對|family", "把計畫交託出去，安心去做|dream"]],
+          ["明年你想要的朋友日常畫面，是哪一種？", ["出門回家都平安，心裡很踏實|blessing", "每天有精神運動、吃飯、睡覺|health", "聚會有笑聲，朋友常常來作客|family", "一步一步朝目標前進，看見成果|dream"]],
+          ["明年你最想收到哪一種祝福？", ["所做的事順利，心願被成就|blessing", "膽子變大，敢做以前不敢做的事|courage", "身體不舒服慢慢好起來|health", "站在岔路口時，知道該選哪一邊|guidance"]],
+          ["想在手機桌布放一句話提醒明年的自己，你會選？", ["「不要害怕，我必幫助你」|courage", "「你出也蒙福，入也蒙福」|blessing", "「喜樂的心乃是良藥」|health", "「不灰心，到了時候就要收成」|dream"]],
+          ["明年年底，你最希望手機相簿裡有什麼照片？", ["和朋友平安一起吃飯的合照|family", "站在新地方、走上新路的風景照|guidance", "目標達成那天，自己的笑臉|dream", "和朋友一起完成一件事的合照|blessing"]]
+        ],
+        love: [
+          ["回想今年，感情讓你的心最常是哪一種感覺？", ["很累，在關係裡付出很多|comfort", "心裡不安，晚上常常想很多、睡不好|peace", "有點憂悶，覺得感情看不到變化|hope", "雖然忙，常常覺得被好好愛著|gratitude"]],
+          ["今年感情遇到難處時，你最常怎麼走過來？", ["咬著牙撐下去，一步一步處理|strength", "有人陪我說話，心就安定下來|comfort", "先放下、重新整理，換個方式再開始|renewal", "告訴自己再等一下，事情會慢慢變好|hope"]],
+          ["今年哪個感情畫面，你到現在還記得？", ["和喜歡的人吃飯聊天，笑得很開心|gratitude", "半夜醒來，心忽然安靜下來|peace", "關係有大改變，重新適應|renewal", "一起熬過一件難事，終於鬆一口氣|strength"]],
+          ["今年感情最讓你掛心的一件事，比較像哪一種？", ["心裡有傷，常常想起某個人|comfort", "等一個回覆，等了很久|hope", "身體和心都很累，力氣快用完了|strength", "想改變關係，卻不知道從哪開始|renewal"]],
+          ["今年假日，你最需要的是什麼？", ["睡到自然醒，安安靜靜休息|peace", "謝謝身邊陪我的人|gratitude", "去新地方走走，看看新的可能|renewal", "有人陪我說說話，不要一個人悶著|comfort"]],
+          ["回頭看今年，你最想對自己說哪一句話？", ["你已經很努力了，可以休息了|peace", "謝謝你沒有放棄，撐過來了|strength", "明年感情會不一樣的，要有盼望|hope", "謝謝今年遇到的每一個人|gratitude"]],
+          ["明年，你最想先為感情哪件事禱告或許願？", ["喜歡的人平安健康，常常相聚|family", "身體健康、睡得好，有精神過日子|health", "知道感情下一步該往哪裡走|guidance", "心裡的夢想，能一步一步實現|dream"]],
+          ["明年感情遇到新的挑戰，你希望自己怎麼做？", ["勇敢一點，不要先害怕|courage", "先安靜想想，找對方向再出發|guidance", "和對方商量，一起面對|family", "把計畫交託出去，安心去做|dream"]],
+          ["明年你想要的感情日常畫面，是哪一種？", ["出門回家都平安，心裡很踏實|blessing", "每天有精神運動、吃飯、睡覺|health", "家裡有笑聲，朋友常常來作客|family", "一步一步朝目標前進，看見成果|dream"]],
+          ["明年你最想收到哪一種祝福？", ["所做的事順利，心願被成就|blessing", "膽子變大，敢做以前不敢做的事|courage", "身體不舒服慢慢好起來|health", "站在岔路口時，知道該選哪一邊|guidance"]],
+          ["想在手機桌布放一句話提醒明年的自己，你會選？", ["「不要害怕，我必幫助你」|courage", "「你出也蒙福，入也蒙福」|blessing", "「喜樂的心乃是良藥」|health", "「不灰心，到了時候就要收成」|dream"]],
+          ["明年年底，你最希望手機相簿裡有什麼照片？", ["和喜歡的人平安一起吃飯的合照|family", "站在新地方、走上新路的風景照|guidance", "目標達成那天，自己的笑臉|dream", "和喜歡的人一起完成一件事的合照|blessing"]]
+        ],
+        work: [
+          ["回想今年，學業或工作讓你的心最常是哪一種感覺？", ["很累，事情一件接一件，只想好好休息|comfort", "心裡不安，晚上常常想很多、睡不好|peace", "有點憂悶，覺得努力看不到成果|hope", "雖然忙，常常覺得被幫助、很感謝|gratitude"]],
+          ["今年學業或工作遇到難處時，你最常怎麼走過來？", ["咬著牙撐下去，一步一步把事情做完|strength", "有人陪我說話，心就安定下來|comfort", "先放下、重新整理，換個方式再開始|renewal", "告訴自己再等一下，事情會慢慢變好|hope"]],
+          ["今年哪個畫面，你到現在還記得？", ["和同學或同事吃飯聊天，笑得很開心|gratitude", "半夜醒來，心忽然安靜下來|peace", "換課程、換工作或到新環境，重新適應|renewal", "完成一件很難的事，終於鬆一口氣|strength"]],
+          ["今年學業或工作最讓你掛心的一件事，比較像哪一種？", ["心裡有傷，常常想起某次失敗|comfort", "等考試或案子結果，等了很久|hope", "身體和心都很疲憊，力氣快用完了|strength", "想換方向，卻不知道從哪開始|renewal"]],
+          ["今年假日，你最需要的是什麼？", ["睡到自然醒，安安靜靜休息|peace", "陪家人朋友吃飯，謝謝身邊的人|gratitude", "出門走走，看看新的風景和可能|renewal", "有人陪我說說話，不要一個人悶著|comfort"]],
+          ["回頭看今年，你最想對自己說哪一句話？", ["你已經很努力了，可以休息了|peace", "謝謝你沒有放棄，撐過來了|strength", "明年會不一樣的，要有盼望|hope", "謝謝今年幫助我的每一個人|gratitude"]],
+          ["明年，你最想先為學業或工作哪件事禱告或許願？", ["同學或同事平安，合作順利|family", "身體健康、睡得好，有精神過日子|health", "知道下一步該往哪裡走|guidance", "心裡的夢想，能一步一步實現|dream"]],
+          ["明年學業或工作遇到新的挑戰，你希望自己怎麼做？", ["勇敢一點，不要先害怕|courage", "先安靜想想，找對方向再出發|guidance", "和同學或同事商量，一起面對|family", "把計畫交託出去，安心去做|dream"]],
+          ["明年你想要的日常畫面，是哪一種？", ["出門回家都平安，心裡很踏實|blessing", "每天有精神運動、吃飯、睡覺|health", "家裡有笑聲，朋友常常來作客|family", "一步一步朝目標前進，看見成果|dream"]],
+          ["明年你最想收到哪一種祝福？", ["所做的事順利，心願被成就|blessing", "膽子變大，敢做以前不敢做的事|courage", "身體不舒服慢慢好起來|health", "站在岔路口時，知道該選哪一邊|guidance"]],
+          ["想在手機桌布放一句話提醒明年的自己，你會選？", ["「不要害怕，我必幫助你」|courage", "「你出也蒙福，入也蒙福」|blessing", "「喜樂的心乃是良藥」|health", "「不灰心，到了時候就要收成」|dream"]],
+          ["明年年底，你最希望手機相簿裡有什麼照片？", ["和團隊平安一起吃飯的合照|family", "站在新地方、走上新路的風景照|guidance", "目標達成那天，自己的笑臉|dream", "和夥伴一起完成一件事的合照|blessing"]]
+        ],
+        health: [
+          ["回想今年，身體讓你的心最常是哪一種感覺？", ["很累，只想好好休息|comfort", "心裡不安，晚上常常睡不好|peace", "有點憂悶，覺得身體看不到變化|hope", "雖然忙，常常覺得被照顧、很感謝|gratitude"]],
+          ["今年身體不舒服時，你最常怎麼走過來？", ["咬著牙撐下去，一步一步養回來|strength", "有人陪我看醫生，心就安定下來|comfort", "調整作息，重新開始|renewal", "告訴自己再等一下，身體會慢慢變好|hope"]],
+          ["今年哪個畫面，你到現在還記得？", ["和家人朋友吃飯聊天，笑得很開心|gratitude", "睡了一個好覺，心忽然安靜下來|peace", "開始運動，重新適應新作息|renewal", "生病後慢慢好起來，終於鬆一口氣|strength"]],
+          ["今年健康最讓你掛心的一件事，比較像哪一種？", ["心裡有傷，身體也跟著累|comfort", "等檢查結果，等了很久|hope", "身體和心都很疲憊，力氣快用完了|strength", "想改變習慣，卻不知道從哪開始|renewal"]],
+          ["今年假日，你最需要的是什麼？", ["睡到自然醒，安安靜靜休息|peace", "陪家人吃飯，謝謝身邊的人|gratitude", "出門散步，看看新的風景|renewal", "有人陪我說說話，不要一個人悶著|comfort"]],
+          ["回頭看今年，你最想對自己說哪一句話？", ["你已經很努力了，可以休息了|peace", "謝謝你沒有放棄身體，撐過來了|strength", "明年會更健康的，要有盼望|hope", "謝謝今年照顧我的每一個人|gratitude"]],
+          ["明年，你最想先為健康哪件事禱告或許願？", ["家人朋友平安健康，常常相聚|family", "身體健康、睡得好，有精神過日子|health", "知道該怎麼照顧身體|guidance", "心裡的夢想，能一步一步實現|dream"]],
+          ["明年身體遇到新的挑戰，你希望自己怎麼做？", ["勇敢一點，不要先害怕|courage", "先安靜想想，找對方向再出發|guidance", "和家人朋友商量，一起面對|family", "把計畫交託出去，安心去做|dream"]],
+          ["明年你想要的日常畫面，是哪一種？", ["出門回家都平安，心裡很踏實|blessing", "每天有精神運動、吃飯、睡覺|health", "家裡有笑聲，朋友常常來作客|family", "一步一步朝目標前進，看見成果|dream"]],
+          ["明年你最想收到哪一種祝福？", ["所做的事順利，心願被成就|blessing", "膽子變大，敢做以前不敢做的事|courage", "身體不舒服慢慢好起來|health", "站在岔路口時，知道該選哪一邊|guidance"]],
+          ["想在手機桌布放一句話提醒明年的自己，你會選？", ["「不要害怕，我必幫助你」|courage", "「你出也蒙福，入也蒙福」|blessing", "「喜樂的心乃是良藥」|health", "「不灰心，到了時候就要收成」|dream"]],
+          ["明年年底，你最希望手機相簿裡有什麼照片？", ["全家人平安一起吃飯的合照|family", "站在新地方、走上新路的風景照|guidance", "目標達成那天，自己的笑臉|dream", "和朋友一起完成一件事的合照|blessing"]]
+        ],
+        growth: [
+          ["回想今年，你的心最常是哪一種感覺？", ["很累，事情一件接一件，只想好好休息|comfort", "心裡不安，晚上常常想很多、睡不好|peace", "有點憂悶，覺得日子看不到變化|hope", "雖然忙，常常覺得被照顧、很感謝|gratitude"]],
+          ["今年遇到難處時，你最常怎麼走過來？", ["咬著牙撐下去，一步一步把事情做完|strength", "有人陪我說話，心就安定下來|comfort", "先放下、重新整理，換個方式再開始|renewal", "告訴自己再等一下，事情會慢慢變好|hope"]],
+          ["今年哪個畫面，你到現在還記得？", ["和家人朋友吃飯聊天，笑得很開心|gratitude", "半夜醒來，心忽然安靜下來|peace", "搬家、換工作或到新環境，重新適應|renewal", "完成一件很難的事，終於鬆一口氣|strength"]],
+          ["今年最讓你掛心的一件事，比較像哪一種？", ["心裡有傷，常常想起某個人或某件事|comfort", "等一個結果、一個回覆，等了很久|hope", "身體和心都很疲憊，力氣快用完了|strength", "想改變生活，卻不知道從哪開始|renewal"]],
+          ["今年假日，你最需要的是什麼？", ["睡到自然醒，安安靜靜休息|peace", "陪家人吃飯，謝謝身邊的人|gratitude", "出門走走，看看新的風景和可能|renewal", "有人陪我說說話，不要一個人悶著|comfort"]],
+          ["回頭看今年，你最想對自己說哪一句話？", ["你已經很努力了，可以休息了|peace", "謝謝你沒有放棄，撐過來了|strength", "明年會不一樣的，要有盼望|hope", "謝謝今年遇到的每一個人|gratitude"]],
+          ["明年，你最想先為哪件事禱告或許願？", ["家人朋友平安健康，常常相聚|family", "身體健康、睡得好，有精神過日子|health", "知道下一步該往哪裡走|guidance", "心裡的夢想，能一步一步實現|dream"]],
+          ["明年遇到新的挑戰，你希望自己怎麼做？", ["勇敢一點，不要先害怕|courage", "先安靜想想，找對方向再出發|guidance", "和家人朋友商量，一起面對|family", "把計畫交託出去，安心去做|dream"]],
+          ["明年你想要的日常畫面，是哪一種？", ["出門回家都平安，心裡很踏實|blessing", "每天有精神運動、吃飯、睡覺|health", "家裡有笑聲，朋友常常來作客|family", "一步一步朝目標前進，看見成果|dream"]],
+          ["明年你最想收到哪一種祝福？", ["所做的事順利，心願被成就|blessing", "膽子變大，敢做以前不敢做的事|courage", "身體不舒服慢慢好起來|health", "站在岔路口時，知道該選哪一邊|guidance"]],
+          ["想在手機桌布放一句話提醒明年的自己，你會選？", ["「不要害怕，我必幫助你」|courage", "「你出也蒙福，入也蒙福」|blessing", "「喜樂的心乃是良藥」|health", "「不灰心，到了時候就要收成」|dream"]],
+          ["明年年底，你最希望手機相簿裡有什麼照片？", ["全家人平安一起吃飯的合照|family", "站在新地方、走上新路的風景照|guidance", "目標達成那天，自己的笑臉|dream", "和朋友一起完成一件事的合照|blessing"]]
+        ]
+      });
+      function currentBibleQuestions() {
+        return (selectedTheme && BIBLE_THEME_QUESTIONS[selectedTheme]) || BIBLE_QUESTIONS;
+      }
+
       /* ---------- 分頁切換 ---------- */
       function switchTab(which) {
         var isBible = which === "bible";
@@ -2364,7 +2866,8 @@
         });
         el("bQuizHint").textContent = isElementary()
           ? "看不懂的字可以請大人念給你聽，點一個最像你的就好"
-          : "點選答案後自動進入下一題";
+          : themePrefix() + ageLabel() + "｜點選答案後自動進入下一題";
+        syncThemePills();
         renderBibleMascot();
       }
       function renderBibleMascot() {
@@ -2395,14 +2898,14 @@
       document.querySelectorAll(".b-age-pill").forEach(function (pill) {
         pill.addEventListener("click", function () {
           var age = pill.getAttribute("data-bage");
-          document.querySelectorAll(".age-pill:not(.b-age-pill)").forEach(function (mainPill) {
+          document.querySelectorAll(".age-pill[data-age]").forEach(function (mainPill) {
             if (mainPill.getAttribute("data-age") === age) mainPill.click();
           });
           syncBibleProfile();
           renderBibleSpread();
         });
       });
-      document.querySelectorAll(".age-pill:not(.b-age-pill)").forEach(function (pill) {
+      document.querySelectorAll(".age-pill[data-age]").forEach(function (pill) {
         pill.addEventListener("click", function () {
           syncBibleProfile();
           renderBibleSpread();
@@ -2448,7 +2951,7 @@
       function biblePageHTML(part, result) {
         var isNow = part === "now";
         var year = isNow ? thisYear : nextYear;
-        var kind = isNow ? "今年的金句" : "明年的金句";
+        var kind = themePrefix() + (isNow ? "今年的金句" : "明年的金句");
         var head = '<div class="page-head"><span class="page-year">' + year + ' 年</span>' +
           '<span class="page-kind">' + kind + "</span></div>";
         if (!result) {
@@ -2457,8 +2960,8 @@
             '<span class="ph-cross" aria-hidden="true">✝</span>' +
             '<span class="ph-title">' + kind + "</span>" +
             "<p>" + (isNow
-              ? "回答 6 道回顧今年的小題，為今年領受一節安慰與盼望的話。"
-              : "回答 6 道展望明年的小題，為明年領受一節祝福與引導的話。") + "</p>" +
+              ? "以「" + themeLabel() + "」主題、" + ageLabel() + "的情境，回答 6 道回顧今年的小題，為今年領受一節安慰與盼望的話。"
+              : "以「" + themeLabel() + "」主題、" + ageLabel() + "的情境，回答 6 道展望明年的小題，為明年領受一節祝福與引導的話。") + "</p>" +
             '<button class="btn-bible" type="button" data-bstart="' + part + '">點我開始・6 題</button>' +
             "</div>";
         }
@@ -2473,7 +2976,7 @@
           '<p class="verse-en">' + v.en + "</p>" +
           '<p class="verse-en-ref">— ' + v.enRef + " (King James Version)</p>" +
           '<div class="verse-note"><strong>給你的話｜</strong>' +
-          (isElementary() ? v.kid : v.note) + "</div>" +
+          (isElementary() ? v.kid : v.note) + contextSuffix(part) + "</div>" +
           '<button class="btn-ghost page-retake" type="button" data-bstart="' + part + '">這一邊再測一次</button>';
       }
       function renderBibleSpread() {
@@ -2497,14 +3000,14 @@
 
       function bLocalIndex() { return bCurrent - (bPart === "now" ? 0 : 6); }
       function renderBibleQuestion() {
-        var q = BIBLE_QUESTIONS[bCurrent];
+        var q = currentBibleQuestions()[bCurrent];
         var local = bLocalIndex();
-        el("bQuizSection").textContent =
+        el("bQuizSection").textContent = themePrefix() +
           (bPart === "now" ? "今年回顧・" + thisYear : "明年展望・" + nextYear);
         el("bQuizCount").textContent = "第 " + (local + 1) + " / 6 題";
         el("bProgressBar").style.width = (local / 6 * 100) + "%";
         el("bProgressWrap").setAttribute("aria-valuenow", String(local));
-        el("bQuestionText").textContent = q.text;
+        el("bQuestionText").textContent = adaptQuestion(q.text);
         var otherDone = bPart === "now" ? !!bNextResult : !!bNowResult;
         el("bBackBtn").disabled = local === 0 && !otherDone && !bNowResult && !bNextResult;
         el("bBackBtn").textContent = local === 0 ? "← 回聖經" : "← 上一題";
@@ -2519,7 +3022,7 @@
           mark.className = "mark";
           mark.textContent = MARKS[idx];
           var label = document.createElement("span");
-          label.textContent = opt.t;
+          label.textContent = adaptOption(opt.t, opt.cat);
           btn.appendChild(mark);
           btn.appendChild(label);
           btn.addEventListener("click", function () { chooseBible(idx); });
@@ -2558,9 +3061,10 @@
         var start = part === "now" ? 0 : 6;
         var scores = {}, lastSeen = {}, flavor = 0;
         themes.forEach(function (t) { scores[t.id] = 0; lastSeen[t.id] = -1; });
+        var questions = currentBibleQuestions();
         for (var i = start; i < start + 6; i++) {
           var optIdx = bAnswers[i];
-          var opt = BIBLE_QUESTIONS[i].options[optIdx];
+          var opt = questions[i].options[optIdx];
           scores[opt.cat] += (i === start) ? 3 : 2;
           lastSeen[opt.cat] = i;
           flavor += (i * 5 + optIdx * 7 + opt.cat.length) % 10;
@@ -2569,9 +3073,28 @@
           if (scores[b.id] !== scores[a.id]) return scores[b.id] - scores[a.id];
           return lastSeen[b.id] - lastSeen[a.id];
         });
+        flavor += themeHash();
         var top = ranked[0];
-        var verse = top.verses[(flavor + scores[top.id]) % top.verses.length];
-        return { theme: top, second: ranked[1], scores: scores, verse: verse };
+        var verse = null;
+        if (selectedTheme && selectedTheme !== "all") {
+          /* 優先從主題經文群挑選：先找有得分的傾向，再找全部傾向；經文原文不更動 */
+          for (var pass = 0; pass < 2 && !verse; pass++) {
+            for (var r = 0; r < ranked.length; r++) {
+              if (pass === 0 && scores[ranked[r].id] <= 0) continue;
+              var themed = ranked[r].verses.filter(function (v) {
+                return verseHasTheme(v.zhRef, part);
+              });
+              if (themed.length) {
+                top = ranked[r];
+                verse = themed[(flavor + scores[top.id]) % themed.length];
+                break;
+              }
+            }
+          }
+        }
+        if (!verse) verse = top.verses[(flavor + scores[top.id]) % top.verses.length];
+        var others = ranked.filter(function (t) { return t.id !== top.id; });
+        return { theme: top, second: others[0], scores: scores, verse: verse };
       }
       function startBiblePart(part) {
         bPart = part;
@@ -2621,15 +3144,15 @@
         if (!bNowResult && !bNextResult) return "";
         var nickname = getNickname();
         var mascot = currentMascot();
-        var lines = ["【" + (nickname ? nickname + "的聖經金句" : "我的聖經金句") + "】"];
+        var lines = ["【" + (nickname ? nickname + "的" : "我的") + themePrefix() + "聖經金句】", "年齡層：" + ageLabel() + "｜需求主題：" + themeLabel()];
         if (mascot) lines.push("Q 萌夥伴：" + mascot.label);
         function addPart(result, year, kind) {
-          lines.push(year + " 年" + kind + "（" + result.theme.word + " " + result.theme.zhuyin + "）");
+          lines.push(year + " 年" + themePrefix() + kind + "（" + result.theme.word + " " + result.theme.zhuyin + "）");
           lines.push(result.verse.zh);
           lines.push("——" + result.verse.zhRef + "（中文和合本）");
           lines.push(result.verse.en);
           lines.push("— " + result.verse.enRef + " (King James Version)");
-          lines.push(isElementary() ? result.verse.kid : result.verse.note);
+          lines.push((isElementary() ? result.verse.kid : result.verse.note) + contextSuffix(kind.indexOf("今年") !== -1 ? "now" : "next"));
         }
         if (bNowResult) addPart(bNowResult, thisYear, "今年金句");
         if (bNowResult && bNextResult) lines.push("");
@@ -2712,7 +3235,7 @@
           ctx.textAlign = "center";
           ctx.fillStyle = "#b9822e";
           ctx.font = "700 38px " + roundFont;
-          ctx.fillText("✝　聖 經 金 句　✝", W / 2, 140);
+          ctx.fillText("✝　" + themeLabel() + "主題・" + ageLabel() + "　✝", W / 2, 140);
           ctx.fillStyle = "#43302a";
           ctx.font = "900 58px " + roundFont;
           ctx.fillText(nickname ? nickname + "的金句" : "我的金句", W / 2, 216);
@@ -2721,7 +3244,7 @@
             var v = result.verse;
             var y = 292;
             ctx.fillStyle = "#a85a2a";
-            ctx.font = "700 36px " + roundFont;
+            ctx.font = "700 " + (kind.length > 12 ? 30 : 36) + "px " + roundFont;
             ctx.fillText(year + " 年・" + kind, cx, y);
             ctx.fillStyle = "#6b2230";
             ctx.font = "700 64px " + roundBig;
@@ -2745,12 +3268,12 @@
           }
           var hasMascot = !!(mascot && mascotImg);
           if (bNowResult && bNextResult) {
-            panel(W / 4 + 36, thisYear, "今年金句", bNowResult, 700);
-            panel(W * 3 / 4 - 36, nextYear, "明年金句", bNextResult, 700);
+            panel(W / 4 + 36, thisYear, themePrefix() + "今年金句", bNowResult, 700);
+            panel(W * 3 / 4 - 36, nextYear, themePrefix() + "明年金句", bNextResult, 700);
           } else if (bNowResult) {
-            panel(hasMascot ? W / 2 - 260 : W / 2, thisYear, "今年金句", bNowResult, 1020);
+            panel(hasMascot ? W / 2 - 260 : W / 2, thisYear, themePrefix() + "今年金句", bNowResult, 1020);
           } else {
-            panel(hasMascot ? W / 2 - 260 : W / 2, nextYear, "明年金句", bNextResult, 1020);
+            panel(hasMascot ? W / 2 - 260 : W / 2, nextYear, themePrefix() + "明年金句", bNextResult, 1020);
           }
           if (hasMascot) {
             var mx, my, ms;
@@ -2776,7 +3299,7 @@
           ctx.fillText("經文：中文和合本／King James Version　｜　" + copyrightText(), W / 2, 1002);
 
           var a = document.createElement("a");
-          a.download = "聖經金句名片小卡-" +
+          a.download = "聖經金句名片小卡-" + themeLabel() + "主題-" +
             (bNowResult ? thisYear + bNowResult.theme.word : "") +
             (bNowResult && bNextResult ? "-" : "") +
             (bNextResult ? nextYear + bNextResult.theme.word : "") + ".png";
