@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Huninn&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -44,6 +44,8 @@
         --paper-ink: #4a3228;
         --paper-muted: #8a6757;
         --radius: 22px;
+        /* 全站圓體：粉圓體為主，缺字依序退到其他圓體／黑體，絕不落回新細明體 */
+        --font-round: "Huninn", "jf-openhuninn", "Zen Maru Gothic", "M PLUS Rounded 1c", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
@@ -54,13 +56,13 @@
           radial-gradient(circle, rgba(185,130,46,.12) 1.8px, transparent 2.4px) 23px 23px/46px 46px,
           linear-gradient(180deg, #fff6ec 0%, #ffefe0 46%, #fff8f1 100%);
         color: var(--ink);
-        font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+        font-family: var(--font-round);
         line-height: 1.75;
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
         overflow-x: hidden;
       }
       .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px 72px; position: relative; }
-      button { font-family: inherit; cursor: pointer; min-height: 44px; }
+      button, input, select, textarea { font-family: inherit; cursor: pointer; min-height: 44px; }
       button:focus-visible, a:focus-visible { outline: 3px solid rgba(217,85,69,.55); outline-offset: 3px; }
       .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
@@ -94,7 +96,7 @@
       .result-grid.single { grid-template-columns: minmax(0, 560px); justify-content: center; }
       .tile::after { content: ""; position: absolute; inset: 9px; border: 1.5px dashed rgba(185,130,46,.45); border-radius: 18px; pointer-events: none; }
       .tile .year { font-size: 0.85rem; letter-spacing: 0.34em; text-indent: 0.34em; color: var(--paper-muted); font-weight: 700; }
-      .tile .big { font-family: "LXGW WenKai TC", "Noto Serif TC", serif; font-size: clamp(4.6rem, 15vw, 7rem); line-height: 1.15; font-weight: 700; color: #5a3d2e; }
+      .tile .big { font-family: var(--font-round); font-size: clamp(4.6rem, 15vw, 7rem); line-height: 1.15; font-weight: 700; color: #5a3d2e; }
       .tile .label { font-weight: 700; letter-spacing: 0.22em; text-indent: 0.22em; font-size: 0.92rem; }
       .tile .seal {
         position: absolute; right: 16px; bottom: 16px; width: 34px; height: 34px;
@@ -131,7 +133,7 @@
       .principle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
       .principle { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; box-shadow: 0 10px 24px rgba(190,110,70,.10); position: relative; overflow: hidden; }
       .principle .p-art { position: absolute; right: 12px; top: 12px; width: 46px; height: 46px; opacity: .95; }
-      .principle .num { font-family: "LXGW WenKai TC", serif; font-size: 1.9rem; color: var(--gold); line-height: 1; }
+      .principle .num { font-family: var(--font-round); font-size: 1.9rem; color: var(--gold); line-height: 1; }
       .principle h3 { margin: 10px 0 6px; font-size: 1.12rem; letter-spacing: 0.1em; }
       .principle p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
@@ -190,7 +192,7 @@
       .result-card .year { letter-spacing: 0.3em; font-weight: 700; color: var(--paper-muted); font-size: 0.92rem; }
       .result-card .kind { background: var(--seal); color: #fff7ea; border-radius: 8px; padding: 3px 12px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.2em; text-indent: 0.2em; transform: rotate(-2deg); }
       .result-card.next-card .kind { background: var(--mint-ink); }
-      .result-card .big-char { font-family: "LXGW WenKai TC", "Noto Serif TC", serif; font-size: clamp(6rem, 18vw, 8.5rem); line-height: 1.18; text-align: center; font-weight: 700; margin: 6px 0 0; color: #5a3d2e; }
+      .result-card .big-char { font-family: var(--font-round); font-size: clamp(6rem, 18vw, 8.5rem); line-height: 1.18; text-align: center; font-weight: 700; margin: 6px 0 0; color: #5a3d2e; }
       .result-card .gloss { text-align: center; font-size: 1.12rem; font-weight: 700; letter-spacing: 0.08em; margin: 0 0 4px; }
       .result-card .trait-line { text-align: center; margin: 10px 0 18px; }
       .chip { display: inline-block; border: 1.5px solid rgba(138,103,87,.4); border-radius: 999px; padding: 2px 14px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; margin: 0 3px; color: #6d4c3d; background: rgba(255,255,255,.6); }
@@ -231,7 +233,7 @@
       .result.show .card-art { animation: companionBob 3.2s ease-in-out infinite; }
       .result.show .next-card .card-art { animation-delay: -1.6s; }
 
-      /* 大字舞台：旋轉光環 + 兩側會動的小夥伴 + 揭曉星芒 */
+      /* 大字舞台：旋轉光環 + 兩側會動的小玩伴 + 揭曉星芒 */
       .char-stage { position: relative; }
       .char-stage::before, .char-stage::after {
         content: ""; position: absolute; left: 50%; top: 50%;
@@ -351,7 +353,7 @@
       .big-char { display: flex; align-items: center; justify-content: center; }
       .zhuyin {
         display: inline-flex; flex-direction: column; align-items: center;
-        font-family: "Noto Serif TC", serif; font-weight: 700;
+        font-family: var(--font-round); font-weight: 700;
         font-size: 1.35rem; line-height: 1.12; color: #a85a2a;
         margin-left: 0.35rem; letter-spacing: 0;
       }
@@ -458,7 +460,7 @@
       }
       .book-inner { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 36px 30px 36px 44px; }
       .book-cross { font-size: 2.6rem; line-height: 1; color: #e9b44c; text-shadow: 0 2px 10px rgba(233,180,76,.55); }
-      .book-title { font-family: "LXGW WenKai TC", "Noto Serif TC", serif; font-size: clamp(4.2rem, 16vw, 5.6rem); font-weight: 700; letter-spacing: 0.28em; text-indent: 0.28em; line-height: 1.15; color: #f6d9a8; text-shadow: 0 3px 14px rgba(0,0,0,.4); }
+      .book-title { font-family: var(--font-round); font-size: clamp(4.2rem, 16vw, 5.6rem); font-weight: 900; letter-spacing: 0.28em; text-indent: 0.28em; line-height: 1.15; color: #f6d9a8; text-shadow: 0 3px 14px rgba(0,0,0,.4); }
       .book-sub { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.5em; text-indent: 0.5em; color: #ffe9b8; }
       .book-en { font-size: 0.8rem; letter-spacing: 0.42em; text-indent: 0.42em; color: rgba(246,217,168,.75); }
       .book-hint { margin-top: 14px; background: rgba(246,217,168,.16); border: 1.5px dashed rgba(246,217,168,.65); color: #ffe9b8; border-radius: 999px; padding: 5px 20px; font-weight: 700; letter-spacing: 0.16em; font-size: 0.92rem; animation: bob 3.2s ease-in-out infinite; }
@@ -481,7 +483,7 @@
       .page-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
       .page-placeholder { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; padding: 26px 6px; }
       .page-placeholder .ph-cross { font-size: 2.2rem; color: #c9a24b; }
-      .page-placeholder .ph-title { font-family: "LXGW WenKai TC", serif; font-size: 1.9rem; font-weight: 700; letter-spacing: 0.14em; color: #5a3d2e; }
+      .page-placeholder .ph-title { font-family: var(--font-round); font-size: 1.9rem; font-weight: 700; letter-spacing: 0.14em; color: #5a3d2e; }
       .page-placeholder p { margin: 0; color: var(--muted); max-width: 300px; }
       .btn-bible {
         background: #6b2230; color: #ffe9b8; border: none; border-radius: 999px;
@@ -490,13 +492,13 @@
       }
       .btn-bible:hover { background: #7d2a3a; transform: translateY(-2px); }
       .verse-theme { text-align: center; margin: 20px 0 4px; }
-      .verse-theme .vt-word { font-family: "LXGW WenKai TC", serif; font-size: 2rem; font-weight: 700; color: #6b2230; letter-spacing: 0.18em; }
+      .verse-theme .vt-word { font-family: var(--font-round); font-size: 2rem; font-weight: 700; color: #6b2230; letter-spacing: 0.18em; }
       .verse-theme .vt-zhuyin { color: #a85a2a; font-weight: 700; letter-spacing: 0.3em; font-size: 0.95rem; }
       body[data-age="elementary"] .verse-theme .vt-zhuyin { font-size: 1.25rem; }
       .verse-zh { font-size: 1.22rem; font-weight: 700; line-height: 1.95; color: #43302a; margin: 14px 0 8px; }
       body[data-age="elementary"] .verse-zh { font-size: 1.38rem; }
       .verse-ref { color: #8a6a1f; font-weight: 700; letter-spacing: 0.12em; margin: 0 0 14px; }
-      .verse-en { color: #6d5a4d; font-style: italic; line-height: 1.75; margin: 0 0 6px; font-size: 0.98rem; }
+      .verse-en { color: #6d5a4d; font-style: normal; line-height: 1.75; margin: 0 0 6px; font-size: 0.98rem; }
       .verse-en-ref { color: #9a7a6a; font-size: 0.86rem; letter-spacing: 0.08em; margin: 0 0 16px; }
       .verse-note { margin-top: auto; background: rgba(255,255,255,.62); border: 1px dashed rgba(185,130,46,.55); border-radius: 14px; padding: 13px 17px; font-size: 0.96rem; }
       .verse-note strong { color: #6b2230; letter-spacing: 0.1em; }
@@ -1645,7 +1647,7 @@
         el("celebration").innerHTML = "";
       }
 
-      /* 選出之後的慶祝：彩帶花瓣灑落 + 兩個字周圍星芒迸發（兩側小夥伴由 CSS 持續律動） */
+      /* 選出之後的慶祝：彩帶花瓣灑落 + 兩個字周圍星芒迸發（兩側小玩伴由 CSS 持續律動） */
       var celebrationTimer = null;
       function launchCelebration() {
         var layer = el("celebration");
@@ -1895,7 +1897,7 @@
         }
         ctx.save();
         ctx.fillStyle = color;
-        ctx.font = "700 " + size + "px \"Noto Serif TC\", serif";
+        ctx.font = "700 " + size + "px " + '"Huninn", "jf-openhuninn", "Zen Maru Gothic", "PingFang TC", "Microsoft JhengHei", sans-serif';
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         var lh = size * 1.12;
@@ -1905,7 +1907,7 @@
         });
         if (tone) {
           ctx.fillStyle = "#d95545";
-          ctx.font = "900 " + Math.round(size * 0.78) + "px \"Noto Serif TC\", serif";
+          ctx.font = "900 " + Math.round(size * 0.78) + "px " + '"Huninn", "jf-openhuninn", "Zen Maru Gothic", "PingFang TC", "Microsoft JhengHei", sans-serif';
           ctx.fillText(tone, x + size * 0.82, startY + (symbols.length - 1) * lh - size * 0.28);
         }
         ctx.restore();
@@ -1988,8 +1990,8 @@
           var canvas = document.createElement("canvas");
           canvas.width = W; canvas.height = H;
           var ctx = canvas.getContext("2d");
-          var serif = '"Noto Serif TC", serif';
-          var kai = '"LXGW WenKai TC", "Noto Serif TC", serif';
+          var roundFont = '"Huninn", "jf-openhuninn", "Zen Maru Gothic", "M PLUS Rounded 1c", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif';
+          var roundBig = '"Huninn", "jf-openhuninn", "Zen Maru Gothic", "M PLUS Rounded 1c", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif';
 
           ctx.fillStyle = "#fff4e8";
           ctx.fillRect(0, 0, W, H);
@@ -2012,10 +2014,10 @@
           ctx.textAlign = "center";
           ctx.textBaseline = "alphabetic";
           ctx.fillStyle = "#b9822e";
-          ctx.font = "700 40px " + serif;
+          ctx.font = "700 40px " + roundFont;
           ctx.fillText("年 度 代 表 字", W / 2, 128);
           ctx.fillStyle = "#4a3228";
-          ctx.font = "900 64px " + serif;
+          ctx.font = "900 64px " + roundFont;
           ctx.fillText(nickname ? nickname + "的一字" : "我的一字", W / 2, 208);
 
           function panel(cx, cy, pw, ph, year, kind, result, accent) {
@@ -2033,22 +2035,22 @@
             ctx.setLineDash([]);
 
             ctx.fillStyle = "#8a6757";
-            ctx.font = "700 38px " + serif;
+            ctx.font = "700 38px " + roundFont;
             ctx.fillText(year + " 年・" + kind, cx, y + 76);
 
             var charSize = ph > 520 ? 330 : 290;
             ctx.fillStyle = "#5a3d2e";
-            ctx.font = "700 " + charSize + "px " + kai;
+            ctx.font = "700 " + charSize + "px " + roundBig;
             ctx.textBaseline = "middle";
             ctx.fillText(result.char, cx - 34, cy - 36);
             ctx.textBaseline = "alphabetic";
             drawZhuyinCanvas(ctx, result.zhuyin, cx + charSize * 0.62, cy - 36, 54, "#a85a2a");
 
             ctx.fillStyle = accent;
-            ctx.font = "700 40px " + serif;
+            ctx.font = "700 40px " + roundFont;
             ctx.fillText("「" + result.char + "」（" + result.zhuyin + "）", cx, y + ph - 128);
             ctx.fillStyle = "#6d4c3d";
-            ctx.font = "600 34px " + serif;
+            ctx.font = "600 34px " + roundFont;
             wrapText(ctx, result.gloss, cx, y + ph - 76, pw - 110, 42);
 
             /* 印章 */
@@ -2060,7 +2062,7 @@
             if (ctx.roundRect) ctx.roundRect(-38, -38, 76, 76, 12); else ctx.rect(-38, -38, 76, 76);
             ctx.fill();
             ctx.fillStyle = "#fff7ea";
-            ctx.font = "700 42px " + serif;
+            ctx.font = "700 42px " + roundFont;
             ctx.textBaseline = "middle";
             ctx.fillText(kind.charAt(0), 0, 3);
             ctx.restore();
@@ -2092,19 +2094,19 @@
             ctx.restore();
             ctx.drawImage(mascotImg, mx - ms / 2, my - ms / 2, ms, ms);
             ctx.fillStyle = "#6d4c3d";
-            ctx.font = "700 38px " + serif;
+            ctx.font = "700 38px " + roundFont;
             var caption = (nickname ? nickname + "的夥伴・" : "我的夥伴・") + mascot.label;
             ctx.fillText(caption, mx, my + ms / 2 + 66);
           }
 
           ctx.fillStyle = "#7d5a4d";
-          ctx.font = "400 36px " + serif;
+          ctx.font = "400 36px " + roundFont;
           var blessing = next
             ? "明年，願你" + next.gloss + "。"
             : "今年，謝謝這麼努力的你。";
           ctx.fillText(blessing, W / 2, 934);
           ctx.fillStyle = "#9a7a6a";
-          ctx.font = "400 30px " + serif;
+          ctx.font = "400 30px " + roundFont;
           ctx.fillText("一字一年 ・ 為自己留下註腳　｜　" + copyrightText(), W / 2, 992);
 
           var a = document.createElement("a");
@@ -2684,8 +2686,8 @@
           var canvas = document.createElement("canvas");
           canvas.width = W; canvas.height = H;
           var ctx = canvas.getContext("2d");
-          var serif = '"Noto Serif TC", serif';
-          var kai = '"LXGW WenKai TC", "Noto Serif TC", serif';
+          var roundFont = '"Huninn", "jf-openhuninn", "Zen Maru Gothic", "M PLUS Rounded 1c", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif';
+          var roundBig = '"Huninn", "jf-openhuninn", "Zen Maru Gothic", "M PLUS Rounded 1c", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif';
           ctx.fillStyle = "#5e1c29";
           ctx.fillRect(0, 0, W, H);
           ctx.fillStyle = "#fff8e7";
@@ -2709,35 +2711,35 @@
           }
           ctx.textAlign = "center";
           ctx.fillStyle = "#b9822e";
-          ctx.font = "700 38px " + serif;
+          ctx.font = "700 38px " + roundFont;
           ctx.fillText("✝　聖 經 金 句　✝", W / 2, 140);
           ctx.fillStyle = "#43302a";
-          ctx.font = "900 58px " + serif;
+          ctx.font = "900 58px " + roundFont;
           ctx.fillText(nickname ? nickname + "的金句" : "我的金句", W / 2, 216);
 
           function panel(cx, year, kind, result, pw) {
             var v = result.verse;
             var y = 292;
             ctx.fillStyle = "#a85a2a";
-            ctx.font = "700 36px " + serif;
+            ctx.font = "700 36px " + roundFont;
             ctx.fillText(year + " 年・" + kind, cx, y);
             ctx.fillStyle = "#6b2230";
-            ctx.font = "700 64px " + kai;
+            ctx.font = "700 64px " + roundBig;
             ctx.fillText(result.theme.word, cx, y + 84);
             ctx.fillStyle = "#a85a2a";
-            ctx.font = "700 32px " + serif;
+            ctx.font = "700 32px " + roundFont;
             ctx.fillText(result.theme.zhuyin, cx, y + 132);
             ctx.fillStyle = "#43302a";
-            ctx.font = "700 40px " + serif;
+            ctx.font = "700 40px " + roundFont;
             var afterZh = wrapText(ctx, v.zh, cx, y + 196, pw, 56);
             ctx.fillStyle = "#8a6a1f";
-            ctx.font = "700 34px " + serif;
+            ctx.font = "700 34px " + roundFont;
             ctx.fillText("——" + v.zhRef + "（中文和合本）", cx, afterZh + 16);
             ctx.fillStyle = "#6d5a4d";
-            ctx.font = "italic 30px Georgia, serif";
+            ctx.font = "30px " + roundFont;
             var afterEn = wrapWords(ctx, v.en, cx, afterZh + 78, pw, 40);
             ctx.fillStyle = "#9a7a6a";
-            ctx.font = "28px Georgia, serif";
+            ctx.font = "28px " + roundFont;
             ctx.fillText("— " + v.enRef + " (KJV)", cx, afterEn + 8);
             return afterEn + 8;
           }
@@ -2765,12 +2767,12 @@
             ctx.restore();
             ctx.drawImage(mascotImg, mx - ms / 2, my - ms / 2, ms, ms);
             ctx.fillStyle = "#6d4c3d";
-            ctx.font = "700 34px " + serif;
+            ctx.font = "700 34px " + roundFont;
             ctx.fillText((nickname ? nickname + "的夥伴・" : "我的夥伴・") + mascot.label,
               mx, my + ms / 2 + 58);
           }
           ctx.fillStyle = "#9a7a6a";
-          ctx.font = "400 29px " + serif;
+          ctx.font = "400 29px " + roundFont;
           ctx.fillText("經文：中文和合本／King James Version　｜　" + copyrightText(), W / 2, 1002);
 
           var a = document.createElement("a");
