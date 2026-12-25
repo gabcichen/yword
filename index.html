@@ -351,29 +351,43 @@
       .theme-pill[aria-pressed="true"] { background: #dff0e8; border-color: var(--mint-ink); color: var(--mint-ink); }
       .profile-note { margin: 10px 0 0; color: var(--faint); font-size: 0.84rem; }
 
-      /* ---------- 注音（直式，緊貼大字右側，像字典標音）＋拼音・英文字 ---------- */
+      /* ---------- 注音（國小課本式逐字標音：每字右側直式注音）＋拼音・英文字 ---------- */
       .big-char { display: flex; align-items: center; justify-content: center; }
       .big-char .char-glyph { line-height: 1.18; }
       .zhuyin {
         display: inline-flex; flex-direction: column; align-items: center;
         font-family: var(--font-round); font-weight: 700;
         font-size: 1.5rem; line-height: 1.12; color: #a85a2a;
-        margin-left: 0.08em; letter-spacing: 0; flex: 0 0 auto;
+        margin-left: 0.06em; margin-right: 0.68em; letter-spacing: 0; flex: 0 0 auto;
       }
-      .pron-line {
-        text-align: center; margin: 2px 0 6px; color: #8a6757;
-        font-size: 1.02rem; font-weight: 700; letter-spacing: 0.06em;
-      }
-      .pron-line .pron-pinyin { color: #a85a2a; }
-      .pron-line .pron-en { color: #6d4c3d; }
-      .next-card .pron-line .pron-pinyin { color: var(--mint-ink); }
-      body[data-age="elementary"] .pron-line { font-size: 1.18rem; }
       .zhuyin .zy { position: relative; display: block; }
+      /* 聲調標在最後一個注音符號的右上方（輕聲點在第一個符號上方） */
       .zhuyin .tone {
-        position: absolute; right: -0.95em; top: 50%; transform: translateY(-58%);
-        font-size: 0.72em; color: var(--seal); font-weight: 900;
+        position: absolute; left: calc(100% + 0.04em); top: -0.3em;
+        font-size: 0.78em; line-height: 1; color: var(--seal); font-weight: 900;
+      }
+      .zhuyin .tone-neutral {
+        left: 50%; top: -0.82em; transform: translateX(-50%);
       }
       body[data-age="elementary"] .zhuyin { font-size: 2rem; color: #b03a2c; }
+      /* 逐字標音詞：安（ㄢ）慰（ㄨㄟˋ），每字右側緊貼自己的直式注音 */
+      .zy-word { display: inline-flex; align-items: center; justify-content: center; }
+      .zy-char { display: inline-flex; align-items: center; }
+      .zy-char + .zy-char { margin-left: 0.14em; }
+      .zy-char .zy-glyph { line-height: 1.15; }
+      .zy-char .zhuyin { font-size: 0.42em; line-height: 1.08; margin-left: 0.1em; margin-right: 0.6em; }
+      body[data-age="elementary"] .zy-char .zhuyin { font-size: 0.5em; color: #b03a2c; }
+      /* 拼音・英文：字／詞正下方清楚顯示，不可太小 */
+      .pron-line {
+        text-align: center; margin: 4px auto 8px; color: #6d4c3d;
+        font-size: 1.16rem; font-weight: 800; letter-spacing: 0.05em; line-height: 1.5;
+      }
+      .pron-line .pron-label { color: #8a6757; font-size: 0.86em; font-weight: 700; }
+      .pron-line .pron-pinyin { color: #a85a2a; }
+      .pron-line .pron-en { color: #6b2230; }
+      .next-card .pron-line .pron-pinyin { color: var(--mint-ink); }
+      .next-card .pron-line .pron-en { color: var(--mint-ink); }
+      body[data-age="elementary"] .pron-line { font-size: 1.32rem; }
       body[data-age="elementary"] .option { font-size: 1.12rem; }
       body[data-age="elementary"] .question { font-size: clamp(1.45rem, 4.5vw, 1.8rem); }
       body[data-age="elementary"] .result-card .feedback { font-size: 1.08rem; }
@@ -503,13 +517,28 @@
         box-shadow: 0 10px 24px rgba(107,34,48,.32); transition: transform .15s ease, background .15s ease;
       }
       .btn-bible:hover { background: #7d2a3a; transform: translateY(-2px); }
-      .verse-theme { text-align: center; margin: 20px 0 4px; }
-      .verse-theme .vt-main { display: flex; align-items: center; justify-content: center; gap: 0.35em; }
-      .verse-theme .vt-word { font-family: var(--font-round); font-size: 2rem; font-weight: 700; color: #6b2230; letter-spacing: 0.18em; }
-      .verse-theme .vt-zhuyin { color: #a85a2a; font-weight: 700; letter-spacing: 0.18em; font-size: 1rem; text-align: left; line-height: 1.5; }
-      body[data-age="elementary"] .verse-theme .vt-zhuyin { font-size: 1.35rem; color: #b03a2c; }
-      .verse-theme .vt-pron { color: #8a6757; font-weight: 700; letter-spacing: 0.06em; font-size: 0.95rem; margin-top: 2px; }
-      body[data-age="elementary"] .verse-theme .vt-pron { font-size: 1.1rem; }
+      .verse-theme { text-align: center; margin: 22px 0 6px; }
+      .verse-theme .vt-main { display: flex; align-items: center; justify-content: center; }
+      .verse-theme .vt-word {
+        font-family: var(--font-round); font-size: 2.5rem; font-weight: 700;
+        color: #6b2230; letter-spacing: 0;
+      }
+      body[data-age="elementary"] .verse-theme .vt-word { font-size: 2.8rem; }
+      /* 拼音・英文就在主題詞正下方，放大加標籤，清楚可見 */
+      .verse-theme .vt-pron {
+        display: inline-block; margin-top: 8px; padding: 5px 18px;
+        background: rgba(233,180,76,.20); border: 1.5px dashed rgba(185,130,46,.55);
+        border-radius: 999px; color: #6d4c3d; font-weight: 800;
+        letter-spacing: 0.03em; font-size: 1.14rem; line-height: 1.5; white-space: nowrap; max-width: 100%;
+      }
+      .verse-theme .vt-pron .pron-label { color: #8a6757; font-size: 0.86em; font-weight: 700; }
+      .verse-theme .vt-pron .pron-pinyin { color: #a85a2a; }
+      .verse-theme .vt-pron .pron-en { color: #6b2230; }
+      body[data-age="elementary"] .verse-theme .vt-pron { font-size: 1.3rem; }
+      @media (max-width: 720px) {
+        .verse-theme .vt-pron { font-size: 1.04rem; padding: 5px 13px; }
+        body[data-age="elementary"] .verse-theme .vt-pron { font-size: 1.14rem; }
+      }
       .verse-zh { font-size: 1.22rem; font-weight: 700; line-height: 1.95; color: #43302a; margin: 14px 0 8px; }
       body[data-age="elementary"] .verse-zh { font-size: 1.38rem; }
       .verse-ref { color: #8a6a1f; font-weight: 700; letter-spacing: 0.12em; margin: 0 0 14px; }
@@ -1887,7 +1916,7 @@
       updateMascotPreview();
       updateQuizHint();
 
-      /* 直式注音：符號直排在大字右側，聲調標在最後一個符號右上方 */
+      /* 直式注音：符號直排在字右側，聲調標在最後一個符號右上方（輕聲點在上方） */
       function zhuyinHTML(zhuyin) {
         var symbols = zhuyin.split("");
         var tone = "";
@@ -1895,15 +1924,35 @@
           tone = symbols.pop();
         }
         return symbols.map(function (sym, i) {
-          var toneHtml = (tone && i === symbols.length - 1)
-            ? '<span class="tone">' + tone + "</span>" : "";
+          var toneHtml = "";
+          if (tone === "˙" && i === 0) {
+            toneHtml = '<span class="tone tone-neutral">' + tone + "</span>";
+          } else if (tone && tone !== "˙" && i === symbols.length - 1) {
+            toneHtml = '<span class="tone">' + tone + "</span>";
+          }
           return '<span class="zy">' + sym + toneHtml + "</span>";
         }).join("");
       }
-      /* 拼音（羅馬拼音）＋英文字，顯示在大字下方小字 */
+      /* 國小課本式逐字標音：每個字右側緊貼該字自己的直式注音，
+         如「安慰」＝安（ㄢ）慰（ㄨㄟˋ），不整串橫排在詞後面 */
+      function wordZhuyinHTML(word, zhuyin) {
+        var chars = word.split("");
+        var parts = zhuyin.trim().split(/\s+/);
+        if (parts.length !== chars.length) {
+          return '<span class="zy-word"><span class="zy-char"><span class="zy-glyph">' +
+            word + '</span><span class="zhuyin">' + zhuyinHTML(zhuyin.replace(/\s+/g, "")) +
+            "</span></span></span>";
+        }
+        return '<span class="zy-word" role="img" aria-label="' + word + "，注音 " + zhuyin + '">' +
+          chars.map(function (ch, i) {
+            return '<span class="zy-char" aria-hidden="true"><span class="zy-glyph">' + ch +
+              '</span><span class="zhuyin">' + zhuyinHTML(parts[i]) + "</span></span>";
+          }).join("") + "</span>";
+      }
+      /* 拼音（羅馬拼音，含聲調）＋英文字，清楚顯示在字／詞正下方 */
       function pronHTML(result) {
-        return '拼音 <span class="pron-pinyin">' + result.pinyin + '</span>' +
-          '　・　英文 <span class="pron-en">' + result.en + "</span>";
+        return '<span class="pron-label">拼音</span> <span class="pron-pinyin">' + result.pinyin + '</span>' +
+          '・<span class="pron-label">英文</span> <span class="pron-en">' + result.en + "</span>";
       }
       function feedbackText(result, part) {
         var cat = result.category;
@@ -2340,8 +2389,14 @@
         });
         if (tone) {
           ctx.fillStyle = "#d95545";
-          ctx.font = "900 " + Math.round(size * 0.78) + "px " + '"Huninn", "jf-openhuninn", "Zen Maru Gothic", "PingFang TC", "Microsoft JhengHei", sans-serif';
-          ctx.fillText(tone, x + size * 0.82, startY + (symbols.length - 1) * lh - size * 0.28);
+          ctx.font = "900 " + Math.round(size * 0.8) + "px " + '"Huninn", "jf-openhuninn", "Zen Maru Gothic", "PingFang TC", "Microsoft JhengHei", sans-serif';
+          if (tone === "˙") {
+            /* 輕聲點標在第一個注音符號上方 */
+            ctx.fillText(tone, x, startY - size * 0.78);
+          } else {
+            /* 聲調標在最後一個注音符號的右上方 */
+            ctx.fillText(tone, x + size * 0.72, startY + (symbols.length - 1) * lh - size * 0.42);
+          }
         }
         ctx.restore();
       }
@@ -2482,8 +2537,8 @@
               isElementary() ? 74 : 58, "#a85a2a");
 
             ctx.fillStyle = accent;
-            ctx.font = "700 42px " + roundFont;
-            ctx.fillText(result.pinyin + "　·　" + result.en, cx, y + ph - 132);
+            ctx.font = "700 44px " + roundFont;
+            ctx.fillText("拼音 " + result.pinyin + "　・　英文 " + result.en, cx, y + ph - 132);
             ctx.fillStyle = "#6d4c3d";
             ctx.font = "600 34px " + roundFont;
             wrapText(ctx, result.gloss, cx, y + ph - 80, pw - 110, 42);
@@ -2994,9 +3049,9 @@
         var v = result.verse;
         return head +
           (nickname ? '<p class="verse-nickname">' + nickname.replace(/[<>&"]/g, "") + "的" + kind + "</p>" : "") +
-          '<div class="verse-theme"><div class="vt-main"><span class="vt-word">' + result.theme.word + "</span>" +
-          '<span class="vt-zhuyin">' + result.theme.zhuyin + "</span></div>" +
-          '<div class="vt-pron">' + result.theme.pinyin + "　·　" + result.theme.en + "</div></div>" +
+          '<div class="verse-theme"><div class="vt-main"><span class="vt-word">' +
+          wordZhuyinHTML(result.theme.word, result.theme.zhuyin) + "</span></div>" +
+          '<div class="vt-pron">' + pronHTML(result.theme) + "</div></div>" +
           '<p class="verse-zh">' + v.zh + "</p>" +
           '<p class="verse-ref">——' + v.zhRef + "（中文和合本）</p>" +
           '<p class="verse-en">' + v.en + "</p>" +
@@ -3272,21 +3327,35 @@
             ctx.fillStyle = "#a85a2a";
             ctx.font = "700 " + (kind.length > 12 ? 30 : 36) + "px " + roundFont;
             ctx.fillText(year + " 年・" + kind, cx, y);
-            ctx.fillStyle = "#6b2230";
-            ctx.font = "700 64px " + roundBig;
-            var wordW = ctx.measureText(result.theme.word).width;
-            ctx.fillText(result.theme.word, cx - 56, y + 84);
-            ctx.fillStyle = "#a85a2a";
-            ctx.font = "700 " + (isElementary() ? 40 : 32) + "px " + roundFont;
-            ctx.textAlign = "left";
-            ctx.fillText(result.theme.zhuyin, cx - 56 + wordW / 2 + 22, y + 84);
+            /* 國小課本式逐字標音：每字右側緊貼該字自己的直式注音 */
+            var wordChars = result.theme.word.split("");
+            var zyParts = result.theme.zhuyin.trim().split(/\s+/);
+            var charSize = 84;
+            var zySize = isElementary() ? 38 : 32;
+            var unitW = charSize + zySize * 1.55;
+            var totalW = unitW * wordChars.length;
+            var startX = cx - totalW / 2;
+            ctx.textBaseline = "middle";
+            wordChars.forEach(function (ch, i) {
+              var unitX = startX + i * unitW;
+              ctx.fillStyle = "#6b2230";
+              ctx.font = "700 " + charSize + "px " + roundBig;
+              ctx.textAlign = "center";
+              ctx.fillText(ch, unitX + charSize / 2, y + 92);
+              if (zyParts[i]) {
+                drawZhuyinCanvas(ctx, zyParts[i], unitX + charSize + zySize * 0.62, y + 92,
+                  zySize, "#a85a2a");
+              }
+            });
+            ctx.textBaseline = "alphabetic";
             ctx.textAlign = "center";
-            ctx.fillStyle = "#8a6757";
-            ctx.font = "700 32px " + roundFont;
-            ctx.fillText(result.theme.pinyin + "　·　" + result.theme.en, cx, y + 134);
+            /* 拼音・英文在主題詞正下方，放大加標籤 */
+            ctx.fillStyle = "#6d4c3d";
+            ctx.font = "700 40px " + roundFont;
+            ctx.fillText("拼音 " + result.theme.pinyin + "　・　英文 " + result.theme.en, cx, y + 168);
             ctx.fillStyle = "#43302a";
             ctx.font = "700 40px " + roundFont;
-            var afterZh = wrapText(ctx, v.zh, cx, y + 196, pw, 56);
+            var afterZh = wrapText(ctx, v.zh, cx, y + 228, pw, 56);
             ctx.fillStyle = "#8a6a1f";
             ctx.font = "700 34px " + roundFont;
             ctx.fillText("——" + v.zhRef + "（中文和合本）", cx, afterZh + 16);
